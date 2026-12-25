@@ -1,0 +1,14 @@
+// Descomprime datos gzip. Usa lo que trae el navegador y, si es viejo, un descompresor propio.
+const BL = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258], XL = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0], BD = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577], ORD = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+export function aMano(z) {                                 // RFC 1951
+  let p = 10; const fl = z[3]; if (fl & 4) p += 2 + z[p] + z[p + 1] * 256; if (fl & 8) while (z[p++]); if (fl & 16) while (z[p++]); if (fl & 2) p += 2; const n = z.length, total = (z[n - 4] | z[n - 3] << 8 | z[n - 2] << 16 | z[n - 1] << 24) >>> 0, o = new Uint8Array(total); let k = 0, bit = 0, nb = 0;
+  const lee = c => { while (nb < c) { bit |= z[p++] << nb; nb += 8; } const v = bit & (1 << c) - 1; bit >>>= c; nb -= c; return v; };
+  const arbol = l => { const c = new Uint16Array(16), of = new Uint16Array(16), s = new Uint16Array(l.length); for (const x of l) c[x]++; c[0] = 0; for (let i = 1; i < 16; i++) of[i] = of[i - 1] + c[i - 1]; l.forEach((x, i) => { if (x) s[of[x]++] = i; }); return { c, s }; }, saca = t => { let co = 0, pr = 0, ix = 0; for (let l = 1; l < 16; l++) { co |= lee(1); const c = t.c[l]; if (co - c < pr) return t.s[ix + (co - pr)]; ix += c; pr = pr + c << 1; co <<= 1; } throw new Error('datos dañados'); };
+  let fin; do {
+    fin = lee(1); const t = lee(2); if (t === 0) { bit = nb = 0; const l = z[p] | z[p + 1] << 8; p += 4; o.set(z.subarray(p, p + l), k); k += l; p += l; continue; }
+    let L, D; if (t === 1) { const a = new Array(288); for (let i = 0; i < 288; i++) a[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8; L = arbol(a); D = arbol(new Array(30).fill(5)); }
+    else { const hl = lee(5) + 257, hd = lee(5) + 1, hc = lee(4) + 4, a = new Array(19).fill(0); for (let i = 0; i < hc; i++) a[ORD[i]] = lee(3); const T = arbol(a), l = []; while (l.length < hl + hd) { const s = saca(T); if (s < 16) l.push(s); else { const v = s === 16 ? l.at(-1) : 0; let c = s === 16 ? 3 + lee(2) : s === 17 ? 3 + lee(3) : 11 + lee(7); while (c--) l.push(v); } } L = arbol(l.slice(0, hl)); D = arbol(l.slice(hl)); }
+    for (;;) { let s = saca(L); if (s < 256) { o[k++] = s; continue; } if (s === 256) break; s -= 257; const l = BL[s] + lee(XL[s]), d = saca(D), dist = BD[d] + lee(d < 4 ? 0 : (d >> 1) - 1); for (let i = 0; i < l; i++, k++) o[k] = o[k - dist]; }
+  } while (!fin); return o;
+}
+export async function inflar(z) { if (typeof DecompressionStream === 'undefined') return aMano(z); return new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }

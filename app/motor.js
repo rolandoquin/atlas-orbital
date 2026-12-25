@@ -1,0 +1,100 @@
+// Motor: une cámara, planeta y cielo; lleva el reloj, la calidad automática y el ciclo de dibujo.
+import * as THREE from '../lib/three.module.min.js';
+import { Mosaicos } from './mosaicos.js';
+import { Planeta } from './planeta.js';
+import { Cielo, compila } from './cielo.js';
+import { Camara } from './camara.js';
+import { Calidad } from './calidad.js';
+import { aVec, sol, lim, suave, envLon, RAD } from './geo.js';
+import { pedir } from './tareas.js';
+
+const V3 = () => new THREE.Vector3(), S0 = V3(), D0 = V3(), no = V3(), e = V3(), der = V3(), arr = V3();
+
+export class Motor {
+  constructor(lienzo, { nivel = 'auto', medido = null } = {}) {   // nivel: 'auto' se ajusta solo, 'fluido' prioriza la velocidad, 'nitido' el detalle
+    const chico = Math.min(innerWidth, innerHeight) < 700 || matchMedia('(pointer:coarse)').matches; this.movil = chico;
+    this.quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    this.r = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: false, powerPreference: 'high-performance', stencil: false });
+    this.r.autoClear = false; this.r.outputColorSpace = THREE.LinearSRGBColorSpace; this.r.setClearColor(0x000000, 1); this.r.info.autoReset = false; this.r.debug.checkShaderErrors = false; // revisar errores obliga a esperar a la tarjeta gráfica
+    this.escena = new THREE.Scene(); this.camara = new Camara(lienzo, this); this.mosaicos = new Mosaicos(this.r, { movil: chico });
+    this.planeta = new Planeta(this.mosaicos, { movil: chico }); this.cielo = new Cielo(this.planeta, { movil: chico });
+    this.escena.add(this.planeta.grupo, this.cielo.nubes, this.cielo.aire, this.cielo.solM); this.escena.add(this.planeta.pieza);
+    this.capas = [];                                      // funciones de cada modo que corren en cada cuadro
+    this.tiempo = Date.now(); this.ritmo = 1; this.real = true;  // instante simulado y velocidad del reloj
+    this.luz = 'auto'; this.mezclaDia = 0; this.reloj = 0; this.q = new Calidad(); this.cargando = true; this.medido = medido; this.alMedirRitmo = null; this.fijarNivel(nivel, true);
+    this.vivo = false; this.exag = 2; this.solV = new THREE.Vector3(1, 0, 0); this.mover = 0; this.elevar = 0;
+    this.medir(); addEventListener('resize', () => this.medir()); if (window.ResizeObserver) new ResizeObserver(() => this.medir()).observe(lienzo.parentElement);
+    lienzo.addEventListener('webglcontextlost', e => { e.preventDefault(); this.vivo = false; this.alPerder && this.alPerder(); });
+    document.addEventListener('visibilitychange', () => { this.ult = 0; if (!document.hidden) this.arrancar(); });
+  }
+  // Cuántos puntos se dibujan y qué adornos se permiten según el nivel elegido
+  fijarNivel(n, inicio) {
+    const d = devicePixelRatio || 1, q = this.q; this.nivel = n; this.pxMin = Math.min(d, n === 'fluido' ? .8 : .95); this.pxMax = Math.min(d, n === 'fluido' ? 1.2 : 2);
+    q.empezar({ px: this.movil && n === 'auto' ? Math.min(1.5, this.pxMax) : this.pxMax, min: this.pxMin, max: this.pxMax, ahorro: n === 'fluido' ? 1 : 0, medido: n === 'auto' ? this.medido : null });
+    this.pxAct = q.px; this.ahorro = q.ahorro; if (!inicio) { this.medir(); this.mover = 1; }
+  }
+  // Prepara todos los sombreados por adelantado, sin frenar la página, para que nada se corte la primera vez que aparece
+  async preparar() {
+    const r = this.r, t = new Promise(k => setTimeout(k, 6000)); this.planeta.reservar(this.movil ? 22 : 34);
+    await Promise.race([Promise.all([compila(r, this.escena, this.camara.cam), compila(r, this.cielo.escena, this.cielo.cam)]), t]);
+  }
+  medir() {
+    const c = this.r.domElement.parentElement, w = c.clientWidth || innerWidth, h = c.clientHeight || innerHeight; if (w === this.w && h === this.h && this.pxAct === this.pxPuesto) return;
+    this.w = w; this.h = h; this.pxPuesto = this.pxAct; this.r.setPixelRatio(this.pxAct); this.r.setSize(w, h, false); this.camara.medida(w, h); this.cielo.altoPx = h * this.pxAct; this.alMedir && this.alMedir(w, h); this.mover = 1;
+    if (this.vivo && this.listo) this.cuadro(0);           // cambiar el tamaño borra el lienzo: se vuelve a dibujar en el acto para que no parpadee
+  }
+  async cargarBase(avance) {                              // lo mínimo para ver el planeta; el relieve llega enseguida
+    const M = this.mosaicos, P = this.planeta; let n = 0; const paso = x => { avance(++n / 2); return x; };
+    M.fija('r0.jpg', { modo: 'relieve' }).then(t => { this.alturas = t.alturas; P.ponBase(P.base.d, P.base.n, t); this.mover = 1; this.relieveListo = true; }, () => {});
+    const [d, l] = await Promise.all([M.fija('d3_0_0.webp').then(paso), M.fija('n3_0_0.webp', { modo: 'gris' }).then(paso)]);
+    P.ponBase(d, l, P.base.r); this.listo = true;
+  }
+  async cargarCielo() {
+    const M = this.mosaicos;
+    M.fija('clouds.webp', { modo: 'gris', repite: true }).then(t => { this.cielo.uN.uTex.value = t; this.planeta.u.uNube.value = t; this.cielo.hayNubes = true; }, () => {});
+    M.fija('via.jpg', { modo: 'gris', repite: true }).then(async t => { await this.cielo.revelarVia(this.r, t); this.mover = 1; }).catch(() => {}); M.fija('luna.jpg', { modo: 'gris' }).then(t => this.cielo.uL.uTex.value = t, () => {});
+    try { this.cielo.ponEstrellas(await pedir('estrellas')); const p = this.cielo.puntos; p.visible = false; await compila(this.r, this.cielo.escena, this.cielo.cam); p.visible = true; this.mover = 1; } catch {}
+  }
+  iluminar(dt) {                                          // dirección del Sol según el modo de luz
+    const c = this.camara, a = c.altura, u = this.planeta.u, S = this.solV; if (this.tiempo !== this.tSol) { const s = sol(this.tiempo); this.tSol = this.tiempo; aVec(s.lat, s.lon, 1, S0); } S.copy(S0);
+    let dia = this.luz === 'dia' ? 1 : this.luz === 'real' ? 0 : 1 - suave(.30, .95, a); if (this.forzarDia != null) dia = this.forzarDia;
+    this.mezclaDia += (dia - this.mezclaDia) * (1 - Math.exp(-dt * 3.2)); const m = this.mezclaDia;
+    if (m > .001) {                                       // Sol "de exploración": alto y algo de costado, sin perder el relieve
+      const R = c.rum * RAD, la = c.lat * RAD, lo = c.lon * RAD, p = aVec(c.lat, c.lon, 1, D0); no.set(-Math.sin(la) * Math.cos(lo), Math.cos(la), Math.sin(la) * Math.sin(lo)); e.set(-Math.sin(lo), 0, -Math.cos(lo));
+      der.copy(e).multiplyScalar(Math.cos(R)).addScaledVector(no, -Math.sin(R)); arr.copy(no).multiplyScalar(Math.cos(R)).addScaledVector(e, Math.sin(R));
+      const D = p.addScaledVector(der, -.62).addScaledVector(arr, .50).normalize(), an = S.angleTo(D), g = Math.sin(an); // siempre desde arriba a la izquierda
+      if (an > 3.1) S.addScaledVector(der, .1).normalize(); if (g > 1e-3) S.multiplyScalar(Math.sin((1 - m) * an) / g).addScaledVector(D, Math.sin(m * an) / g).normalize();
+    }
+    this.noche = (this.noche || 0) + ((this.forzarNoche ? 1 : 0) - (this.noche || 0)) * (1 - Math.exp(-dt * 2.8)); // modo nocturno: el Sol queda detrás del planeta
+    if (this.noche > .002) { const p = c.cam.position.clone().normalize(), l = new THREE.Vector3().crossVectors(c.cam.up, p).normalize(), D = p.multiplyScalar(-1).addScaledVector(l, -.62).addScaledVector(c.cam.up, .22).normalize(), an = S.angleTo(D), g = Math.sin(an), k = this.noche; if (g > 1e-3) S.multiplyScalar(Math.sin((1 - k) * an) / g).addScaledVector(D, Math.sin(k * an) / g).normalize(); }
+    u.uSol.value.copy(S);
+  }
+  cuadro(dt) {                                            // calcula y dibuja un cuadro
+    const c = this.camara, P = this.planeta, u = P.u; this.reloj += dt;
+    if (this.real) this.tiempo = Date.now(); else this.tiempo += dt * 1000 * this.ritmo;
+    for (const f of [...this.capas]) f(dt, this.reloj); 
+    const mv = this.mv = c.actualizar(dt); if (mv) this.mover = 1; else this.mover = Math.max(0, this.mover - dt * 1.4);
+    u.uCam.value.copy(c.cam.position); this.iluminar(dt); u.uT.value = this.reloj; u.uAhorro.value = this.ahorro;
+    const cerca = 1 - suave(.25, 1.6, c.altura); u.uDet.value = 1 - suave(.045, .22, c.altura); u.uReflejo.value = 1 - .94 * this.mezclaDia; u.uCiu.value = 1 - suave(.12, 1.7, c.altura); { const o = this.aire ?? 1, v = this.aireV ?? 1; this.aireV = Math.abs(o - v) < .004 ? o : v + (o - v) * (1 - Math.exp(-dt * 3)); } u.uAireF.value = (1 - .42 * cerca) * (1 - .40 * u.uSeco.value) * this.aireV; u.uSolF.value = 1.72 - .34 * cerca; u.uExag.value = this.exag; u.uRelieve.value = (1 - .42 * cerca) * (this.relieveSombra ?? 1);
+    this.cielo.uN.uT.value = this.reloj / 190; u.uNubeD.value = (this.tiempo / 864e5 * .035) % 1;
+    const H = this.h * this.pxAct; this.nm = P.dibujar(c.cam, H, dt); P.dibujarPieza(this.rectPieza, c.cam, H, dt);
+    this.subidas = this.mosaicos.atender(this.movil ? (mv ? 1.05e6 : 4e6) : mv ? 4.2e6 : 1.2e7); // quieto se puede copiar más: no hay movimiento que cortar
+    this.cielo.actualizar(c.cam, this.tiempo, this.reloj, this.pxAct, dt);
+    const r = this.r; r.info.reset(); r.clear(); r.render(this.cielo.escena, this.cielo.cam); r.clearDepth(); r.render(this.escena, c.cam);
+    this.alDibujar && this.alDibujar(dt, mv);
+  }
+  arrancar() { if (this.vivo && this.pend) return; this.vivo = true; this.mosaicos.directo = false; this.ult = 0; this.pend = requestAnimationFrame(this.#ciclo); }
+  parar() { this.vivo = false; cancelAnimationFrame(this.pend); this.pend = 0; }
+  #ciclo = t => {
+    this.pend = 0; if (!this.vivo || document.hidden) return; this.pend = requestAnimationFrame(this.#ciclo);
+    if (!this.ult) { this.ult = t; return; }
+    const reposo = !this.mover && !this.animado && !this.mosaicos.pendientes && performance.now() - this.camara.tocado > 2500;
+    if (t - this.ult < (reposo ? 30 : this.q.mitad ? 12.5 : 0)) return; // en reposo dibuja a media velocidad para cuidar la batería
+    const real = t - this.ult; this.ult = t; const dt = Math.min(.05, real / 1000); this.cuadro(dt);
+    if (!reposo && real < 160) this.#calidad(real);
+  };
+  #calidad(real) {
+    if (this.nivel === 'nitido') return; const q = this.q; if (!q.mide(real, performance.now(), { quieto: !this.mv && !this.camara.P.size, cargando: this.cargando })) return;
+    this.pxAct = q.px; this.ahorro = q.ahorro; this.medir(); if (this.nivel === 'auto' && !this.cargando) this.alMedirRitmo?.(q.aprendido);
+  }
+}

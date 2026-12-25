@@ -1,0 +1,201 @@
+# CC | cargo ; nombre ; desde ; nota  | ...        (al 24 de diciembre de 2026)
+AF|Líder supremo de los talibanes;Hibatulá Ajundzadá;2021-08-15;gobierno de hecho|Primer ministro;Hasan Ajund;2021-09
+AL|Presidente;Bajram Begaj;2022-07-24|Primer ministro;Edi Rama;2013-09
+DZ|Presidente;Abdelmadjid Tebboune;2019-12|Primer ministro;Sifi Ghrieb;2025-08-28
+AD|Copríncipes;Emmanuel Macron y Josep-Lluís Serrano Pentinat;;el presidente de Francia y el obispo de Urgell|Jefe de Gobierno;Xavier Espot;2019-05-16
+AO|Presidente;João Lourenço;2017-09-26
+AG|Rey;Carlos III;2022-09-08;lo representa Rodney Williams|Primer ministro;Gaston Browne;2014-06
+AR|Presidente;Javier Milei;2023-12-10
+AM|Presidente;Vahagn Jachaturián;2022-03-13|Primer ministro;Nikol Pashinián;2018-05
+AU|Rey;Carlos III;2022-09-08;lo representa Sam Mostyn|Primer ministro;Anthony Albanese;2022-05-23
+AT|Presidente;Alexander Van der Bellen;2017-01-26|Canciller;Christian Stocker;2025-03-03
+AZ|Presidente;Ilham Aliyev;2003-10-31|Primer ministro;Ali Asadov;2019-10-08
+BS|Rey;Carlos III;2022-09-08;lo representa Cynthia Pratt|Primer ministro;Philip Davis;2021-09-17
+BH|Rey;Hamad bin Isa Al Jalifa;1999-03-06|Primer ministro y príncipe heredero;Salman bin Hamad Al Jalifa;2020-11-11
+BD|Presidente;Mirza Fakhrul Islam Alamgir;2026-08-21|Primer ministro;Tarique Rahman;2026-02-17
+BB|Presidente;Jeffrey Bostic;2025-11-30|Primera ministra;Mia Mottley;2018-05-25
+BY|Presidente;Aleksandr Lukashenko;1994-07-20|Primer ministro;Alexander Turchin;2025-03-10
+BE|Rey;Felipe;2013-07-21|Primer ministro;Bart De Wever;2025-02-03;en funciones: renunció el 12 dic 2026
+BZ|Rey;Carlos III;2022-09-08;lo representa Froyla Tzalam|Primer ministro;Johnny Briceño;2020-11-12
+BJ|Presidente;Romuald Wadagni;2026-05-24
+BT|Rey;Jigme Khesar Namgyel Wangchuck;2006-12-14|Primer ministro;Tshering Tobgay;2024-01-28
+BO|Presidente;Rodrigo Paz;2025-11-08
+BA|Presidencia de tres miembros;Željka Cvijanović, Denis Bećirović y Darijana Filipović;2026-11-16;la preside Cvijanović|Presidenta del Consejo de Ministros;Borjana Krišto;2023-01-25
+BW|Presidente;Duma Boko;2024-11-01
+BR|Presidente;Luiz Inácio Lula da Silva;2023-01-01;reelecto el 25 oct 2026
+BN|Sultán y primer ministro;Hassanal Bolkiah;1967-10-05
+BG|Presidenta;Iliana Iotova;2026-01-23|Primer ministro;Rumen Radev;2026-05-08
+BF|Presidente de transición;Ibrahim Traoré;2022-09-30|Primer ministro;Jean Emmanuel Ouédraogo;2024-12-09
+BI|Presidente;Évariste Ndayishimiye;2020-06-18|Primer ministro;Nestor Ntahontuye;2025-08-05
+KH|Rey;Norodom Sihamoni;2004-10-29|Primer ministro;Hun Manet;2023-08-22
+CM|Presidente;Paul Biya;1982-11-06|Primer ministro;Joseph Ngute;2019-01-04
+CA|Rey;Carlos III;2022-09-08;lo representa Louise Arbour|Primer ministro;Mark Carney;2025-03-14
+CV|Presidente;José Maria Neves;2021-11-09|Primer ministro;Francisco Carvalho;2026-06-19
+CF|Presidente;Faustin-Archange Touadéra;2016-03-30|Primer ministro;Félix Moloua;2022-02-07
+TD|Presidente;Mahamat Déby;2021-04|Primer ministro;Allamaye Halina;2024-05-23
+CL|Presidente;José Antonio Kast;2026-03-11
+CN|Presidente;Xi Jinping;2013-03-14|Primer ministro;Li Qiang;2023-03-11
+CO|Presidente;Abelardo de la Espriella;2026-08-07
+KM|Presidente;Azali Assoumani;2016-05-26
+CD|Presidente;Félix Tshisekedi;2019-01|Primera ministra;Judith Suminwa;2024-05-29
+CG|Presidente;Denis Sassou-Nguesso;1997-10-25|Primer ministro;Anatole Collinet Makosso;2021-05-12
+CR|Presidenta;Laura Fernández;2026-05-08
+HR|Presidente;Zoran Milanović;2020-02-18|Primer ministro;Andrej Plenković;2016-10-19
+CU|Presidente;Miguel Díaz-Canel;2018-04-19|Primer ministro;Manuel Marrero;2019-12-21
+CY|Presidente;Nikos Christodoulides;2023-02-28
+CZ|Presidente;Petr Pavel;2023-03-09|Primer ministro;Andrej Babiš;2025-12-09
+DK|Rey;Federico X;2024-01-14|Primera ministra;Mette Frederiksen;2019-06-27
+DJ|Presidente;Ismaïl Omar Guelleh;1999-05-08|Primer ministro;Abdoulkader Kamil Mohamed;2013-04-01
+DM|Presidenta;Sylvanie Burton;2023-10-02|Primer ministro;Roosevelt Skerrit;2004-01-08
+DO|Presidente;Luis Abinader;2020-08-16
+TL|Presidente;José Ramos-Horta;2022-05-20|Primer ministro;Xanana Gusmão;2023-07-01
+EC|Presidente;Daniel Noboa;2023-11-23
+EG|Presidente;Abdelfatah al Sisi;2014-06-08|Primer ministro;Mostafa Madbouly;2018-06-07
+SV|Presidente;Nayib Bukele;2019-06-01
+GQ|Presidente;Teodoro Obiang;1979-08-03|Primer ministro;Manuel Osa Nsue;2024-08-17
+ER|Presidente;Isaías Afewerki;1993-05-24
+EE|Presidenta;Ülle Madise;2026-10-12|Primer ministro;Kristen Michal;2024-07-23
+SZ|Rey;Mswati III;1986-04-25|Primer ministro;Russell Dlamini;2023-11-06
+ET|Presidente;Taye Atske Selassie;2024-10-07|Primer ministro;Abiy Ahmed;2018-04-02
+FJ|Presidente;Naiqama Lalabalavu;2024-11-12|Primer ministro;Sitiveni Rabuka;2022-12-24
+FI|Presidente;Alexander Stubb;2024-03-01|Primer ministro;Petteri Orpo;2023-06-20
+FR|Presidente;Emmanuel Macron;2017-05-14|Primer ministro;Sébastien Lecornu;2025-09-10
+GA|Presidente;Brice Oligui Nguema;2023-08
+GM|Presidente;Adama Barrow;2017-01;reelecto el 5 dic 2026
+GE|Presidente;Mijeíl Kavelashvili;2024-12-29|Primer ministro;Irakli Kobajidze;2024-02-08
+DE|Presidente;Frank-Walter Steinmeier;2017-03-19|Canciller;Friedrich Merz;2025-05-06
+GH|Presidente;John Mahama;2025-01-07
+GR|Presidente;Konstantinos Tasoulas;2025-03-13|Primer ministro;Kyriakos Mitsotakis;2023-06-26
+GD|Rey;Carlos III;2022-09-08;lo representa Cécile La Grenade|Primer ministro;Dickon Mitchell;2022-06-24
+GT|Presidente;Bernardo Arévalo;2024-01-15
+GN|Presidente;Mamadi Doumbouya;2021-09|Primer ministro;Bah Oury;2024-02-27
+GW|Presidente de transición;Horta Inta-A Na Man;2025-11-27|Primer ministro;Ilídio Vieira Té;2025-11-28
+GY|Presidente;Irfaan Ali;2020-08-02
+HT|Primer ministro;Alix Didier Fils-Aimé;2024-11-10;la presidencia está vacante
+HN|Presidente;Nasry Asfura;2026-01-27
+HU|Presidente;András Baka;2026-08-19|Primer ministro;Péter Magyar;2026-05-09
+IS|Presidenta;Halla Tómasdóttir;2024-08-01|Primera ministra;Kristrún Frostadóttir;2024-12-21
+IN|Presidenta;Droupadi Murmu;2022-07-25|Primer ministro;Narendra Modi;2014-05-26
+ID|Presidente;Prabowo Subianto;2024-10-20
+IR|Líder supremo;Mojtabá Jamenei;2026-03-08|Presidente;Masoud Pezeshkian;2024-07-30
+IQ|Presidente;Nizar Amidi;2026-04-12|Primer ministro;Ali al Zaidi;2026-05-14
+IE|Presidenta;Catherine Connolly;2025-11-11|Primer ministro;Micheál Martin;2025-01-23
+IL|Presidente;Isaac Herzog;2021-07-07|Primer ministro;Gadi Eisenkot;2026-12-10
+IT|Presidente;Sergio Mattarella;2015-02-03|Presidenta del Consejo de Ministros;Giorgia Meloni;2022-10-22
+CI|Presidente;Alassane Ouattara;2010-12|Primer ministro;Robert Beugré Mambé;2023-10-17
+JM|Rey;Carlos III;2022-09-08;lo representa Patrick Allen|Primer ministro;Andrew Holness;2016-03-03
+JP|Emperador;Naruhito;2019-05-01|Primera ministra;Sanae Takaichi;2025-10-21
+JO|Rey;Abdalá II;1999-02-07|Primer ministro;Jafar Hassan;2024-09-15
+KZ|Presidente;Kasim-Yomart Tokáyev;2019-03-20|Primer ministro;Olzhas Bektenov;2024-02-06
+KE|Presidente;William Ruto;2022-09-13
+KI|Presidente;Taneti Maamau;2016-03-11
+KP|Líder supremo;Kim Jong-un;2011-12-17|Primer ministro;Pak Thae-song;2024-12
+KR|Presidente;Lee Jae-myung;2025-06-04|Primera ministra;Han Seong-sook;2026-07-01
+KW|Emir;Mishal al Ahmad Al Sabah;2023-12-16|Primer ministro;Ahmad Abdullah Al Sabah;2024-05-15
+KG|Presidente;Sadir Japárov;2021-01-28
+LA|Presidente;Thongloun Sisoulith;2021-03-22|Primer ministro;Saleumxay Kommasith;2026-10-05
+LV|Presidente;Edgars Rinkēvičs;2023-07-08|Primer ministro;Andris Kulbergs;2026-05-28
+LB|Presidente;Joseph Aoun;2025-01-09|Primer ministro;Nawaf Salam;2025-02-08
+LS|Rey;Letsie III;1996-02-07|Primer ministro;Sam Matekane;2022-10-28
+LR|Presidente;Joseph Boakai;2024-01-22
+LY|Presidente del Consejo Presidencial;Mohamed al Menfi;2021-03|Primer ministro;Abdul Hamid Dbeibah;2021-03;hay un gobierno rival en el este
+LI|Príncipe;Hans-Adam II;1989-11-13;su hijo Alois es el regente|Primera ministra;Brigitte Haas;2025-04-10
+LT|Presidente;Gitanas Nausėda;2019-07-12|Primer ministro;Mindaugas Sinkevičius;2026-07-14
+LU|Gran duque;Guillermo V;2025-10-03|Primer ministro;Luc Frieden;2023-11-17
+MG|Presidente de transición;Michael Randrianirina;2025-10-17|Primer ministro;Mamitiana Rajaonarison;2026-03-15
+MW|Presidente;Peter Mutharika;2025-10-04
+MY|Rey;Ibrahim Iskandar;2024-01-31|Primer ministro;Anwar Ibrahim;2022-11-24
+MV|Presidente;Mohamed Muizzu;2023-11-17
+ML|Presidente de transición;Assimi Goïta;2021-06-07
+MT|Presidenta;Myriam Spiteri Debono;2024-04-04|Primer ministro;Robert Abela;2020-01-13
+MH|Presidenta;Hilda Heine;2024-01-03
+MR|Presidente;Mohamed Ould Ghazouani;2019-08-01|Primer ministro;Mokhtar Ould Djay;2024-08-02
+MU|Presidente;Dharam Gokhool;2024-12|Primer ministro;Navin Ramgoolam;2024-11-13
+MX|Presidenta;Claudia Sheinbaum;2024-10-01
+FM|Presidente;Wesley Simina;2023-05
+MD|Presidenta;Maia Sandu;2020-12-24|Primer ministro;Vasile Tofan;2026-07-22
+MC|Príncipe;Alberto II;2005-04-06|Ministro de Estado;Christophe Mirmand;2025-07-21
+MN|Presidente interino;Sandag Byambatsogt;2026-11-19|Primer ministro;Nyam-Osoryn Uchral;2026-03-31
+ME|Presidente;Jakov Milatović;2023-05-20|Primer ministro;Milojko Spajić;2023-10-31
+MA|Rey;Mohamed VI;1999-07-30|Jefa de Gobierno;Fatima Ezzahra El Mansouri;2026-10
+MZ|Presidente;Daniel Chapo;2025-01-15
+MM|Presidente;Min Aung Hlaing;2026;encabeza el gobierno desde el golpe de 2021
+NA|Presidenta;Netumbo Nandi-Ndaitwah;2025-03-21
+NR|Presidente;David Adeang;2023-10-30
+NP|Presidente;Ram Chandra Paudel;2023-03-13|Primer ministro;Balen Shah;2026-03-27
+NL|Rey;Guillermo Alejandro;2013-04-30|Primer ministro;Rob Jetten;2026-02-23
+NZ|Rey;Carlos III;2022-09-08;lo representa Cindy Kiro|Primer ministro;Christopher Luxon;2023-11-27;en funciones mientras se forma gobierno
+NI|Copresidentes;Daniel Ortega y Rosario Murillo;;Ortega gobierna desde 2007
+NE|Presidente de transición;Abdourahamane Tiani;2023-07-28|Primer ministro;Ali Lamine Zeine;2023-08-09
+NG|Presidente;Bola Tinubu;2023-05-29
+MK|Presidenta;Gordana Siljanovska-Davkova;2024-05-12|Primer ministro;Hristijan Mickoski;2024-06-23
+NO|Rey;Haakon VIII;2026-08-28|Primer ministro;Jonas Gahr Støre;2021-10-14
+OM|Sultán y primer ministro;Haitham bin Tariq;2020-01-11
+PK|Presidente;Asif Ali Zardari;2024-03-10|Primer ministro;Shehbaz Sharif;2024-03-03
+PW|Presidente;Surangel Whipps Jr.;2021-01-21
+PS|Presidente;Mahmud Abás;2005-01|Primer ministro;Mohammad Mustafa;2024-03
+PA|Presidente;José Raúl Mulino;2024-07-01
+PG|Rey;Carlos III;2022-09-08;lo representa Bob Dadae|Primer ministro;James Marape;2019-05-30
+PY|Presidente;Pedro Alliana;2026-11-06;completa el mandato 2023-2028
+PE|Presidenta;Keiko Fujimori;2026-07-28
+PH|Presidente;Ferdinand Marcos Jr.;2022-06-30
+PL|Presidente;Karol Nawrocki;2025-08-06|Primer ministro;Donald Tusk;2023-12
+PT|Presidente;António José Seguro;2026-03-09|Primer ministro;Luís Montenegro;2024-04-02
+QA|Emir;Tamim bin Hamad Al Thani;2013-06-25|Primer ministro;Mohammed bin Abdulrahman Al Thani;2023-03-07
+RO|Presidente;Nicușor Dan;2025-05-26|Primer ministro;Luca Niculescu;2026-10-20
+RU|Presidente;Vladímir Putin;2012-05-07|Primer ministro;Mijaíl Mishustin;2020-01-16
+RW|Presidente;Paul Kagame;2000-04-22|Primer ministro;Justin Nsengiyumva;2025-07
+KN|Rey;Carlos III;2022-09-08;lo representa Marcella Liburd|Primer ministro;Terrance Drew;2022-08-06
+LC|Rey;Carlos III;2022-09-08;lo representa Felix Finisterre|Primer ministro;Philip J. Pierre;2021-07-28
+VC|Rey;Carlos III;2022-09-08;lo representa Stanley John|Primer ministro;Godwin Friday;2025-11-28
+WS|Jefe de Estado;Tuimalealiʻifano Vaʻaletoʻa Sualauvi II;2017-07-21|Primer ministro;Laʻauli Leuatea Schmidt;2025-09-16
+SM|Capitanes regentes;Gerardo Giovagnoli y William Casali;2026-10-01;cambian cada seis meses|Secretario de Asuntos Exteriores;Luca Beccari;2020-01-08
+ST|Presidente;Carlos Vila Nova;2021-10-02|Primer ministro;Américo Ramos;2025-01-12
+SA|Rey;Salman bin Abdulaziz;2015-01-23|Primer ministro y príncipe heredero;Mohamed bin Salman;2022-09-27
+SN|Presidente;Bassirou Diomaye Faye;2024-04-02|Primer ministro;Ahmadou Al Aminou Lo;2026-05-25
+RS|Presidente interino;Aleksandar Čupić;2026-11-19|Primer ministro;Đuro Macut;2025-04-16;saliente: Dejan Šoškić fue designado el 23 dic 2026
+SC|Presidente;Patrick Herminie;2025-10-26
+SL|Presidente;Julius Maada Bio;2018-04
+SG|Presidente;Tharman Shanmugaratnam;2023-09-14|Primer ministro;Lawrence Wong;2024-05-15
+SK|Presidente;Peter Pellegrini;2024-06-15|Primer ministro;Robert Fico;2023-10-25
+SI|Presidenta;Nataša Pirc Musar;2022-12|Primer ministro;Janez Janša;2026-06-04
+SB|Rey;Carlos III;2022-09-08;lo representa David Tiva Kapu|Primer ministro;Matthew Wale;2026-05-15
+SO|Presidente;Hassan Sheikh Mohamud;2022-05-23|Primer ministro;Hamza Abdi Barre;2022-06-25
+ZA|Presidente;Cyril Ramaphosa;2018-02
+SS|Presidente;Salva Kiir;2011-07-09
+ES|Rey;Felipe VI;2014-06-19|Presidente del Gobierno;Pedro Sánchez;2018-06-02;en funciones tras las elecciones del 29 nov 2026
+LK|Presidente;Anura Kumara Dissanayake;2024-09-23
+SD|Presidente del Consejo Soberano;Abdelfatah al Burhan;2019-08|Primer ministro;Kamil Idris;2025-05
+SR|Presidenta;Jennifer Geerlings-Simons;2025-07-16
+SE|Rey;Carlos XVI Gustavo;1973-09-15|Primer ministro;Ulf Kristersson;2022-10-18
+CH|Presidente del Consejo Federal;Guy Parmelin;2026-01-01;gobiernan siete consejeros y la presidencia rota: Ignazio Cassis asume el 1 ene 2027
+SY|Presidente;Ahmed al Sharaa;2025-01
+TJ|Presidente;Emomali Rahmon;1994-11|Primer ministro;Qohir Rasulzoda;2013-11-23
+TZ|Presidenta;Samia Suluhu Hassan;2021-03-19
+TH|Rey;Maha Vajiralongkorn;2016|Primer ministro;Anutin Charnvirakul;2025-09-07
+TG|Presidente del Consejo de Ministros;Faure Gnassingbé;2025-05-03;presidente de 2005 a 2025|Presidente;Jean-Lucien Savi de Tové;2025-05-03
+TO|Rey;Tupou VI;2012-03-18|Primer ministro;Fatafehi Fakafānua;2025-12-18
+TT|Presidenta;Christine Kangaloo;2023-03-20|Primera ministra;Kamla Persad-Bissessar;2025-05-01
+TN|Presidente;Kais Saied;2019-10-23|Primera ministra;Sarra Zaafrani;2025-03-21
+TR|Presidente;Recep Tayyip Erdoğan;2014-08-28
+TM|Presidente;Serdar Berdimuhamedov;2022-03-19
+TV|Rey;Carlos III;2022-09-08;lo representa Temukisa Hauma|Primer ministro;Feleti Teo;2024-02-27
+UG|Presidente;Yoweri Museveni;1986-01-29
+UA|Presidente;Volodímir Zelenski;2019-05-20|Primer ministro;Serhii Koretskyi;2026-07-16
+AE|Presidente;Mohamed bin Zayed Al Nahyan;2022-05-14|Primer ministro;Mohammed bin Rashid Al Maktoum;2006-01-05
+GB|Rey;Carlos III;2022-09-08|Primer ministro;Andy Burnham;2026-07-20
+US|Presidente;Donald Trump;2025-01-20
+UY|Presidente;Yamandú Orsi;2025-03-01
+UZ|Presidente;Shavkat Mirziyoyev;2016|Primer ministro;Abdulla Aripov;2016-12-14
+VU|Presidente;Nikenike Vurobaravu;2022-07-23|Primer ministro;Jotham Napat;2025-02-11
+VA|Papa;León XIV;2025-05-08|Presidenta de la Gobernación;Raffaella Petrini;2025-03-01
+VE|Presidenta encargada;Delcy Rodríguez;2026-01
+VN|Presidente y secretario general del Partido;Tô Lâm;2026|Primer ministro;Lê Minh Hưng;2026-04-07
+YE|Presidente del Consejo de Liderazgo;Rashad al Alimi;2022-04|Primer ministro;Shaya al Zindani;2026-01-15;los hutíes controlan Saná y el norte
+ZM|Presidente;Hakainde Hichilema;2021-08-24
+ZW|Presidente;Emmerson Mnangagwa;2017-11-24
+XK|Presidenta;Justina Shiroka Pula;2026-10-07|Primer ministro;Albin Kurti;2021-03
+TW|Presidente;Lai Ching-te;2024-05-20|Primer ministro;Cho Jung-tai;2024-05-20
+EH|Presidente saharaui;Brahim Ghali;2016-07;gobierno en el exilio y en la zona este
+CK|Rey;Carlos III;2022-09-08;lo representa Tom Marsters|Primer ministro;Mark Brown;2020-10
+NU|Rey;Carlos III;2022-09-08|Primer ministro;Dalton Tagelagi;2020-06
