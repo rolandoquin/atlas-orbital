@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Atlas orbital: verificar personajes</title>
+<style>body{font:14px/1.45 system-ui;margin:20px;max-width:1000px}pre{white-space:pre-wrap}</style>
+<h1>Personajes contra Wikidata</h1><p id="fin">Consultando…</p><pre id="s"></pre>
+<script type="module">
+// Compara el año y el lugar de nacimiento de data/gente.json con Wikidata. Se puede probar otro archivo con ?datos=dirección
+const q = new URLSearchParams(location.search), J = await fetch(q.get('datos') || '../data/gente.json').then(r => r.json()), fin = document.getElementById('fin'), sal = document.getElementById('s');
+const L = []; for (const [p, o] of Object.entries(J.p)) for (const g of o.g || []) if (g[3] !== 'f') L.push({ p, n: g[0], a: g[1], ap: g[2], lu: g[5], la: g[6], lo: g[7], y: new Set(), c: [] });
+const R = Math.PI / 180, km = (a, b, c, d) => 12742 * Math.asin(Math.min(1, Math.sqrt(Math.sin((c - a) * R / 2) ** 2 + Math.cos(a * R) * Math.cos(c * R) * Math.sin((d - b) * R / 2) ** 2)));
+const pide = async (lote, idi) => {
+  const v = lote.map(x => JSON.stringify(x.n) + '@' + idi).join(' '), s = `SELECT ?n ?d ?c ?l WHERE { VALUES ?n { ${v} } { ?p rdfs:label ?n } UNION { ?p skos:altLabel ?n } ?p wdt:P31 wd:Q5 . OPTIONAL { ?p wdt:P569 ?d } OPTIONAL { ?p wdt:P19 ?b . OPTIONAL { ?b wdt:P625 ?c } OPTIONAL { ?b rdfs:label ?l FILTER(LANG(?l)="es") } } }`;
+  const r = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(s), { headers: { Accept: 'application/sparql-results+json' } }); if (!r.ok) throw new Error('HTTP ' + r.status);
+  const m = new Map(lote.map(x => [x.n, x])); for (const b of (await r.json()).results.bindings) { const x = m.get(b.n.value); if (!x) continue; x.si = true; if (b.d) { const t = /^(-?\d+)-/.exec(b.d.value); if (t) x.y.add(+t[1]); } const c = b.c && /Point\(([-\d.]+) ([-\d.]+)\)/.exec(b.c.value); if (c) x.c.push([+c[2], +c[1], b.l?.value || '']); }
+};
+const N = 45; let err = 0; for (const idi of ['es', 'en', 'mul']) { const F = L.filter(x => !x.si); for (let i = 0; i < F.length; i += N) { try { await pide(F.slice(i, i + N), idi); } catch (e) { err++; await new Promise(r => setTimeout(r, 4000)); try { await pide(F.slice(i, i + N), idi); err--; } catch {} } fin.textContent = `${idi}: ${Math.min(i + N, F.length)} de ${F.length}`; await new Promise(r => setTimeout(r, 350)); } }
+const ano = x => x.a === '' || !x.y.size || [...x.y].some(y => Math.abs(y - x.a) <= (x.ap ? 12 : x.a < 0 ? 1 : 0)), lug = x => x.la == null || !x.c.length || x.c.some(c => km(x.la, x.lo, c[0], c[1]) < 45);
+const A = L.filter(x => x.si && !ano(x)), B = L.filter(x => x.si && ano(x) && !lug(x)), C = L.filter(x => !x.si);
+sal.textContent = `AÑO DISTINTO (${A.length})\n` + A.map(x => `${x.p} ${x.n}: ${x.a} / ${[...x.y].join(', ')}`).join('\n') + `\n\nLUGAR DISTINTO (${B.length})\n` + B.map(x => `${x.p} ${x.n}: ${x.lu} / ${[...new Set(x.c.map(c => c[2] || c.slice(0, 2).join(',')))].join(' | ')}`).join('\n') + `\n\nNO ENCONTRADOS (${C.length})\n` + C.map(x => `${x.p} ${x.n} (${x.a})`).join('; ');
+fin.textContent = `Listo. ${L.length} personas, ${L.filter(x => x.si).length} encontradas, ${err} consultas con error.`;
+</script></html>
