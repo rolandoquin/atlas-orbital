@@ -4,6 +4,7 @@ import { estiloBandera, tieneBandera } from './mundo.js';
 import { coord, gente, num, num1, km, salidaPuesta, antipoda, distKm, lim, nivel } from './geo.js';
 import { cargar, lideres, secciones, AL } from './datos_pais.js';
 import { VECINOS } from './fronteras.js';
+import { gentes, pestanas, trae } from './gente.js';
 
 export const marca = (c, icono = 'globo') => c && tieneBandera(c) ? `<span class="bd" style="${estiloBandera(c)}"></span>` : `<span class="bd no">${ico(icono)}</span>`;
 export function zona(lat, lon) { try { return window.tzlookup ? tzlookup(lim(lat, -89.9, 89.9), lon) : null; } catch { return null; } }
@@ -34,15 +35,25 @@ export class Ficha {
     return `<div><div class="cab">${bd}<div><h2>${esc(t)}</h2><p>${esc(sub)}</p></div></div>
       <div class="acc"></div>${r?.es === 'pais' ? '<div class="resp" hidden></div><div class="lid"></div>' : ''}<div class="mas"><dl class="hechos">${d}</dl></div>${nota ? `<p class="nota">${esc(nota)}</p>` : ''}${r?.es === 'pais' ? '' : '<div class="resp" hidden></div>'}</div>`;
   }
-  // Suma a la ficha de un país sus líderes y las pestañas con cifras apenas llegan los datos
+  // Suma a la ficha de un país sus líderes y las pestañas con personajes, empresas y cifras apenas llegan los datos
   async ampliar(n, r) {
-    let J; try { J = await cargar(); } catch { return; } if (!n.isConnected) return; const f = J.f[r.c], A = this.a, m = A.mundo; if (!f) return;
+    let J, Q; try { [J, Q] = await Promise.all([cargar(), gentes().catch(() => null)]); } catch { return; } if (!n.isConnected) return; const f = J.f[r.c], g = Q?.p[r.c], A = this.a, m = A.mundo; if (!f) return;
     n.querySelector('.lid').innerHTML = lideres(f, m, J); const caja = n.querySelector('.mas'), v = VECINOS[r.i]?.map(i => m.porId[i]?.n).filter(Boolean) || [];
-    caja.innerHTML = secciones(f, r, caja.querySelector('.hechos').innerHTML, m, v.length > 1 ? v.slice(0, -1).join(', ') + ' y ' + v.at(-1) : v[0]);
+    caja.innerHTML = secciones(f, r, caja.querySelector('.hechos').innerHTML, m, v.length > 1 ? v.slice(0, -1).join(', ') + ' y ' + v.at(-1) : v[0], pestanas(g));
     if (f.l || f.d) n.append(nodo(`<p class="nota fte">${f.l ? `Líderes al ${esc(AL)}. ` : ''}Cifras: World Factbook, con el dato más reciente de cada país.</p>`));
-    const ver = e => { const b = e.target.closest('[data-pes]'), c = e.target.closest('[data-ind]'); if (b) { caja.querySelectorAll('[data-pes]').forEach(x => x.setAttribute('aria-selected', x === b)); caja.querySelectorAll('[data-pan]').forEach(x => { x.hidden = x.dataset.pan !== b.dataset.pes; }); this.pes = +b.dataset.pes; } if (c) A.modos.entrar('datos', { ind: c.dataset.ind, pais: r }); };
+    const elegir = (b, salta) => { caja.querySelectorAll('[data-pes]').forEach(x => x.setAttribute('aria-selected', x === b)); caja.querySelectorAll('[data-pan]').forEach(x => { x.hidden = x.dataset.pan !== b.dataset.pes; }); this.pes = b.dataset.pes; const t = b.parentElement; t.scrollTo({ left: b.offsetLeft - t.offsetLeft - (t.clientWidth - b.offsetWidth) / 2, behavior: salta || A.motor.quieto ? 'auto' : 'smooth' }); };
+    const ver = e => {
+      const b = e.target.closest('[data-pes],[data-ind],[data-per],[data-inv],[data-emp],[data-ver]'); if (!b) return; const d = b.dataset, M = A.modos;
+      if (d.pes) elegir(b); else if (d.ind) M.entrar('datos', { ind: d.ind, pais: r }); else if (d.per) M.entrar('famosos', { pais: r, per: g.g[d.per] }); else if (d.inv) M.entrar('inventos', { pais: r, inv: g.i[d.inv] }); else if (d.emp) M.entrar('empresas', { pais: r, n: g.e[d.emp][0] }); else if (d.ver) M.entrar(d.ver, { pais: r });
+    };
     caja.onclick = ver; caja.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.ind) { e.preventDefault(); ver(e); } };
-    if (this.pes) caja.querySelector(`[data-pes="${this.pes}"]`)?.click();
+    if (this.pes) { const b = caja.querySelector(`[data-pes="${this.pes}"]`); if (b) elegir(b, true); }
+  }
+  // En la ficha de una ciudad: quiénes nacieron ahí
+  async nacidos(n, r) {
+    let J; try { J = await trae('famosos.json'); } catch { return; } if (!n.isConnected) return; const L = J.l.filter(s => Math.abs(s[2] - r.lat) < .12 && distKm(s[2], s[3], r.lat, r.lon) < (r.q > 1e6 ? 12 : 6)).sort((a, b) => b[4].length - a[4].length)[0]; if (!L) return;
+    const g = L[4], c = nodo(`<div class="nac"><h3 class="sub">${g.length > 1 ? 'Nacieron acá' : 'Nació acá'}</h3><div class="chips">${g.slice(0, 5).map((x, i) => `<button data-i="${i}">${esc(x[0])}</button>`).join('')}${g.length > 5 ? `<button data-i="">y ${num(g.length - 5)} más</button>` : ''}</div></div>`);
+    c.onclick = e => { const b = e.target.closest('button'); if (b) this.a.modos.entrar('famosos', { sitio: L, per: g[b.dataset.i || -1] }); }; n.append(c);
   }
   mostrar(r, lat, lon, { volar = false, pol = null, texto = '' } = {}) {
     const A = this.a, n = nodo(this.html(r, lat, lon)), acc = n.querySelector('.acc'), c = A.camara;
@@ -57,7 +68,7 @@ export class Ficha {
     A.sel = { r, lat, lon };
     if (r?.es === 'pais') A.pieza.levantar(r, pol); else A.pieza.bajar();
     A.hoja.abrir(n, { clave: 'ficha', alCerrar: k => { if (k !== 'ficha') { A.sel = null; A.pieza.bajar(); A.marcar(null); } } });
-    A.marcar(r?.es === 'pais' ? null : { lat, lon }); if (r?.es === 'pais') this.ampliar(n, r);
+    A.marcar(r?.es === 'pais' ? null : { lat, lon }); if (r?.es === 'pais') this.ampliar(n, r); else if (r?.es === 'ciudad') this.nacidos(n, r);
     if (volar) {
       if (r?.es === 'pais') { const R = A.pieza.radio, v = c.cam.fov * Math.PI / 360, m = Math.tan(v) * Math.min(1, c.cam.aspect); c.volar({ lat: A.pieza.c0.lat, lon: A.pieza.c0.lon, ran: lim(R * 1.22 / m, .10, c.entero), inc: R < .5 ? 24 : 0 }); }
       else { const ran = r?.ran || (r?.es === 'ciudad' ? (r.p > 2e6 ? .13 : .085) : r?.alt != null ? .10 : r ? lim((r.tam || 1) / 57 * 2.6, .08, 1.7) : Math.min(c.ran, .35)); c.volar({ lat, lon, ran, inc: r?.alt != null || r?.tipo === 'volcán' ? 62 : ran < .2 ? 38 : 0, rum: r?.alt != null ? 20 : 0 }).then(ok => { if (ok && ran < .3) c.orbita = 1.6; }); }

@@ -37,6 +37,11 @@ Fuera de Claude, todo funciona igual salvo dos cosas: no aparecen las respuestas
 1. Editá `herramientas/lideres.txt`.
 2. Corré `python3 herramientas/lideres.py`.
 
+## Cambiar personajes, inventos y empresas
+
+1. Editá los textos de `herramientas/gente/`. Hay una línea por persona, invento o empresa.
+2. Corré `python3 herramientas/gente.py`.
+
 ## Fuentes y licencias
 
 Conservá los créditos si publicás el sitio. Están completos en el panel **Capas**, en «Fuentes y créditos».
@@ -48,6 +53,8 @@ Conservá los créditos si publicás el sitio. Están completos en el panel **Ca
 | Fronteras y nombres | Natural Earth | Dominio público |
 | Ciudades | GeoNames | CC BY 4.0 |
 | Datos de países | Banco Mundial, The World Factbook, mledoze/countries | CC BY 4.0, dominio público, ODbL |
+| Personajes por lugar de nacimiento (`data/famosos.json`) | [Pantheon](https://pantheon.world), de Datawheel y el MIT (Yu y otros, 2016) | CC BY-SA 4.0, también para ese archivo |
+| Ventas de empresas | Listas Forbes Global 2000 y Fortune Global 500, 2026 | Solo se usan las cifras; citá la fuente |
 | Fronteras históricas | Cliopatria (proyecto Seshat) | CC BY 4.0 |
 | Placas antiguas | Merdith y otros, 2021 | CC BY 4.0 |
 | Hielo antiguo | Gowan y otros, 2021 (PaleoMIST) | Revisala antes de un uso comercial |

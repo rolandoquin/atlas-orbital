@@ -10,7 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 aqui = Path(__file__).resolve().parent
-MODOS = ['viento', 'vuelos', 'sismos', 'oceano', 'interior', 'tunel', 'estaciones', 'orbita', 'comparar', 'medir', 'conectar', 'datos', 'historia', 'pangea', 'asteroide', 'tsunami', 'hielo', 'travesia', 'krakatoa']
+MODOS = ['viento', 'vuelos', 'sismos', 'oceano', 'interior', 'tunel', 'estaciones', 'orbita', 'comparar', 'medir', 'conectar', 'datos', 'famosos', 'inventos', 'empresas', 'historia', 'pangea', 'asteroide', 'tsunami', 'hielo', 'travesia', 'krakatoa']
 
 
 class Callado(http.server.SimpleHTTPRequestHandler):

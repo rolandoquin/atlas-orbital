@@ -1,0 +1,660 @@
+=EG
+P Keops;;h;Faraón de la Gran Pirámide;Giza
+P Nefertiti;~-1370;h;Reina de belleza legendaria;
+P Tutankamón;~-1341;h;El faraón niño de la tumba con tesoros;Luxor
+P Cleopatra;-69;h;La última reina de Egipto;Alejandría
+P Umm Kalzum;~1898;m;La gran voz del mundo árabe;
+P Naguib Mahfuz;1911;l;Novelista, Nobel de Literatura en 1988;El Cairo
+P Anwar el-Sadat;1918;h;Presidente, Nobel de la Paz en 1978;
+P Omar Sharif;1932;x;Actor de «Lawrence de Arabia»;Alejandría
+P Ahmed Zewail;1946;c;Nobel de Química en 1999;Damanhur
+P Mohamed Salah;1992;d;Futbolista del Liverpool;
+I ~-3200;Jeroglíficos;Escribas egipcios;Abidos@26.18,31.92;
+I ~-3000;Papiro para escribir;Egipcios;Menfis@29.85,31.25;
+I ~-2600;Gran Pirámide;Hemiunu, arquitecto de Keops;Giza;El edificio más alto del mundo durante 3.800 años
+I ~-240;Primera medida del tamaño de la Tierra;Eratóstenes;Asuán;Usó la sombra de un palo
+=LY
+P Septimio Severo;145;h;Emperador romano;Al Khums
+P Omar al-Mujtar;1858;h;Líder de la resistencia, el León del Desierto;
+P Rey Idris I;1889;h;Primer rey del país;
+P Ibrahim al-Koni;1948;l;Novelista del desierto;
+P Hisham Matar;1970;l;Escritor, ganador del Pulitzer. Nació en Nueva York;
+P Ahmed Fakroun;1953;m;Músico;Bengasi
+E National Oil Corporation;Petróleo;Trípoli
+E Libyana;Telefonía;Trípoli
+E Afriqiyah Airways;Aerolínea;Trípoli
+E GECOL;Electricidad;Trípoli
+=TN
+P Aníbal Barca;-247;h;Cruzó los Alpes con elefantes;Cartago@36.85,10.32
+P Ibn Jaldún;1332;p;Padre de la historia y la sociología;Túnez
+P Habib Burguiba;1903;h;Primer presidente;Monastir
+P Abu al-Qasim al-Shabbi;1909;l;Poeta nacional;Tozeur
+P Claudia Cardinale;1938;x;Actriz de «El gatopardo»;La Goulette@36.82,10.31
+P Ons Jabeur;1994;d;Tenista, finalista de Wimbledon;
+P Oussama Mellouli;1984;d;Nadador con dos oros olímpicos;Túnez
+E STEG;Electricidad y gas;Túnez
+E ETAP;Petróleo;Túnez
+E Poulina;Alimentos;Túnez
+E Tunisair;Aerolínea;Túnez
+E BIAT;Banco;Túnez
+E Groupe Chimique Tunisien;Fertilizantes;Túnez
+=DZ
+P San Agustín;354;p;Filósofo y santo;Souk Ahras
+P Emir Abdelkader;1808;h;Resistió la conquista francesa;Mascara
+P Albert Camus;1913;l;Autor de «El extranjero», Nobel en 1957;
+P Kateb Yacine;1929;l;Novelista de «Nedjma»;Constantina
+P Assia Djebar;1936;l;Escritora de la Academia Francesa;Cherchell
+P Khaled;1960;m;El rey del raï;Orán
+P Hassiba Boulmerka;1968;d;Primer oro olímpico, en 1.500 metros;Constantina
+P Kaylia Nemour;2006;d;Oro olímpico en gimnasia. Nació en Francia;
+I 1202;Números arábigos en Europa;Leonardo Fibonacci;Bugía;Los aprendió de chico en Argelia
+E Sonatrach;Petróleo y gas;Argel
+E Sonelgaz;Electricidad y gas;Argel
+E Cevital;Alimentos e industria;Bugía
+E Djezzy;Telefonía;Argel
+E Air Algérie;Aerolínea;Argel
+E Condor;Electrónica;Bordj Bou Arreridj
+=MA
+P Ibn Battuta;1304;e;Viajó 117.000 kilómetros por el mundo;Tánger
+P Fátima al-Fihri;~800;s;Fundó en Fez una de las universidades más antiguas. Nació en Túnez;
+P Mohamed V;1909;h;Rey de la independencia;Fez
+P Fátima Mernissi;1940;p;Escritora feminista;Fez
+P Tahar Ben Jelloun;~1944;l;Novelista;Fez
+P Nawal El Moutawakel;1962;d;Primera campeona olímpica africana y musulmana;Casablanca
+P Hicham El Guerrouj;1974;d;Récord mundial de 1.500 metros;Berkane
+P Yassine Bounou;1991;d;Arquero de la selección. Nació en Canadá;
+I 859;Universidad de Al Qarawiyyin;Fátima al-Fihri;Fez;Sigue abierta
+=EH
+P Sultana Jaya;1980;s;Activista saharaui;
+P Mariem Hassan;1958;m;Cantante saharaui;
+=MR
+P Abderrahmane Sissako;1961;x;Director de «Timbuktu»;
+P Moktar Ould Daddah;1924;h;Primer presidente;Boutilimit
+P Dimi Mint Abba;1958;m;Cantante tradicional;
+P Malouma;1960;m;Cantante y senadora;
+E SNIM;Hierro;Nuadibú
+E Mauritania Airlines;Aerolínea;Nuakchot
+E Somelec;Electricidad;Nuakchot
+E Mauritel;Telefonía;Nuakchot
+=ML
+P Sundiata Keïta;~1217;h;Fundador del Imperio de Malí;
+P Mansa Musa;~1280;h;Emperador, uno de los hombres más ricos de la historia;
+P Amadou Hampâté Bâ;~1900;l;Guardián de las historias orales;Bandiagara
+P Ali Farka Touré;1939;m;Guitarrista del blues del desierto;
+P Salif Keïta;1949;m;La voz de oro de África;
+P Oumou Sangaré;1968;m;Cantante;Bamako
+P Seydou Keïta;1980;d;Futbolista del Barcelona;Bamako
+I ~1236;Carta de Manden;Asamblea del Imperio de Malí;Kangaba@11.94,-8.42;Uno de los primeros textos de derechos
+E Orange Mali;Telefonía;Bamako
+E EDM;Electricidad;Bamako
+E CMDT;Algodón;Bamako
+E Banque de Développement du Mali;Banco;Bamako
+=NE
+P Boubou Hama;1906;l;Escritor e historiador;
+P Hamani Diori;1916;h;Primer presidente;
+P Bombino;1980;m;Guitarrista tuareg;Agadez
+P Abdoulaye Mamani;1932;l;Novelista de «Sarraounia»;Zinder
+P Issoufou Alfaga Abdoulrazak;1994;d;Medallista olímpico de taekwondo;
+E Somaïr;Uranio;Arlit
+E Nigelec;Electricidad;Niamey
+E Sonidep;Combustibles;Niamey
+E Soraz;Refinería de petróleo;Zinder
+=TD
+P Toumaï;;c;Uno de los antepasados humanos más antiguos;Yurab@16.25,17.49
+P François Tombalbaye;1918;h;Primer presidente;
+P Mahamat-Saleh Haroun;1961;x;Director de cine;Abéché
+P Joseph Brahim Seïd;1927;l;Escritor de cuentos;Yamena
+P Japhet N'Doram;1966;d;Futbolista del Nantes;Yamena
+E Cotontchad;Algodón;Moundou
+E SHT;Petróleo;Yamena
+E Brasseries du Tchad;Bebidas;Moundou
+E SNE;Agua y electricidad;Yamena
+=SD
+P Taharqa;~-710;h;Faraón negro que gobernó Egipto;Karima
+P Amanirenas;~-60;h;Reina guerrera que enfrentó a Roma;Shendi
+P Muhammad Ahmad al-Mahdi;1844;h;Líder religioso que tomó Jartum;Dongola
+P Tayeb Salih;1929;l;Novelista de «Tiempo de migrar al norte»;
+P Mo Ibrahim;1946;n;Llevó los celulares a África;
+P Ibrahim El-Salahi;1930;a;Pintor;Omdurmán
+E DAL Group;Alimentos;Jartum
+E Sudatel;Telefonía;Jartum
+E Kenana;Azúcar;Rabak
+E Sudan Airways;Aerolínea;Jartum
+=SS
+P John Garang;1945;h;Líder de la independencia;
+P Francis Mading Deng;1938;p;Escritor y diplomático;
+P Manute Bol;1962;d;Basquetbolista de 2,31 metros;
+P Alek Wek;1977;n;Modelo;Wau
+P Emmanuel Jal;1980;m;Rapero que fue niño soldado;
+P Luol Deng;1985;d;Jugador de la NBA;Wau
+E Nilepet;Petróleo;Yuba
+E Zain;Telefonía;Yuba
+E MTN South Sudan;Telefonía;Yuba
+=ET
+P Lucy;;c;El fósil humano más famoso, de 3,2 millones de años;Hadar@11.12,40.58
+P Lalibela;~1162;h;Rey de las iglesias talladas en la roca;Lalibela
+P Menelik II;1844;h;Emperador que venció a Italia en Adua;
+P Haile Selassie;1892;h;Último emperador;Harar
+P Abebe Bikila;1932;d;Ganó la maratón olímpica descalzo;
+P Mulatu Astatke;1943;m;Padre del jazz etíope;Jimma
+P Haile Gebrselassie;1973;d;Leyenda de las carreras largas;Asella
+P Tirunesh Dibaba;1985;d;Tres oros olímpicos;
+I ~850;Café;Pastores de Kaffa;Bonga;Según la leyenda, lo descubrieron unas cabras
+I ;Injera;Agricultores del altiplano;Aksum;Pan hecho con teff
+E Ethiopian Airlines;Aerolínea;Adís Abeba
+E Ethio Telecom;Telefonía;Adís Abeba
+E Commercial Bank of Ethiopia;Banco;Adís Abeba
+E Ethiopian Electric Power;Electricidad;Adís Abeba
+E Awash Bank;Banco;Adís Abeba
+=ER
+P Zersenay Tadese;1982;d;Primera medalla olímpica del país;
+P Biniam Girmay;2000;d;Primer ciclista negro en ganar una etapa del Tour;Asmara
+P Tewolde Redda;;m;Pionero de la guitarra eléctrica;Asmara
+P Abeba Haile;;m;Cantante;
+P Alemseged Tesfai;1944;l;Escritor e historiador;
+E Bisha Mining;Cobre y oro;Asmara
+E Red Sea Trading;Comercio;Asmara
+E Asmara Brewery;Cerveza;Asmara
+=DJ
+P Hassan Gouled Aptidon;1916;h;Primer presidente;
+P Ahmed Salah;1956;d;Medallista olímpico de maratón;
+P Abdourahman Waberi;1965;l;Novelista;Yibuti
+P Ayanleh Souleiman;1992;d;Campeón mundial de pista cubierta;Yibuti
+E Doraleh Port;Puerto;Yibuti
+E Djibouti Telecom;Telefonía;Yibuti
+E Air Djibouti;Aerolínea;Yibuti
+=SO
+P Ahmed Gurey;~1506;h;Imán y guerrero;Zeila
+P Arawelo;;f;La reina legendaria que puso a mandar a las mujeres;
+P Nuruddin Farah;1945;l;Novelista;Baidoa
+P Iman;1955;n;Modelo y empresaria;Mogadiscio
+P Mo Farah;1983;d;Cuatro oros olímpicos por el Reino Unido;
+P K'naan;1978;m;Cantante de «Wavin' Flag»;Mogadiscio
+P Hawa Abdi;1947;s;Médica que refugió a miles de familias;Mogadiscio
+E Hormuud Telecom;Telefonía;Mogadiscio
+E Dahabshiil;Envío de dinero;Hargeisa
+E Telesom;Telefonía;Hargeisa
+E Daallo Airlines;Aerolínea;Hargeisa
+=KE
+P Jomo Kenyatta;~1897;h;Primer presidente;
+P Wangari Maathai;1940;s;Plantó millones de árboles, Nobel de la Paz en 2004;Nyeri
+P Ngũgĩ wa Thiong'o;1938;l;Novelista de «Un grano de trigo»;
+P Lupita Nyong'o;1983;x;Actriz ganadora de un Óscar. Nació en México;
+P Eliud Kipchoge;1984;d;Corrió la distancia del maratón en menos de dos horas en 2019;
+P Faith Kipyegon;1994;d;Tres oros olímpicos seguidos en 1.500 metros;
+P Niño de Turkana;;c;El esqueleto humano antiguo más completo;Lodwar
+I ~-3300000;Herramientas de piedra;Antepasados humanos;Lodwar;Las más antiguas conocidas
+I 2007;M-Pesa, dinero por celular;Safaricom;Nairobi;
+E Safaricom;Telefonía;Nairobi
+E KCB;Banco;Nairobi
+E Equity Bank;Banco;Nairobi
+E Kenya Airways;Aerolínea;Nairobi
+E East African Breweries;Bebidas;Nairobi
+E Kenya Power;Electricidad;Nairobi
+=UG
+P Kabalega;1853;h;Rey que resistió a los británicos;
+P Okot p'Bitek;1931;l;Poeta de «El canto de Lawino»;Gulu
+P Winnie Byanyima;1959;s;Ingeniera que dirigió la lucha de la ONU contra el sida;Mbarara
+P John Akii-Bua;1949;d;Primer oro olímpico del país;Lira
+P Joshua Cheptegei;1996;d;Campeón olímpico y récord mundial;Kapchorwa
+P Phiona Mutesi;~1996;d;Ajedrecista de «Reina de Katwe»;Kampala
+E MTN Uganda;Telefonía;Kampala
+E Stanbic Bank;Banco;Kampala
+E Mukwano;Alimentos y jabón;Kampala
+E Nile Breweries;Cerveza;Jinja
+E Umeme;Electricidad;Kampala
+=RW
+P Kigeli IV;~1840;h;Rey que agrandó el reino;
+P Alexis Kagame;1912;p;Historiador y filósofo;
+P Adrien Niyonshuti;1987;d;Ciclista olímpico;
+P Immaculée Ilibagiza;1972;l;Escritora sobreviviente del genocidio;
+P Scholastique Mukasonga;1956;l;Novelista;
+P Stromae;1985;m;Cantante belga de padre ruandés;
+E Bank of Kigali;Banco;Kigali
+E RwandAir;Aerolínea;Kigali
+E MTN Rwanda;Telefonía;Kigali
+E Bralirwa;Bebidas;Kigali
+E Inyange;Alimentos;Kigali
+=BI
+P Mwezi Gisabo;~1840;h;Rey que resistió a los alemanes;
+P Louis Rwagasore;1932;h;Príncipe héroe de la independencia;Gitega
+P Khadja Nin;1959;m;Cantante;Buyumbura
+P Vénuste Niyongabo;1973;d;Primer oro olímpico, en 5.000 metros;
+P Gaël Faye;1982;l;Autor de «Pequeño país»;Buyumbura
+P Francine Niyonsaba;1993;d;Medallista olímpica;
+P Saido Berahino;1993;d;Futbolista;Buyumbura
+E Brarudi;Bebidas;Buyumbura
+E Regideso;Agua y electricidad;Buyumbura
+E Interbank Burundi;Banco;Buyumbura
+E Econet Leo;Telefonía;Buyumbura
+=TZ
+P Julius Nyerere;1922;h;Maestro y primer presidente;Butiama@-1.77,33.97
+P Freddie Mercury;1946;m;Cantante de Queen;Zanzíbar
+P Abdulrazak Gurnah;1948;l;Novelista, Nobel de Literatura en 2021;Zanzíbar
+P Shaaban Robert;1909;l;Poeta en suajili;Tanga
+P Filbert Bayi;1953;d;Fue récord mundial de 1.500 metros;Arusha
+P Diamond Platnumz;1989;m;Cantante;Dar es-Salam
+I ~-1998000;Herramientas de la garganta de Olduvai;Antepasados humanos;Olduvai@-2.99,35.35;La estudió la familia Leakey
+I 1963;Efecto Mpemba;Erasto Mpemba;Magamba@-4.74,38.29;Un estudiante notó que a veces el agua caliente se congela antes
+E CRDB Bank;Banco;Dar es-Salam
+E NMB Bank;Banco;Dar es-Salam
+E MeTL;Conglomerado;Dar es-Salam
+E Bakhresa;Alimentos;Dar es-Salam
+E Tanesco;Electricidad;Dodoma
+=CD
+P Kimpa Vita;1684;p;Profetisa del reino del Congo;
+P Patrice Lumumba;1925;h;Líder de la independencia;
+P Denis Mukwege;1955;s;Médico, Nobel de la Paz en 2018;Bukavu
+P Papa Wemba;1949;m;El rey de la rumba congoleña;
+P Dikembe Mutombo;1966;d;Basquetbolista y benefactor;Kinshasa
+P Gims;1986;m;Cantante;Kinshasa
+P Chéri Samba;1956;a;Pintor;
+I ~-18000;Hueso de Ishango;Pueblos del lago Eduardo;Ishango@-0.13,29.60;Tal vez la primera herramienta para contar
+E Gécamines;Cobre y cobalto;Lubumbashi
+E Rawbank;Banco;Kinshasa
+E Snel;Electricidad;Kinshasa
+E Bracongo;Cerveza;Kinshasa
+E Vodacom Congo;Telefonía;Kinshasa
+=CG
+P Pierre Savorgnan de Brazza;1852;e;Explorador que dio nombre a la capital. Nació en Roma;
+P André Matsoua;1899;h;Líder contra el colonialismo;
+P Sony Labou Tansi;1947;l;Novelista;
+P Alain Mabanckou;1966;l;Novelista;
+P Franklin Boukaka;1940;m;Cantante;Brazzaville
+P Serge Ibaka;1989;d;Campeón de la NBA;Brazzaville
+E SNPC;Petróleo;Brazzaville
+E Brasseries du Congo;Bebidas;Brazzaville
+E Coraf;Refinería de petróleo;Pointe-Noire
+E BGFI Congo;Banco;Brazzaville
+=GA
+P Léon M'ba;1902;h;Primer presidente;Libreville
+P Pierre-Claver Akendengué;1943;m;Cantante y poeta;
+P Daniel Cousin;1977;d;Futbolista;Libreville
+P Pierre-Emerick Aubameyang;1989;d;Futbolista. Nació en Francia;
+P Anthony Obame;1988;d;Primera medalla olímpica, en taekwondo;Libreville
+P Angèle Rawiri;1954;l;Primera novelista del país;Port-Gentil
+I ~-1800000000;Reactor nuclear natural de Oklo;La naturaleza;Franceville;El único conocido en el mundo
+E Gabon Oil Company;Petróleo;Libreville
+E Comilog;Manganeso;Moanda
+E BGFIBank;Banco;Libreville
+E Sobraga;Bebidas;Libreville
+E SEEG;Agua y electricidad;Libreville
+=GQ
+P Bonifacio Ondó Edú;1922;h;Líder de la independencia;
+P Leoncio Evita;1929;l;Autor de la primera novela del país;Bata
+P Donato Ndongo-Bidyogo;1950;l;Escritor y periodista;
+P Eric Moussambani;1978;d;El nadador más querido de Sídney 2000;Malabo
+P Concha Buika;1972;m;Cantante española de familia ecuatoguineana;
+E GEPetrol;Petróleo;Malabo
+E Sonagas;Gas;Malabo
+E Segesa;Electricidad;Malabo
+E CCEI Bank;Banco;Malabo
+=CM
+P Rudolf Duala Manga Bell;1873;h;Rey que enfrentó a los alemanes;Duala
+P Ruben Um Nyobè;1913;h;Líder de la independencia;
+P Ferdinand Oyono;1929;l;Autor de «Una vida de boy»;
+P Manu Dibango;1933;m;Saxofonista de «Soul Makossa»;Duala
+P Roger Milla;1952;d;Goleador en el Mundial de 1990;Yaundé
+P Samuel Eto'o;1981;d;Cuatro veces mejor futbolista de África;
+P Yannick Noah;1960;d;Tenista francés criado en Camerún;
+P Francis Ngannou;1986;d;Campeón de artes marciales mixtas;
+I ~2010;CardioPad, tableta para el corazón;Arthur Zang;Yaundé;Lleva estudios a pueblos alejados
+E SNH;Petróleo;Yaundé
+E Eneo;Electricidad;Duala
+E Afriland First Bank;Banco;Yaundé
+E Brasseries du Cameroun;Bebidas;Duala
+E MTN Cameroon;Telefonía;Duala
+=CF
+P Barthélemy Boganda;1910;h;Padre de la independencia;Bobangui@4.05,18.12
+P Étienne Goyémidé;1942;l;Novelista;
+P Catherine Samba-Panza;1954;h;Primera presidenta;
+P Romain Sato;1981;d;Basquetbolista;
+E Socatel;Telefonía;Bangui
+E Enerca;Electricidad;Bangui
+E Mocaf;Cerveza;Bangui
+E Ecobank Centrafrique;Banco;Bangui
+=NG
+P Reina Amina;~1533;h;Reina guerrera;Zaria
+P Usman dan Fodio;1754;p;Maestro que fundó el califato de Sokoto;
+P Chinua Achebe;1930;l;Autor de «Todo se desmorona»;
+P Wole Soyinka;1934;l;Primer Nobel de Literatura africano, en 1986;Abeokuta
+P Fela Kuti;1938;m;Creador del afrobeat;Abeokuta
+P Hakeem Olajuwon;1963;d;Basquetbolista, dos veces campeón de la NBA;Lagos
+P Chimamanda Ngozi Adichie;1977;l;Autora de «Americanah»;Enugu
+P Aliko Dangote;1957;n;El empresario más rico de África;Kano
+P Burna Boy;1991;m;Cantante;Port Harcourt
+I ~1970;Afrobeat;Fela Kuti y Tony Allen;Lagos;
+I ~1990;Nollywood, cine casero gigante;Directores de Lagos;Lagos;
+E NNPC;Petróleo;Abuya
+E Dangote;Cemento y combustibles;Lagos
+E MTN Nigeria;Telefonía;Lagos
+E Zenith Bank;Banco;Lagos
+E BUA;Cemento y alimentos;Lagos
+E Access Bank;Banco;Lagos
+=BJ
+P Béhanzin;1845;h;Rey de Dahomey que resistió a Francia;Abomey
+P Agojie, las guerreras de Dahomey;;h;Un ejército de mujeres;Abomey
+P Paulin Hountondji;1942;p;Filósofo. Nació en Costa de Marfil;
+P Angélique Kidjo;1960;m;Cantante con cinco Grammy;Ouidah
+P Djimon Hounsou;1964;x;Actor de «Diamante de sangre»;Cotonú
+P Stéphane Sessègnon;1984;d;Futbolista;
+E Port Autonome de Cotonou;Puerto;Cotonú
+E SBEE;Electricidad;Cotonú
+E Sobebra;Bebidas;Cotonú
+E MTN Benin;Telefonía;Cotonú
+=TG
+P Sylvanus Olympio;1902;h;Primer presidente;
+P Bella Bellow;1945;m;Cantante;
+P Edem Kodjo;1938;h;Político y escritor;
+P Emmanuel Adebayor;1984;d;Futbolista;Lomé
+P Benjamin Boukpeti;1981;d;Primera medalla olímpica, en canotaje. Nació en Francia;
+E Ecobank;Banco en más de 30 países;Lomé
+E ASKY Airlines;Aerolínea;Lomé
+E SNPT;Fosfatos;Lomé
+E Togocom;Telefonía;Lomé
+=GH
+P Osei Tutu;~1660;h;Fundador del Imperio ashanti;Kumasi
+P Yaa Asantewaa;~1840;h;Reina que enfrentó a los británicos;Kumasi
+P Kwame Nkrumah;1909;h;Llevó al país a la independencia;
+P Kofi Annan;1938;h;Secretario general de la ONU, Nobel de la Paz;Kumasi
+P Ama Ata Aidoo;1942;l;Escritora;
+P Abedi Pelé;1964;d;Tres veces mejor futbolista de África;
+P Michael Essien;1982;d;Futbolista del Chelsea;Accra
+P Anansi;;f;La araña astuta de los cuentos;Kumasi
+I ;Tela kente;Tejedores ashanti;Kumasi;
+I ~1957;Ataúdes con formas divertidas;Carpinteros ga;Accra;
+E GCB Bank;Banco;Accra
+E Ghana National Petroleum;Petróleo;Accra
+E MTN Ghana;Telefonía;Accra
+E Cocobod;Cacao;Accra
+E Volta River Authority;Electricidad;Accra
+=CI
+P Abla Pokou;~1730;h;Reina que fundó el pueblo baulé;
+P Félix Houphouët-Boigny;1905;h;Primer presidente;Yamusukro
+P Bernard Dadié;1916;l;Escritor;Assinie-Mafia
+P Alpha Blondy;1953;m;Cantante de reggae;
+P Didier Drogba;1978;d;Goleador que ayudó a pacificar el país;Abiyán
+P Yaya Touré;1983;d;Cuatro veces mejor futbolista de África;Bouaké
+P Marie-Josée Ta Lou;1988;d;Velocista;
+P Aya de Yopougon;;f;La chica de historieta de Marguerite Abouet;Abiyán
+E Petroci;Petróleo;Abiyán
+E CIE;Electricidad;Abiyán
+E Orange Côte d'Ivoire;Telefonía;Abiyán
+E SIFCA;Aceite de palma y caucho;Abiyán
+E NSIA;Banco y seguros;Abiyán
+=BF
+P Princesa Yennenga;;f;La guerrera a caballo, madre del pueblo mossi;
+P Joseph Ki-Zerbo;1922;p;Historiador;
+P Thomas Sankara;1949;h;Presidente que le dio su nombre actual al país;
+P Francis Kéré;1965;a;Primer africano con el premio Pritzker de arquitectura;
+P Hugues Fabrice Zango;1993;d;Primera medalla olímpica, en salto triple;
+P Yacouba Sawadogo;1946;s;El hombre que detuvo el desierto;
+I 1980;Zaï mejorado para cultivar en suelo seco;Yacouba Sawadogo;Ouahigouya;
+E Sofitex;Algodón;Bobo-Dioulasso
+E Sonabel;Electricidad;Uagadugú
+E Coris Bank;Banco;Uagadugú
+E Onatel;Telefonía;Uagadugú
+E Sonabhy;Combustibles;Uagadugú
+=SN
+P Léopold Sédar Senghor;1906;l;Poeta y primer presidente;
+P Cheikh Anta Diop;1923;p;Historiador;
+P Ousmane Sembène;1923;x;Padre del cine africano;Ziguinchor
+P Mariama Bâ;1929;l;Autora de «Mi carta más larga»;Dakar
+P Youssou N'Dour;1959;m;Cantante de «7 Seconds»;Dakar
+P Sadio Mané;1992;d;Futbolista campeón de África;Sédhiou
+P Akon;1973;m;Cantante estadounidense de familia senegalesa;
+P Omar Sy;1978;x;Actor francés de «Amigos intocables», de padre senegalés;
+E Sonatel;Telefonía;Dakar
+E Senelec;Electricidad;Dakar
+E Petrosen;Petróleo y gas;Dakar
+E Industries Chimiques du Sénégal;Fertilizantes;Dakar
+E Air Sénégal;Aerolínea;Dakar
+=GM
+P Kunta Kinte;~1750;f;El protagonista de «Raíces», de Alex Haley;Juffure@13.34,-16.38
+P Dawda Jawara;1924;h;Primer presidente;
+P Sona Jobarteh;1983;m;Primera mujer maestra de la kora. Nació en Londres;
+P Fatou Bensouda;1961;s;Fiscal de la Corte Penal Internacional;Banjul
+P Gina Bass;1995;d;Velocista;
+E Trust Bank;Banco;Banjul
+E NAWEC;Agua y electricidad;Banjul
+E Africell Gambia;Telefonía;Banjul
+E Banjul Breweries;Bebidas;Banjul
+=GW
+P Amílcar Cabral;1924;h;Líder de la independencia;Bafatá
+P Flora Gomes;1949;x;Director de cine;
+P Abdulai Silá;1958;l;Primer novelista del país;Catió
+P Ansu Fati;2002;d;Futbolista;Bisáu
+E Orange Bissau;Telefonía;Bisáu
+E EAGB;Agua y electricidad;Bisáu
+E Banco da África Ocidental;Banco;Bisáu
+=GN
+P Samori Touré;~1830;h;Líder que resistió dieciséis años a Francia;
+P Camara Laye;1928;l;Autor de «El niño negro»;Kouroussa
+P Mory Kanté;1950;m;Cantante de «Yéké Yéké»;
+P Naby Keïta;1995;d;Futbolista;Conakri
+P Serhou Guirassy;1996;d;Goleador. Nació en Francia;
+E Compagnie des Bauxites de Guinée;Bauxita;Kamsar
+E SMB-Winning;Bauxita;Conakri
+E Orange Guinée;Telefonía;Conakri
+E EDG;Electricidad;Conakri
+=SL
+P Bai Bureh;~1840;h;Jefe que se rebeló contra los británicos;
+P Sengbe Pieh;~1814;h;Encabezó la rebelión del barco Amistad;
+P Milton Margai;1895;h;Primer jefe de gobierno;
+P Ishmael Beah;1980;l;Escritor que fue niño soldado;
+P Idris Elba;1972;x;Actor inglés de padre sierraleonés;
+P Mohamed Kallon;1979;d;Futbolista;Kenema
+E Rokel Commercial Bank;Banco;Freetown
+E Sierra Rutile;Titanio;Freetown
+E Africell;Telefonía;Freetown
+E Sierra Leone Brewery;Cerveza;Freetown
+=LR
+P Joseph Jenkins Roberts;1809;h;Primer presidente. Nació en Estados Unidos;
+P Ellen Johnson Sirleaf;1938;h;Primera presidenta elegida de África, Nobel de la Paz;Monrovia
+P Leymah Gbowee;1972;s;Movilizó a las mujeres por la paz, Nobel en 2011;
+P George Weah;1966;d;Balón de Oro en 1995 y presidente;Monrovia
+P Helene Cooper;1966;l;Periodista, ganadora del Pulitzer;Monrovia
+I ~1833;Escritura vai;Momolu Duwalu Bukele;Robertsport;Inventó un silabario para su idioma
+E Firestone Liberia;Caucho;Harbel@6.28,-10.35
+E ArcelorMittal Liberia;Hierro;Buchanan
+E Lonestar MTN;Telefonía;Monrovia
+E Monrovia Breweries;Cerveza;Monrovia
+=CV
+P Eugénio Tavares;1867;l;Poeta y músico;
+P Baltasar Lopes;1907;l;Novelista de «Chiquinho»;
+P Aristides Pereira;1923;h;Primer presidente;
+P Cesária Évora;1941;m;La diva descalza;Mindelo
+P Ryan Mendes;1990;d;Goleador de la selección;
+P Vozinha;1986;d;Arquero de la selección en el Mundial de 2026;
+P David de Pina;;d;Boxeador, primera medalla olímpica del país, en 2024;
+E Electra;Agua y electricidad;Praia
+E CVTelecom;Telefonía;Praia
+E Banco Comercial do Atlântico;Banco;Praia
+E Cabo Verde Airlines;Aerolínea;Praia
+=ST
+P Rei Amador;;h;Encabezó la gran rebelión de 1595;
+P Almada Negreiros;1893;a;Pintor y escritor portugués;Trindade
+P Alda do Espírito Santo;1926;l;Poeta;Santo Tomé
+P Conceição Lima;1961;l;Poeta;
+P Manuel Pinto da Costa;1937;h;Primer presidente;
+E STP Airways;Aerolínea;Santo Tomé
+E EMAE;Agua y electricidad;Santo Tomé
+E CST;Telefonía;Santo Tomé
+=AO
+P Reina Nzinga;~1583;h;Resistió treinta años a los portugueses;Malanje
+P Agostinho Neto;1922;h;Poeta y primer presidente;
+P Pepetela;1941;l;Novelista de «Mayombe»;Benguela
+P José Eduardo Agualusa;1960;l;Novelista;Huambo
+P Bonga;1942;m;Cantante de semba;
+P Leila Lopes;1986;x;Miss Universo 2011;Benguela
+P Pedro Mantorras;1982;d;Futbolista;
+E Sonangol;Petróleo;Luanda
+E Endiama;Diamantes;Luanda
+E BAI;Banco;Luanda
+E Unitel;Telefonía;Luanda
+E TAAG;Aerolínea;Luanda
+E Refriango;Bebidas;Luanda
+=ZM
+P Kenneth Kaunda;1924;h;Primer presidente;Chinsali
+P Alice Lenshina;~1920;p;Fundadora de una iglesia;
+P Kalusha Bwalya;1963;d;Mejor futbolista de África en 1988;Mufulira
+P Namwali Serpell;1980;l;Novelista;Lusaka
+P Dambisa Moyo;1969;c;Economista;Lusaka
+P Barbra Banda;2000;d;Goleadora;Lusaka
+P Muzala Samukonga;2002;d;Medallista olímpico de 400 metros;
+E ZCCM-IH;Minería;Lusaka
+E First Quantum Zambia;Cobre;Solwezi
+E Zesco;Electricidad;Lusaka
+E Zanaco;Banco;Lusaka
+E Zambeef;Alimentos;Lusaka
+=ZW
+P Nehanda Nyakasikana;~1840;h;Guía espiritual de la primera rebelión;
+P Lobengula;~1845;h;Rey de los ndebele;
+P Joshua Nkomo;1917;h;Líder de la independencia;
+P Doris Lessing;1919;l;Nobel de Literatura en 2007, criada en el país. Nació en Irán;
+P Oliver Mtukudzi;1952;m;Cantante;Harare
+P Tsitsi Dangarembga;1959;l;Novelista de «Condiciones nerviosas»;
+P Kirsty Coventry;1983;d;Nadadora y presidenta del Comité Olímpico;Harare
+I ~1200;Ciudad de piedra sin cemento;Constructores shona;Masvingo;Gran Zimbabue
+E Delta Corporation;Bebidas;Harare
+E Econet Wireless;Telefonía;Harare
+E Zimplats;Platino;Kadoma
+E CBZ;Banco;Harare
+E Innscor Africa;Alimentos;Harare
+=MW
+P John Chilembwe;1871;h;Pastor que se rebeló contra el colonialismo;
+P Jack Mapanje;1944;l;Poeta;
+P Joyce Banda;1950;h;Primera presidenta;Zomba
+P Tabitha Chawinga;1996;d;Futbolista;
+P William Kamkwamba;1987;c;El niño que domó el viento;
+I 2001;Molino de viento hecho con chatarra;William Kamkwamba;Kasungu;Tenía 14 años y llevó luz a su casa
+E Press Corporation;Conglomerado;Blantyre
+E National Bank of Malawi;Banco;Blantyre
+E Escom;Electricidad;Blantyre
+E Illovo Sugar Malawi;Azúcar;Limbe
+=MZ
+P Ngungunhane;~1850;h;Último emperador de Gaza;
+P Eduardo Mondlane;1920;h;Fundador del movimiento de independencia;
+P Samora Machel;1933;h;Primer presidente;
+P Malangatana;1936;a;Pintor;
+P Mia Couto;1955;l;Novelista de «Tierra sonámbula»;Beira
+P Graça Machel;1945;s;Defensora de la infancia;
+P Maria de Lurdes Mutola;1972;d;Oro olímpico en 800 metros;Maputo
+P Eusébio;1942;d;Goleador del Mundial de 1966 con Portugal;Maputo
+E Mozal;Aluminio;Matola
+E Cahora Bassa;Energía del agua;Songo@-15.61,32.77
+E Millennium bim;Banco;Maputo
+E EDM;Electricidad;Maputo
+E Cervejas de Moçambique;Cerveza;Maputo
+=MG
+P Andrianampoinimerina;~1745;h;Rey que comenzó a unir la isla;Antananarivo
+P Radama I;1793;h;Unificó casi toda la isla;Antananarivo
+P Ranavalona III;1861;h;Última reina;Antananarivo
+P Jean-Joseph Rabearivelo;~1901;l;Poeta;Antananarivo
+P Rossy;1960;m;Músico;Antananarivo
+P Jaojoby;1955;m;El rey del salegy;
+P Faneva Andriantsima;1984;d;Goleador y capitán de la selección;
+I ;Valiha, arpa de bambú;Músicos malgaches;Antananarivo;
+E Jirama;Agua y electricidad;Antananarivo
+E Axian;Telefonía y energía;Antananarivo
+E Ambatovy;Níquel y cobalto;Toamasina
+E Star;Bebidas;Antananarivo
+E Madagascar Airlines;Aerolínea;Antananarivo
+=MU
+P Seewoosagur Ramgoolam;1900;h;Llevó al país a la independencia;
+P J. M. G. Le Clézio;1940;l;Nobel de Literatura en 2008, de familia mauriciana. Nació en Francia;
+P Malcolm de Chazal;1902;l;Escritor y pintor;
+P Kaya;1960;m;Creador del seggae;
+P Ameenah Gurib-Fakim;1959;c;Bióloga y primera presidenta;
+P Bruno Julie;1978;d;Boxeador, primera medalla olímpica;
+P El dodo;;f;El ave extinta, símbolo del país;Port Louis
+E MCB Group;Banco;Port Louis
+E SBM;Banco;Port Louis
+E IBL;Conglomerado;Port Louis
+E Air Mauritius;Aerolínea;Port Louis
+E Beachcomber;Hoteles;Curepipe
+=SC
+P James Mancham;1939;h;Primer presidente;Victoria
+P Antoine Abel;1934;l;Padre de la literatura de las islas;
+P Danny Faure;1962;h;Presidente que protegió buena parte del mar. Nació en Uganda;
+E Air Seychelles;Aerolínea;Victoria
+E Indian Ocean Tuna;Atún;Victoria
+E Seychelles Trading;Comercio;Victoria
+E Cable & Wireless Seychelles;Telefonía;Victoria
+=KM
+P Djoumbé Fatima;~1837;h;Reina de la isla de Mohéli;
+P Salim Hatubou;1972;l;Escritor de cuentos;
+P Nawal;1965;m;Cantante;
+P El Fardou Ben Nabouhane;1989;d;Goleador de la selección. Nació en Mayotte;
+E Comores Télécom;Telefonía;Moroni
+E Sonelec;Electricidad;Moroni
+E Banque pour l'Industrie et le Commerce;Banco;Moroni
+=ZA
+P Shaka Zulú;~1787;h;Rey que creó la nación zulú;
+P Nelson Mandela;1918;h;Preso 27 años, presidente y Nobel de la Paz;
+P Desmond Tutu;1931;p;Arzobispo contra el apartheid, Nobel en 1984;Klerksdorp
+P Miriam Makeba;1932;m;Mama África;Johannesburgo
+P Nadine Gordimer;1923;l;Novelista, Nobel de Literatura en 1991;Springs
+P J. M. Coetzee;1940;l;Novelista, Nobel de Literatura en 2003;Ciudad del Cabo
+P Charlize Theron;1975;x;Actriz ganadora de un Óscar;Benoni
+P Trevor Noah;1984;x;Comediante;Johannesburgo
+P Elon Musk;1971;n;Fundador de SpaceX;Pretoria
+P Siya Kolisi;1991;d;Capitán bicampeón mundial de rugby;
+I 1967;Trasplante de corazón;Christiaan Barnard;Ciudad del Cabo;
+I 1963;Bloques que frenan las olas;Eric Merrifield;East London;Se llaman dolosse
+I ~-71000;Dibujo más antiguo conocido;Habitantes de la cueva Blombos;Blombos@-34.41,21.22;
+=NA
+P Hendrik Witbooi;~1830;h;Jefe nama que resistió a los alemanes;
+P Samuel Maharero;1856;h;Jefe de los herero;
+P Sam Nujoma;1929;h;Padre de la nación;
+P Frankie Fredericks;1967;d;Cuatro medallas olímpicas de plata;Windhoek
+P Christine Mboma;2003;d;Medallista olímpica de 200 metros;
+P Neshani Andreas;1964;l;Novelista;
+P Collin Benjamin;1978;d;Futbolista;Windhoek
+E Namdeb;Diamantes;Oranjemund
+E NamPower;Electricidad;Windhoek
+E Capricorn;Banco;Windhoek
+E Namibia Breweries;Cerveza Windhoek;Windhoek
+E O&L;Conglomerado;Windhoek
+=BW
+P Khama III;~1837;h;Rey que protegió su tierra;Serowe
+P Seretse Khama;1921;h;Primer presidente;Serowe
+P Unity Dow;1959;l;Jueza y novelista;Mochudi
+P Bessie Head;1937;l;Novelista. Nació en Sudáfrica;
+P Nijel Amos;1994;d;Primera medalla olímpica del país;
+P Letsile Tebogo;2003;d;Oro olímpico en 200 metros en 2024;
+P Precious Ramotswe;;f;La detective de las novelas de Alexander McCall Smith;Gaborone
+E Debswana;Diamantes;Gaborone
+E First National Bank Botswana;Banco;Gaborone
+E Choppies;Supermercados;Gaborone
+E Letshego;Préstamos;Gaborone
+E Botswana Power;Electricidad;Gaborone
+=LS
+P Moshoeshoe I;~1786;h;Fundador de la nación;Butha-Buthe
+P Thomas Mofolo;1876;l;Autor de «Chaka»;Mafeteng
+P Tebello Ramakongoana;1996;d;Maratonista;
+P Zakes Mda;1948;l;Novelista criado en Lesoto. Nació en Sudáfrica;
+E Letšeng Diamonds;Diamantes;Mokhotlong
+E Vodacom Lesotho;Telefonía;Maseru
+E Maluti Mountain Brewery;Cerveza;Maseru
+E Lesotho Highlands Development;Agua y energía;Maseru
+=SZ
+P Mswati II;~1820;h;Rey que dio nombre al país;
+P Sobhuza II;1899;h;Reinó casi 83 años;
+P Labotsibeni Mdluli;~1859;h;Reina madre que recuperó tierras;
+P Richard E. Grant;1957;x;Actor;Mbabane
+P Sibusiso Matsenjwa;1988;d;Velocista;
+E Royal Eswatini Sugar;Azúcar;Siteki
+E Eswatini Electricity;Electricidad;Mbabane
+E Nedbank Eswatini;Banco;Mbabane
+E MTN Eswatini;Telefonía;Mbabane
+=RE
+P Roland Garros;1888;e;Aviador que le dio nombre al torneo de tenis;Saint-Denis
+P Edmond Albius;1829;c;Esclavizado que descubrió cómo cultivar vainilla;Sainte-Suzanne
+P Dimitri Payet;1987;d;Futbolista;
+P Danyèl Waro;1955;m;Cantante de maloya;Le Tampon
+I 1841;Polinización a mano de la vainilla;Edmond Albius;Sainte-Suzanne;Tenía 12 años
+=SH
+P Napoleón Bonaparte;1769;h;Murió en la isla en 1821, desterrado;
+=YT
+P Toifilou Maoulida;1979;d;Futbolista;

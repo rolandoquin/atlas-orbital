@@ -51,13 +51,14 @@ export function lideres(f, mundo, J) {
   if (f.de) { const s = J.f[f.de], q = mundo.porIso[f.de], x = s?.l?.[0]; return x ? `<div class="lids"><div><small>Territorio de ${esc(q.n)}</small><b>${esc(x[1])}</b><span>${esc(x[0].toLowerCase())} de ${esc(q.n)}</span></div></div>` : ''; }
   return '';
 }
-// base: datos esenciales que ya arma la ficha; vecinos: nombres
-export function secciones(f, p, base, mundo, vecinos) {
+// base: datos esenciales que ya arma la ficha; vecinos: nombres; extra: pestañas ya armadas, [título, html]
+export function secciones(f, p, base, mundo, vecinos, extra = []) {
   for (const [k, t] of [['pob', 'Población'], ['sup', 'Superficie'], ['den', 'Habitantes por km²']]) { const r = f.d?.[k]?.[2]; if (r) base = base.replace(new RegExp(`<div><dt>(${t}[^<]*)</dt><dd>([^<]*)</dd>`), (_, a, b) => `<div class="cif" role="button" tabindex="0" data-ind="${k}"><dt>${a}</dt><dd>${b}<small>${r}.º de ${f.n[k]}</small></dd>`); }
   const G = [['General', base + dato('Gobierno', f.g, true) + dato('Nombre oficial', f.o, true) + dato('Independencia', f.in, true) + dato('Fiesta nacional', f.fi) + dato('Símbolo nacional', May(f.si)) + dato('Prefijo telefónico', f.tel) + dato('Dominio de internet', f.dom) + dato('Se maneja por', f.man === 1 ? 'La izquierda' : f.man === 0 ? 'La derecha' : '')],
-    ['Gente', ['vid', 'eda', 'fec', 'dem', 'urb', 'red', 'alf', 'inm', 'med'].map(k => cifra(k, f)).join('') + (f.rel ? dato('Religión', May(lista(f.rel.map(([n, v]) => `${n} ${v} %`))), true) : '')],
+    ...extra.map(x => [...x, true]),
+    ['Población', ['vid', 'eda', 'fec', 'dem', 'urb', 'red', 'alf', 'inm', 'med'].map(k => cifra(k, f)).join('') + (f.rel ? dato('Religión', May(lista(f.rel.map(([n, v]) => `${n} ${v} %`))), true) : '')],
     ['Economía', ['pib', 'ppa', 'cre', 'inf', 'des', 'gin', 'exp', 'mil'].map(k => cifra(k, f)).join('') + (f.ve ? dato('Lo que más vende', May(lista(f.ve)), true) : '') + (f.so ? dato('A quién le vende', lista(f.so.map(([c, v]) => `${mundo.porIso[c]?.n || c} ${v} %`)), true) : '') + (f.re ? dato('Recursos naturales', May(lista(f.re)), true) : '')],
     ['Territorio', (f.al ? dato('Punto más alto', (f.al[0] ? f.al[0] + ', ' : '') + num(f.al[1]) + ' m', true) : '') + ['cos', 'bos', 'ren', 'co2', 'cop', 'pat', 'aer'].map(k => cifra(k, f)).join('') + dato('Limita con', vecinos, true)]].filter(x => x[1]);
   const pie = `<p class="nota">Los puestos van de mayor a menor. Tocá una cifra para verla en todo el mundo.</p>`;
-  return `<div class="seg pes" role="tablist">${G.map(([t], i) => `<button role="tab" aria-selected="${!i}" data-pes="${i}">${t}</button>`).join('')}</div>${G.map(([, h], i) => `<div class="pan" data-pan="${i}"${i ? ' hidden' : ''}><dl class="hechos">${h}</dl>${i ? pie : ''}</div>`).join('')}`;
+  return `<div class="seg pes" role="tablist">${G.map(([t], i) => `<button role="tab" aria-selected="${!i}" data-pes="${t}">${t}</button>`).join('')}</div>${G.map(([t, h, suelto], i) => `<div class="pan" data-pan="${t}"${i ? ' hidden' : ''}>${suelto ? h : `<dl class="hechos">${h}</dl>${i ? pie : ''}`}</div>`).join('')}`;
 }

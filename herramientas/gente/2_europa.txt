@@ -1,0 +1,653 @@
+=ES
+P Miguel de Cervantes;1547;l;Autor de «Don Quijote de la Mancha»;Alcalá de Henares
+P Pablo Picasso;1881;a;Pintor del «Guernica»;Málaga
+P Salvador Dalí;1904;a;Pintor surrealista de los relojes derretidos;Figueras
+P Antoni Gaudí;1852;a;Arquitecto de la Sagrada Familia;Reus
+P Federico García Lorca;1898;l;Poeta y dramaturgo;Fuente Vaqueros
+P Isabel la Católica;1451;h;Reina que unió Castilla y Aragón;
+P Santiago Ramón y Cajal;1852;c;Descubrió cómo son las neuronas, Nobel en 1906;
+P Rafael Nadal;1986;d;Tenista con catorce títulos en Roland Garros;Manacor
+P Penélope Cruz;1974;x;Actriz ganadora de un Óscar;Alcobendas
+P Rosalía;1992;m;Cantante que mezcla flamenco y pop;
+P Don Quijote;;f;El hidalgo que peleaba contra molinos de viento;Alcázar de San Juan
+I 1888;Submarino eléctrico;Isaac Peral;Cádiz;
+I 1923;Autogiro;Juan de la Cierva;Madrid;El antecesor del helicóptero
+I 1937;Futbolín;Alejandro Finisterre;Barcelona;Lo ideó para chicos heridos en la guerra. Hubo juegos parecidos antes
+I 1956;Fregona;Manuel Jalón;Zaragoza;El trapeador con balde y escurridor
+I 1958;Chupetín Chupa Chups;Enric Bernat;Barcelona;El logo lo dibujó Dalí
+=PT
+P Vasco da Gama;~1469;e;Llegó por mar de Europa a la India;Sines
+P Enrique el Navegante;1394;e;Príncipe que impulsó las exploraciones;Oporto
+P Luís de Camões;~1524;l;Poeta de «Los lusíadas»;Lisboa
+P Fernando Pessoa;1888;l;Poeta de muchos nombres;Lisboa
+P José Saramago;1922;l;Novelista, Nobel de Literatura en 1998;
+P Amália Rodrigues;1920;m;La reina del fado;Lisboa
+P Cristiano Ronaldo;1985;d;Futbolista con cinco Balones de Oro;Funchal
+I ~1440;Carabela;Constructores de barcos;Lagos;Barco liviano que podía navegar contra el viento
+I 1927;Radiografía de las arterias del cerebro;Egas Moniz;Lisboa;
+I 1991;Peaje sin parar en toda una red de autopistas;Via Verde;Lisboa;
+I 1995;Tarjeta prepaga para el celular;TMN;Lisboa;
+=FR
+P Juana de Arco;1412;h;Campesina que guio al ejército francés;
+P Napoleón Bonaparte;1769;h;Emperador;Ajaccio
+P Voltaire;1694;p;Filósofo que defendió la tolerancia;París
+P Victor Hugo;1802;l;Autor de «Los miserables»;Besançon
+P Claude Monet;1840;a;Pintor de los nenúfares;París
+P Simone de Beauvoir;1908;p;Filósofa de «El segundo sexo»;París
+P Coco Chanel;1883;n;Diseñadora de moda;Saumur
+P Édith Piaf;1915;m;Cantante de «La vie en rose»;París
+P Zinedine Zidane;1972;d;Campeón del mundo de fútbol en 1998;Marsella
+P Kylian Mbappé;1998;d;Futbolista, campeón del mundo en 2018;París
+P Astérix;;f;El galo que resistía a los romanos;Rennes
+I 1642;Calculadora mecánica;Blaise Pascal;Ruan;La hizo a los 19 años
+I 1783;Globo aerostático con pasajeros;Hermanos Montgolfier;París;
+I 1816;Estetoscopio;René Laennec;París;
+I 1824;Sistema braille;Louis Braille;París;Lo creó a los 15 años
+I 1826;Fotografía;Nicéphore Niépce;Chalon-sur-Saône;
+I 1885;Vacuna contra la rabia;Louis Pasteur;París;
+I 1895;Cinematógrafo;Hermanos Lumière;Lyon;
+I 1898;Radio y polonio;Marie y Pierre Curie;París;Dos elementos nuevos
+I 1943;Tanque para respirar bajo el agua;Jacques Cousteau y Émile Gagnan;París;
+I 1946;Bikini;Louis Réard;París;
+I 1974;Tarjeta con chip;Roland Moreno;París;
+=IT
+P Julio César;-100;h;General y dictador romano;Roma
+P Dante Alighieri;1265;l;Autor de la «Divina comedia»;Florencia
+P Leonardo da Vinci;1452;a;Pintor de la «Mona Lisa» e inventor;Vinci@43.78,10.92
+P Miguel Ángel;1475;a;Escultor del «David»;
+P Galileo Galilei;1564;c;Astrónomo que apuntó un telescopio al cielo;Pisa
+P Cristóbal Colón;1451;e;Navegante que llegó a América en 1492;Génova
+P Marco Polo;1254;e;Viajero que contó cómo era China;Venecia
+P Francisco de Asís;1181;p;Santo que eligió la pobreza;Asís
+P Maria Montessori;1870;s;Educadora que cambió la escuela;
+P Federico Fellini;1920;x;Director de «La dolce vita»;Rímini
+P Sophia Loren;1934;x;Actriz;Roma
+P Luciano Pavarotti;1935;m;Tenor;Módena
+P Pinocho;;f;El muñeco de madera que quería ser un chico;Florencia
+I ~1286;Anteojos;Artesanos de Pisa;Pisa;
+I 1643;Barómetro;Evangelista Torricelli;Florencia;
+I ~1700;Piano;Bartolomeo Cristofori;Florencia;
+I 1800;Pila eléctrica;Alessandro Volta;Como;
+I 1871;Teletrófono;Antonio Meucci;Nueva York;Un antecesor del teléfono
+I 1889;Pizza margarita;Raffaele Esposito;Nápoles;
+I 1895;Telégrafo sin hilos;Guglielmo Marconi;Bolonia;El comienzo de la radio
+I 1933;Cafetera moka;Alfonso Bialetti;Omegna;
+=GB
+P William Shakespeare;1564;l;Autor de «Romeo y Julieta»;Stratford-upon-Avon
+P Isabel II;1926;h;Reinó durante 70 años;Londres
+P Winston Churchill;1874;h;Primer ministro en la Segunda Guerra Mundial;
+P Isaac Newton;1643;c;Explicó la gravedad;
+P Charles Darwin;1809;c;Explicó la evolución de las especies;Shrewsbury
+P Ada Lovelace;1815;c;Escribió el primer programa de computadora;Londres
+P Jane Austen;1775;l;Autora de «Orgullo y prejuicio»;
+P Charles Chaplin;1889;x;Actor y director, creador de Charlot;Londres
+P John Lennon;1940;m;Músico de los Beatles;Liverpool
+P J. K. Rowling;1965;l;Autora de «Harry Potter»;Yate
+P Stephen Hawking;1942;c;Físico que estudió los agujeros negros;Oxford
+P David Beckham;1975;d;Futbolista;Londres
+P Sherlock Holmes;;f;El detective de Baker Street;Londres
+I 1769;Máquina de vapor moderna;James Watt;Glasgow;
+I 1796;Vacuna contra la viruela;Edward Jenner;Berkeley@51.69,-2.46;La primera vacuna
+I 1804;Locomotora de vapor;Richard Trevithick;Merthyr Tydfil;
+I 1840;Estampilla de correo;Rowland Hill;Londres;
+I 1863;Subte;Metropolitan Railway;Londres;El primero del mundo
+I 1863;Reglas del fútbol moderno;Football Association;Londres;
+I 1926;Televisión;John Logie Baird;Londres;
+I 1928;Penicilina;Alexander Fleming;Londres;
+I 1936;Idea de la computadora moderna;Alan Turing;Cambridge;
+I 1978;Bebé nacido por fecundación in vitro;Edwards, Steptoe y Purdy;Oldham;
+I 1996;Oveja Dolly, primer mamífero clonado de un adulto;Ian Wilmut y su equipo;Edimburgo;
+=IE
+P Oscar Wilde;1854;l;Autor de «El retrato de Dorian Gray»;Dublín
+P James Joyce;1882;l;Novelista de «Ulises»;Dublín
+P Samuel Beckett;1906;l;Autor de «Esperando a Godot»;Dublín
+P San Patricio;~385;p;Patrono del país. Nació en Gran Bretaña;
+P Michael Collins;1890;h;Líder de la independencia;Clonakilty
+P Mary Robinson;1944;h;Primera presidenta;Ballina
+P Bono;1960;m;Cantante de U2;Dublín
+P Cillian Murphy;1976;x;Actor de «Oppenheimer»;Cork
+I 1844;Aguja hueca para inyecciones;Francis Rynd;Dublín;
+I 1845;Telescopio gigante de Birr;William Parsons;Birr;El más grande del mundo durante 70 años
+I 1851;Estetoscopio para los dos oídos;Arthur Leared;Dublín;
+=NL
+P Rembrandt;1606;a;Pintor de «La ronda de noche»;Leiden
+P Johannes Vermeer;1632;a;Pintor de «La joven de la perla»;Delft
+P Vincent van Gogh;1853;a;Pintor de «La noche estrellada»;Zundert
+P Erasmo de Róterdam;~1466;p;Humanista;Róterdam
+P Baruch Spinoza;1632;p;Filósofo;Ámsterdam
+P Ana Frank;1929;l;Escribió su diario escondida en Ámsterdam. Nació en Alemania;
+P Johan Cruyff;1947;d;Cambió la manera de jugar al fútbol;Ámsterdam
+P Max Verstappen;1997;d;Campeón de Fórmula 1. Nació en Bélgica;
+I 1602;Primera bolsa de valores moderna;Compañía de las Indias Orientales;Ámsterdam;
+I 1608;Telescopio;Hans Lippershey;Midelburgo;
+I 1656;Reloj de péndulo;Christiaan Huygens;La Haya;
+I 1676;Bacterias vistas por primera vez;Anton van Leeuwenhoek;Delft;Con microscopios que hacía él mismo
+I 1943;Riñón artificial;Willem Kolff;Kampen;
+I 1963;Casete;Lou Ottens;Eindhoven;
+I 1982;Disco compacto;Philips y Sony;Eindhoven;
+=BE
+P Pieter Brueghel el Viejo;~1525;a;Pintor de la vida campesina;Bruselas
+P René Magritte;1898;a;Pintor surrealista de «Esto no es una pipa»;Lessines
+P Hergé;1907;a;Dibujante, creador de Tintín;Bruselas
+P Audrey Hepburn;1929;x;Actriz de «Desayuno en Tiffany's»;Bruselas
+P Jacques Brel;1929;m;Cantautor de «Ne me quitte pas»;Bruselas
+P Georges Simenon;1903;l;Novelista del comisario Maigret;Lieja
+P Eddy Merckx;1945;d;Ciclista, cinco Tours de Francia;
+P Kevin De Bruyne;1991;d;Futbolista;Gante
+P Tintín;;f;El reportero que viaja con su perro Milú;Bruselas
+I 1569;Mapa para navegar en línea recta;Gerardus Mercator;Duisburgo;Nació en Rupelmonde
+I ~1760;Patines de ruedas;John Joseph Merlin;Londres;Nació en Huy
+I 1846;Saxofón;Adolphe Sax;París;Nació en Dinant
+I 1860;Motor de gas;Étienne Lenoir;París;Nació en Mussy-la-Ville
+I 1907;Baquelita, el primer plástico sintético;Leo Baekeland;Yonkers;Nació en Gante
+I 1912;Bombón relleno;Jean Neuhaus;Bruselas;
+I 1931;Idea del Big Bang;Georges Lemaître;Lovaina;
+=LU
+P Robert Schuman;1886;h;Uno de los padres de la Unión Europea;Luxemburgo
+P Edward Steichen;1879;a;Fotógrafo;
+P Gabriel Lippmann;1845;c;Nobel de Física en 1908;
+P Charly Gaul;1932;d;Ciclista, ganador del Tour de Francia;Luxemburgo
+P Andy Schleck;1985;d;Ciclista, ganador del Tour de 2010;Luxemburgo
+I 1891;Fotografía en color con luz;Gabriel Lippmann;París;
+=DE
+P Johann Sebastian Bach;1685;m;Compositor;Eisenach
+P Ludwig van Beethoven;1770;m;Compositor que siguió creando ya sordo;Bonn
+P Johann Wolfgang von Goethe;1749;l;Autor de «Fausto»;Fráncfort del Meno
+P Jacob Grimm;1785;l;Recopiló cuentos con su hermano Wilhelm;Hanau
+P Martín Lutero;1483;p;Inició la Reforma protestante;Eisleben
+P Karl Marx;1818;p;Filósofo de «El capital»;Tréveris
+P Albert Einstein;1879;c;Físico de la teoría de la relatividad;Ulm
+P Sophie Scholl;1921;s;Estudiante que enfrentó al nazismo;
+P Marlene Dietrich;1901;x;Actriz y cantante;Berlín
+P Angela Merkel;1954;h;Gobernó dieciséis años;Hamburgo
+P Michael Schumacher;1969;d;Siete veces campeón de Fórmula 1;Hürth
+P Steffi Graf;1969;d;Tenista, ganó los cuatro grandes y el oro en 1988;Mannheim
+I ~1450;Imprenta de tipos móviles;Johannes Gutenberg;Maguncia;
+I 1817;Bicicleta sin pedales;Karl Drais;Mannheim;
+I 1886;Auto con motor a nafta;Karl Benz;Mannheim;
+I 1893;Motor diésel;Rudolf Diesel;Augsburgo;
+I 1895;Rayos X;Wilhelm Röntgen;Wurzburgo;
+I 1897;Aspirina;Felix Hoffmann, en Bayer;Wuppertal;
+I 1941;Computadora programable Z3;Konrad Zuse;Berlín;
+I 1995;Formato MP3;Karlheinz Brandenburg y su equipo;Erlangen;
+I 2020;Vacuna de ARN mensajero contra el covid;Özlem Türeci y Uğur Şahin;Maguncia;
+=CH
+P Jean-Jacques Rousseau;1712;p;Filósofo de «El contrato social»;Ginebra
+P Henri Dunant;1828;s;Fundador de la Cruz Roja, primer Nobel de la Paz;Ginebra
+P Johanna Spyri;1827;l;Autora de «Heidi»;
+P Paul Klee;1879;a;Pintor;
+P Le Corbusier;1887;a;Arquitecto;La Chaux-de-Fonds
+P Alberto Giacometti;1901;a;Escultor de figuras muy flacas;
+P Roger Federer;1981;d;Tenista con veinte títulos de Grand Slam;Basilea
+P Heidi;;f;La nena que vivía en los Alpes con su abuelo;Maienfeld
+P Guillermo Tell;;f;El ballestero de la leyenda de la manzana;Altdorf
+I 1875;Chocolate con leche;Daniel Peter;Vevey;
+I 1891;Navaja suiza;Karl Elsener;Schwyz;
+I 1938;Café soluble Nescafé;Max Morgenthaler;Vevey;
+I 1955;Velcro;George de Mestral;Morges;Se inspiró en los abrojos que se pegaban a su perro
+I 1989;World Wide Web;Tim Berners-Lee, en el CERN;Ginebra;
+=AT
+P Wolfgang Amadeus Mozart;1756;m;Compositor desde los cinco años;Salzburgo
+P Franz Schubert;1797;m;Compositor de canciones;Viena
+P María Teresa I de Austria;1717;h;Gobernó el Imperio cuarenta años;Viena
+P Gustav Klimt;1862;a;Pintor de «El beso»;Viena
+P Sigmund Freud;1856;p;Creó el psicoanálisis en Viena. Nació en la actual Chequia;
+P Stefan Zweig;1881;l;Escritor de «Novela de ajedrez»;Viena
+P Arnold Schwarzenegger;1947;x;Actor de «Terminator»;Graz
+P Niki Lauda;1949;d;Tricampeón de Fórmula 1;Viena
+I 1900;Bola de cristal con nieve;Erwin Perzy;Viena;
+I 1901;Grupos sanguíneos;Karl Landsteiner;Viena;
+I 1942;Señal que salta de frecuencia;Hedy Lamarr y George Antheil;Los Ángeles;Una actriz de Viena. El bluetooth usa una idea parecida
+=PL
+P Nicolás Copérnico;1473;c;Explicó que la Tierra gira alrededor del Sol;Toruń
+P Marie Curie;1867;c;La única persona con Nobel en dos ciencias distintas;Varsovia
+P Frédéric Chopin;1810;m;Compositor y pianista;
+P Juan Pablo II;1920;p;Papa durante 26 años;Wadowice
+P Lech Wałęsa;1943;h;Líder del sindicato Solidaridad;
+P Wisława Szymborska;1923;l;Poeta, Nobel de Literatura en 1996;Kórnik
+P Robert Lewandowski;1988;d;Goleador del Bayern y el Barcelona;Varsovia
+P Iga Świątek;2001;d;Tenista, ganadora de Roland Garros y Wimbledon;Varsovia
+P Geralt de Rivia;;f;El brujo de los libros de Andrzej Sapkowski;Łódź
+I 1853;Lámpara de querosén;Ignacy Łukasiewicz;Leópolis;
+I 1912;La palabra «vitamina»;Casimir Funk;Londres;
+I 1932;Primer descifrado de la máquina Enigma;Marian Rejewski;Varsovia;
+I 1941;Detector de minas portátil;Józef Kosacki;Saint Andrews;
+=CZ
+P Jan Hus;~1370;p;Reformador religioso;Husinec
+P Antonín Dvořák;1841;m;Compositor de la sinfonía «Del Nuevo Mundo»;
+P Franz Kafka;1883;l;Autor de «La metamorfosis»;Praga
+P Milan Kundera;1929;l;Autor de «La insoportable levedad del ser»;Brno
+P Václav Havel;1936;h;Dramaturgo y presidente;Praga
+P Alfons Mucha;1860;a;Artista de los carteles modernistas;Ivančice
+P Emil Zátopek;1922;d;Ganó 5.000, 10.000 y maratón en 1952;Kopřivnice
+P Martina Navratilova;1956;d;Tenista con nueve títulos en Wimbledon;Praga
+P El buen soldado Švejk;;f;El soldado que se burla de la guerra;Praga
+I 1842;Cerveza rubia pilsner;Josef Groll;Pilsen;
+I 1843;Terrón de azúcar;Jakub Kryštof Rad;Dačice;
+I 1865;Leyes de la herencia;Gregor Mendel;Brno;Un monje que cruzaba arvejas
+I 1920;La palabra «robot»;Karel Čapek;Praga;La usó en una obra de teatro
+I 1961;Lentes de contacto blandas;Otto Wichterle;Praga;
+=SK
+P Juraj Jánošík;1688;h;El Robin Hood eslovaco;Terchová
+P Ľudovít Štúr;1815;l;Le dio forma escrita al idioma eslovaco;
+P Milan Rastislav Štefánik;1880;h;Astrónomo, piloto y fundador de Checoslovaquia;
+P Alexander Dubček;1921;h;Líder de la Primavera de Praga;
+P Peter Sagan;1990;d;Ciclista, tricampeón mundial;Žilina
+P Marek Hamšík;1987;d;Futbolista del Napoli;Banská Bystrica
+I 1750;Rueda hidráulica de reacción;Ján Andrej Segner;Gotinga;Antecesora de la turbina
+I 1913;Paracaídas;Štefan Banič;Greenville@41.40,-80.38;Uno de los primeros. Era minero en Estados Unidos
+I 2021;Auto volador entre dos ciudades;Štefan Klein;Nitra;
+E Slovnaft;Combustibles;Bratislava
+E Slovenské elektrárne;Electricidad;Bratislava
+E Tatra banka;Banco;Bratislava
+E Eset;Seguridad informática;Bratislava
+E Kofola;Bebidas;Rajec
+=HU
+P Franz Liszt;1811;m;Pianista y compositor. Nació en la actual Austria;
+P Sándor Petőfi;1823;l;Poeta de la revolución de 1848;Kiskőrös
+P Harry Houdini;1874;x;Escapista;Budapest
+P Béla Bartók;1881;m;Compositor. Nació en la actual Rumania;
+P Ferenc Puskás;1927;d;Futbolista del Real Madrid;Budapest
+P Imre Kertész;1929;l;Escritor, Nobel de Literatura en 2002;Budapest
+P László Krasznahorkai;1954;l;Escritor, Nobel de Literatura en 2025;Gyula
+P Katalin Karikó;1955;c;Hizo posibles las vacunas de ARN, Nobel en 2023;Szolnok
+P Judit Polgár;1976;d;La mejor ajedrecista de la historia;Budapest
+I 1836;Fósforos sin ruido;János Irinyi;Budapest;
+I 1932;Vitamina C identificada;Albert Szent-Györgyi;Szeged;La sacó del pimentón
+I 1938;Bolígrafo;László Bíró;Budapest;Lo perfeccionó en Argentina
+I 1947;Holografía;Dennis Gabor;Rugby;
+I 1974;Cubo de Rubik;Ernő Rubik;Budapest;
+=RO
+P Vlad el Empalador;1431;h;Príncipe que inspiró el nombre de Drácula;Sighișoara
+P Mihai Eminescu;1850;l;Poeta nacional;Botoșani
+P Constantin Brâncuși;1876;a;Escultor;
+P George Enescu;1881;m;Compositor y violinista;
+P Eugène Ionesco;1909;l;Autor de «El rinoceronte»;Slatina
+P Nadia Comăneci;1961;d;Primer diez perfecto de la gimnasia olímpica;Onești
+P Gheorghe Hagi;1965;d;El mejor futbolista del país;
+P Simona Halep;1991;d;Tenista, ganadora de Wimbledon;Constanza
+P Conde Drácula;;f;El vampiro de la novela de Bram Stoker;Brașov
+I 1827;Lapicera fuente;Petrache Poenaru;París;
+I 1906;Avión con ruedas que despegó solo;Traian Vuia;París;
+I 1910;Avión con motor a chorro;Henri Coandă;París;Se discute si llegó a volar
+I 1921;Extracto con insulina;Nicolae Paulescu;Bucarest;Lo publicó antes que el equipo de Toronto
+=BG
+P Espartaco;~-111;h;Gladiador tracio que encabezó una rebelión;Sandanski
+P Vasil Levski;1837;h;Héroe de la independencia;Karlovo
+P Iván Vazov;1850;l;Autor de «Bajo el yugo»;Sopot
+P Elias Canetti;1905;l;Escritor, Nobel de Literatura en 1981;Ruse
+P Christo;1935;a;Artista que envolvía edificios enteros;Gabrovo
+P Hristo Stoichkov;1966;d;Balón de Oro en 1994;Plovdiv
+P Grigor Dimitrov;1991;d;Tenista;Haskovo
+I ~893;Alfabeto cirílico;Escuela de Preslav;Veliki Preslav;
+I 1905;Bacteria del yogur búlgaro;Stamen Grigorov;Ginebra;
+E Lukoil Neftochim;Combustibles;Burgas
+E Aurubis Bulgaria;Cobre;Pirdop
+E NEK;Electricidad;Sofía
+E DSK Bank;Banco;Sofía
+E Sopharma;Medicamentos;Sofía
+=GR
+P Homero;;l;Poeta de la «Ilíada» y la «Odisea»;Quíos
+P Sócrates;~-470;p;Filósofo que enseñaba preguntando;Atenas
+P Platón;-427;p;Filósofo, fundador de la Academia;Atenas
+P Aristóteles;-384;p;Filósofo y científico;
+P Hipócrates;-460;c;El padre de la medicina;Cos
+P Pericles;-495;h;Gobernó Atenas en su época de oro;Atenas
+P Alejandro Magno;-356;h;Conquistó desde Grecia hasta la India;Pella@40.76,22.52
+P El Greco;1541;a;Pintor de figuras alargadas;Heraclión
+P Nikos Kazantzakis;1883;l;Autor de «Zorba el griego»;Heraclión
+P Maria Callas;1923;m;Soprano. Nació en Nueva York;
+P Giannis Antetokounmpo;1994;d;Campeón de la NBA;Atenas
+P Hércules;;f;El héroe de los doce trabajos;Tebas
+I -776;Juegos Olímpicos;Ciudades griegas;Olimpia;
+I -508;Democracia;Clístenes;Atenas;Solo votaban los varones ciudadanos
+I ~-100;Mecanismo de Anticitera;Astrónomos griegos;Rodas;La primera computadora analógica conocida
+I 1943;Papanicolau;Georgios Papanikolaou;Nueva York;Detecta a tiempo el cáncer de cuello uterino
+=AL
+P Skanderbeg;1405;h;Héroe que resistió al Imperio otomano;Krujë
+P Ismail Qemali;1844;h;Declaró la independencia en 1912;Vlorë
+P Madre Teresa de Calcuta;1910;s;Nobel de la Paz. De familia albanesa, nació en Skopie;
+P Ismail Kadaré;1936;l;Novelista de «El general del ejército muerto»;Gjirokastra
+P Inva Mula;1963;m;Soprano, la voz de la diva en «El quinto elemento»;Tirana
+P Ermonela Jaho;1974;m;Soprano;Tirana
+E Kastrati Group;Combustibles;Tirana
+E Banka Kombëtare Tregtare;Banco;Tirana
+E KESH;Electricidad;Tirana
+E Balfin;Conglomerado;Tirana
+E Albpetrol;Petróleo;Patos
+=MK
+P Madre Teresa de Calcuta;1910;s;Cuidó a los más pobres, Nobel de la Paz en 1979;Skopie
+P Esma Redžepova;1943;m;La reina de la música romaní;Skopie
+P Milcho Manchevski;1959;x;Director de «Antes de la lluvia»;Skopie
+P Toše Proeski;1981;m;Cantante muy querido en los Balcanes;Prilep
+P Goran Pandev;1983;d;Futbolista, campeón de Europa con el Inter;Strumica
+E Makpetrol;Combustibles;Skopie
+E Alkaloid;Medicamentos;Skopie
+E Komercijalna Banka;Banco;Skopie
+E ESM;Electricidad;Skopie
+E Tikveš;Vino;Kavadarci
+=XK
+P Ibrahim Rugova;1944;h;Escritor y primer presidente;
+P Rita Ora;1990;m;Cantante;Pristina
+P Majlinda Kelmendi;1991;d;Judoca, primer oro olímpico;Peja
+P Distria Krasniqi;1995;d;Judoca, oro olímpico en 2020 y plata en 2024;Peja
+P Xherdan Shaqiri;1991;d;Futbolista que jugó por Suiza;Gjilan
+E KEK;Electricidad;Pristina
+E Kosovo Telecom;Telefonía;Pristina
+E Trepča;Minería;Mitrovica
+E Birra Peja;Cerveza;Peja
+=RS
+P Constantino el Grande;272;h;Primer emperador romano cristiano;Niš
+P Vuk Karadžić;1787;l;Reformó el idioma serbio;
+P Mihajlo Pupin;~1854;c;Físico e inventor;
+P Marina Abramović;1946;a;Artista de performance;Belgrado
+P Novak Djokovic;1987;d;Tenista con más títulos de Grand Slam entre los hombres;Belgrado
+P Nikola Jokić;1995;d;Campeón y tres veces mejor jugador de la NBA;Sombor
+I 1899;Bobinas para hablar por teléfono a larga distancia;Mihajlo Pupin;Nueva York;
+I 1920;Explicación de las eras de hielo;Milutin Milanković;Belgrado;Por los cambios en la órbita de la Tierra
+E NIS;Petróleo y gas;Novi Sad
+E EPS;Electricidad;Belgrado
+E Telekom Srbija;Telefonía;Belgrado
+E Hemofarm;Medicamentos;Vršac
+E Air Serbia;Aerolínea;Belgrado
+=HR
+P Marin Držić;1508;l;Dramaturgo del Renacimiento;Dubrovnik
+P Nikola Tesla;1856;c;Inventor de familia serbia;
+P Ivan Meštrović;1883;a;Escultor;
+P Lavoslav Ružička;1887;c;Nobel de Química en 1939;Vukovar
+P Miroslav Krleža;1893;l;Escritor;Zagreb
+P Dražen Petrović;1964;d;El Mozart del básquet;Šibenik
+P Janica Kostelić;1982;d;Esquiadora con cuatro oros olímpicos;Zagreb
+P Luka Modrić;1985;d;Balón de Oro en 2018;Zadar
+I ~1650;Corbata;Soldados croatas;Zagreb;La moda pasó a la corte francesa
+I 1866;Torpedo;Giovanni Luppis y Robert Whitehead;Rijeka;
+I 1888;Motor de corriente alterna;Nikola Tesla;Nueva York;Mueve buena parte de las máquinas de hoy
+I 1906;Portaminas;Slavoljub Penkala;Zagreb;
+E INA;Petróleo;Zagreb
+E Fortenova;Supermercados Konzum y alimentos;Zagreb
+E HEP;Electricidad;Zagreb
+E Podravka;Alimentos;Koprivnica
+E Rimac;Autos eléctricos;Zagreb
+=SI
+P France Prešeren;1800;l;Poeta nacional;
+P Jože Plečnik;1872;a;Arquitecto de Liubliana;Liubliana
+P Slavoj Žižek;1949;p;Filósofo;Liubliana
+P Tina Maze;1983;d;Esquiadora con dos oros olímpicos;Slovenj Gradec
+P Luka Dončić;1999;d;Estrella de la NBA;Liubliana
+P Tadej Pogačar;1998;d;Ciclista, ganador de varios Tours de Francia;Komenda
+I 1928;Diseño de una estación espacial giratoria;Herman Potočnik;Viena;
+I 2020;Primer avión eléctrico certificado;Pipistrel;Ajdovščina;
+E Petrol;Combustibles;Liubliana
+E Krka;Medicamentos;Novo Mesto
+E Mercator;Supermercados;Liubliana
+E Gorenje;Electrodomésticos;Velenje
+E NLB;Banco;Liubliana
+=BA
+P Ivo Andrić;1892;l;Autor de «Un puente sobre el Drina», Nobel en 1961;Travnik
+P Meša Selimović;1910;l;Autor de «El derviche y la muerte»;Tuzla
+P Goran Bregović;1950;m;Músico de «El tiempo de los gitanos»;Sarajevo
+P Emir Kusturica;1954;x;Director de «Underground»;Sarajevo
+P Danis Tanović;1969;x;Director de «En tierra de nadie», ganadora del Óscar;Zenica
+P Edin Džeko;1986;d;Máximo goleador de la selección;Sarajevo
+E Elektroprivreda BiH;Electricidad;Sarajevo
+E BH Telecom;Telefonía;Sarajevo
+E Bingo;Supermercados;Tuzla
+E Bosnalijek;Medicamentos;Sarajevo
+=ME
+P Petar II Petrović-Njegoš;1813;l;Príncipe, obispo y poeta;
+P Nicolás I de Montenegro;1841;h;Su único rey;
+P Dejan Savićević;1966;d;Campeón de Europa con el Milan;Podgorica
+P Predrag Mijatović;1969;d;Hizo el gol de la Champions de 1998;Podgorica
+E EPCG;Electricidad;Nikšić
+E Plantaže;Vino;Podgorica
+E Voli;Supermercados;Podgorica
+E Crnogorski Telekom;Telefonía;Podgorica
+=SE
+P Carlos Linneo;1707;c;Ordenó y nombró plantas y animales;
+P Greta Garbo;1905;x;Actriz;Estocolmo
+P Astrid Lindgren;1907;l;Autora de «Pippi Calzaslargas»;Vimmerby
+P Ingmar Bergman;1918;x;Director de «El séptimo sello»;Uppsala
+P Agnetha Fältskog;1950;m;Voz de ABBA;Jönköping
+P Björn Borg;1956;d;Tenista, cinco Wimbledon seguidos;
+P Zlatan Ibrahimović;1981;d;Goleador;Malmö
+P Avicii;1989;m;DJ de «Wake Me Up»;Estocolmo
+P Greta Thunberg;2003;s;Activista por el clima;Estocolmo
+P Pippi Calzaslargas;;f;La nena más fuerte del mundo;Visby
+I 1742;Escala Celsius;Anders Celsius;Uppsala;
+I 1867;Dinamita;Alfred Nobel;Estocolmo;Con esa fortuna creó los premios Nobel
+I 1951;Envase Tetra Pak;Ruben Rausing y su equipo;Lund;
+I 1958;Marcapasos dentro del cuerpo;Rune Elmqvist y Åke Senning;Estocolmo;
+I 1959;Cinturón de seguridad de tres puntos;Nils Bohlin, en Volvo;Gotemburgo;La patente quedó abierta para todos
+I 1994;Bluetooth;Jaap Haartsen, en Ericsson;Lund;
+I 2006;Spotify;Daniel Ek y Martin Lorentzon;Estocolmo;
+=NO
+P Henrik Ibsen;1828;l;Autor de «Casa de muñecas»;Skien
+P Edvard Grieg;1843;m;Compositor de «Peer Gynt»;Bergen
+P Edvard Munch;1863;a;Pintor de «El grito»;
+P Fridtjof Nansen;1861;e;Explorador y Nobel de la Paz;Oslo
+P Roald Amundsen;1872;e;El primero en llegar al Polo Sur;
+P Thor Heyerdahl;1914;e;Cruzó el Pacífico en la balsa Kon-Tiki;Larvik
+P Jon Fosse;1959;l;Escritor, Nobel de Literatura en 2023;Haugesund
+P Marit Bjørgen;1980;d;Esquiadora con ocho oros olímpicos;Trondheim
+P Magnus Carlsen;1990;d;Ajedrecista, cinco veces campeón mundial;Tønsberg
+P Karsten Warholm;1996;d;Récord mundial de 400 metros con vallas;
+I ~1868;Esquí moderno;Sondre Norheim;Morgedal@59.47,8.42;
+I 1925;Rebanador de queso;Thor Bjørklund;Lillehammer;
+I 1927;Aerosol;Erik Rotheim;Oslo;
+=DK
+P Hans Christian Andersen;1805;l;Autor de «El patito feo»;Odense
+P Søren Kierkegaard;1813;p;Filósofo;Copenhague
+P Niels Bohr;1885;c;Explicó cómo es el átomo, Nobel en 1922;Copenhague
+P Karen Blixen;1885;l;Autora de «Memorias de África»;
+P Jørn Utzon;1918;a;Arquitecto de la Ópera de Sídney;Copenhague
+P Margarita II;1940;h;Reina durante 52 años;Copenhague
+P Mads Mikkelsen;1965;x;Actor de «Otra ronda»;Copenhague
+P Michael Laudrup;1964;d;Futbolista;Copenhague
+P La Sirenita;;f;El cuento de Andersen, con estatua en el puerto;Copenhague
+I 1676;Primera medida de la velocidad de la luz;Ole Rømer;París;
+I 1820;Electromagnetismo;Hans Christian Ørsted;Copenhague;
+I 1898;Grabación magnética del sonido;Valdemar Poulsen;Copenhague;
+I 1958;Ladrillo de LEGO;Godtfred Kirk Christiansen;Billund;
+=FI
+P Elias Lönnrot;1802;l;Reunió los cantos del «Kalevala»;
+P Jean Sibelius;1865;m;Compositor de «Finlandia»;Hämeenlinna
+P Carl Gustaf Emil Mannerheim;1867;h;Mariscal y presidente;
+P Paavo Nurmi;1897;d;Corredor con nueve oros olímpicos;Turku
+P Alvar Aalto;1898;a;Arquitecto y diseñador;
+P Tove Jansson;1914;l;Autora de los Mumin;Helsinki
+P Kimi Räikkönen;1979;d;Campeón de Fórmula 1;Espoo
+P Los Mumin;;f;La familia de troles blancos de Tove Jansson;Naantali
+I ;Sauna;Pueblo finés;Tampere;
+I 1988;Chat por internet;Jarkko Oikarinen;Oulu;
+I 1991;Linux;Linus Torvalds;Helsinki;Mueve casi todos los servidores y los Android
+=IS
+P Leif Erikson;~970;e;Llegó a América casi 500 años antes que Colón;
+P Snorri Sturluson;1179;l;Escribió las historias de los dioses nórdicos;
+P Halldór Laxness;1902;l;Novelista, Nobel de Literatura en 1955;Reikiavik
+P Vigdís Finnbogadóttir;1930;h;Primera presidenta elegida por el voto en el mundo;Reikiavik
+P Björk;1965;m;Cantante;Reikiavik
+P Eiður Guðjohnsen;1978;d;Futbolista;Reikiavik
+I 930;Alþingi, uno de los parlamentos más antiguos;Colonos vikingos;Þingvellir@64.26,-21.13;
+I 2012;Convertir dióxido de carbono en piedra;Carbfix;Hellisheiði@64.04,-21.40;
+=EE
+P Paul Keres;1916;d;Gran maestro de ajedrez;Narva
+P Jaan Kross;1920;l;Novelista;Tallin
+P Lennart Meri;1929;h;Escritor y presidente;Tallin
+P Arvo Pärt;1935;m;Compositor;Paide
+P Erki Nool;1970;d;Oro olímpico en decatlón;Võru
+P Kelly Sildaru;2002;d;Esquiadora de estilo libre;Tallin
+I 1930;Telescopio de gran angular;Bernhard Schmidt;Hamburgo;Óptico nacido en la isla de Naissaar
+I 2003;Skype;Heinla, Kasesalu y Tallinn;Tallin;
+I 2005;Voto por internet en una elección;Estado estonio;Tallin;
+=LV
+P Rainis;1865;l;Poeta nacional;
+P Mark Rothko;1903;a;Pintor de grandes bloques de color;Daugavpils
+P Mijaíl Tal;1936;d;Campeón mundial de ajedrez;Riga
+P Vaira Vīķe-Freiberga;1937;h;Primera presidenta;Riga
+P Mijaíl Baryshnikov;1948;a;Bailarín;Riga
+P Kristaps Porziņģis;1995;d;Campeón de la NBA;Liepāja
+P Jeļena Ostapenko;1997;d;Tenista, ganadora de Roland Garros;Riga
+I 1873;Pantalón vaquero con remaches;Jacob Davis y Levi Strauss;San Francisco;Davis nació en Riga
+I 1937;Cámara miniatura Minox;Walter Zapp;Riga;
+E Latvenergo;Electricidad;Riga
+E airBaltic;Aerolínea;Riga
+E Rimi;Supermercados;Riga
+E Latvijas Mobilais Telefons;Telefonía;Riga
+E Grindeks;Medicamentos;Riga
+=LT
+P Vytautas el Grande;~1350;h;Gran duque en la época de mayor poder;Trakai
+P Mikalojus Konstantinas Čiurlionis;1875;a;Pintor y compositor;Varėna
+P Emmanuel Lévinas;1906;p;Filósofo;Kaunas
+P Czesław Miłosz;1911;l;Poeta, Nobel de Literatura en 1980;
+P Romain Gary;1914;l;Novelista, ganó dos veces el Goncourt;Vilna
+P Vytautas Landsbergis;1932;h;Líder de la independencia;Kaunas
+P Arvydas Sabonis;1964;d;Leyenda del básquet;Kaunas
+P Rūta Meilutytė;1997;d;Nadadora, oro olímpico a los 15 años;Kaunas
+I 1650;Diseño de un cohete de varias etapas;Kazimierz Siemienowicz;Ámsterdam;
+=BY
+P Francysk Skaryna;~1490;l;Imprimió los primeros libros del país;Pólatsk
+P Tadeusz Kościuszko;1746;h;Héroe en Polonia y en Estados Unidos;
+P Yanka Kupala;1882;l;Poeta nacional;
+P Marc Chagall;1887;a;Pintor de novios que vuelan;Vítebsk
+P Svetlana Alexiévich;1948;l;Nobel de Literatura en 2015. Nació en Ucrania;
+P Olga Korbut;1955;d;Gimnasta;Grodno
+P Victoria Azarenka;1989;d;Tenista;Minsk
+E Belaruskali;Fertilizantes;Soligorsk
+E Naftan;Combustibles;Novopolotsk
+E MTZ;Tractores Belarus;Minsk
+E BelAZ;Camiones para minas;Zhodino
+E Belavia;Aerolínea;Minsk
+=UA
+P Olga de Kiev;~890;h;Princesa que gobernó la Rus de Kiev;
+P Nikolái Gógol;1809;l;Autor de «El capote» y «Almas muertas»;
+P Taras Shevchenko;1814;l;Poeta nacional;
+P Lesia Ukrainka;1871;l;Poeta y dramaturga;
+P Kazimir Malévich;1879;a;Pintor del «Cuadrado negro»;Kiev
+P Serhiy Bubka;1963;d;Saltador con garrocha, 35 récords mundiales;Lugansk
+P Andriy Shevchenko;1976;d;Balón de Oro en 2004;
+P Oleksandr Usyk;1987;d;Campeón mundial de boxeo;Simferópol
+I 1882;Células que comen microbios;Iliá Méchnikov;Mesina;Nobel en 1908
+I 1939;Helicóptero de un solo rotor;Ígor Sikorski;Stratford;Nació en Kiev
+E Naftogaz;Gas;Kiev
+E Energoatom;Energía nuclear;Kiev
+E Metinvest;Acero;Zaporiyia
+E ATB;Supermercados;Dnipró
+E PrivatBank;Banco;Kiev
+E Nova Poshta;Correo;Kiev
+=MD
+P Esteban III de Moldavia;~1433;h;Príncipe que resistió a los otomanos;
+P Maria Cebotari;1910;m;Soprano;Chisináu
+P Eugenio Coșeriu;1921;p;Lingüista que enseñó en Uruguay;
+P Grigore Vieru;1935;l;Poeta;
+P Emil Loteanu;1936;x;Director de cine;
+P Radu Albot;1989;d;Tenista;Chisináu
+E Moldovagaz;Gas;Chisináu
+E maib;Banco;Chisináu
+E Moldtelecom;Telefonía;Chisináu
+E Purcari;Vino;Purcari@46.53,29.87
+E Cricova;Vino;Cricova@47.14,28.86
+=RU
+P Pedro I de Rusia;1672;h;Zar que modernizó el país;Moscú
+P Aleksandr Pushkin;1799;l;Poeta de «Eugenio Oneguin»;Moscú
+P Fiódor Dostoyevski;1821;l;Autor de «Crimen y castigo»;Moscú
+P León Tolstói;1828;l;Autor de «Guerra y paz»;
+P Piotr Ilich Chaikovski;1840;m;Compositor de «El lago de los cisnes»;Vótkinsk
+P Vasili Kandinski;1866;a;Pionero de la pintura abstracta;Moscú
+P Anna Pávlova;1881;a;Bailarina;San Petersburgo
+P Lev Yashin;1929;d;Único arquero con el Balón de Oro;Moscú
+P Yuri Gagarin;1934;e;La primera persona en el espacio;
+P Valentina Tereshkova;1937;e;La primera mujer en el espacio;
+P Baba Yagá;;f;La bruja que vive en una casa con patas de gallina;Yaroslavl
+I 1869;Tabla periódica;Dmitri Mendeléyev;San Petersburgo;
+I 1895;Receptor de ondas de radio;Aleksandr Popov;San Petersburgo;
+I 1957;Sputnik, el primer satélite;Serguéi Koroliov y su equipo;Baikonur@45.92,63.34;
+I 1971;Estación espacial Saliut 1;Agencia espacial soviética;Baikonur@45.92,63.34;
+I 1984;Tetris;Alekséi Pázhitnov;Moscú;
+E Rosneft;Petróleo;Moscú
+E Gazprom;Gas;San Petersburgo
+E Lukoil;Petróleo;Moscú
+E Sberbank;Banco;Moscú
+E X5;Supermercados;Moscú
+E Yandex;Internet;Moscú
+=TR
+P Heródoto;-484;l;El padre de la historia;Bodrum
+P Diógenes de Sinope;-412;p;El filósofo que vivía en una tinaja;Sinope
+P San Nicolás;270;p;El obispo que inspiró a Papá Noel;Kaş
+P Mimar Sinan;~1490;a;Arquitecto de grandes mezquitas;Kayseri
+P Solimán el Magnífico;1494;h;Sultán en la cima del Imperio otomano;Trebisonda
+P Mustafa Kemal Atatürk;1881;h;Fundador de la república. Nació en Salónica;
+P Aziz Sancar;1946;c;Nobel de Química en 2015;Mardin
+P Orhan Pamuk;1952;l;Novelista, Nobel de Literatura en 2006;Estambul
+P Nasreddín Hodja;;f;El sabio burlón de los cuentos;Akşehir
+I ~-9500;Göbekli Tepe, el templo más antiguo conocido;Cazadores y recolectores;Sanliurfa;
+I 1206;Autómatas y relojes de agua;Al-Jazarí;Diyarbakır;
+I ~1555;Cafés para sentarse a charlar;Mercaderes sirios;Estambul;
+=CY
+P Zenón de Citio;-334;p;Fundador del estoicismo;Lárnaca
+P Makarios III;1913;h;Arzobispo y primer presidente;
+P Michael Cacoyannis;1921;x;Director de «Zorba el griego»;Limasol
+P Christopher Pissarides;1948;c;Nobel de Economía en 2010;Nicosia
+P Marcos Baghdatis;1985;d;Tenista, finalista en Australia;Limasol
+E Bank of Cyprus;Banco;Nicosia
+E Cyta;Telefonía;Nicosia
+E KEO;Cerveza y vino;Limasol
+E Electricity Authority of Cyprus;Electricidad;Nicosia
+=MT
+P Melchiorre Cafà;1636;a;Escultor barroco;
+P Dom Mintoff;1916;h;Primer ministro que cerró la base británica;
+P Edward de Bono;1933;p;Creó la idea del pensamiento lateral;
+P Joseph Calleja;1978;m;Tenor;
+P Michael Mifsud;1981;d;Máximo goleador de la selección;
+E Bank of Valletta;Banco;La Valeta
+E KM Malta Airlines;Aerolínea;La Valeta
+E Farsons;Bebidas;Birkirkara
+E Enemalta;Electricidad;La Valeta
+=AD
+P Antoni Fiter i Rossell;1706;l;Escribió el «Manual Digest», la gran obra del país;Ordino
+P Lluís Claret;1951;m;Violonchelista;Andorra la Vieja
+P Albert Salvadó;1951;l;Novelista;Andorra la Vieja
+E Creand;Banco;Andorra la Vieja
+E Andbank;Banco;Escaldes-Engordany
+E FEDA;Electricidad;Encamp
+E Andorra Telecom;Telefonía;Andorra la Vieja
+E Pyrénées;Grandes tiendas;Andorra la Vieja
+=MC
+P Louis Chiron;1899;d;Piloto, ganador en su propia ciudad;Mónaco
+P Léo Ferré;1916;m;Cantautor;Mónaco
+P Rainiero III;1923;h;Príncipe que modernizó el país;Mónaco
+P Grace Kelly;1929;x;Actriz y princesa. Nació en Filadelfia;
+P Charles Leclerc;1997;d;Piloto de Ferrari en la Fórmula 1;Mónaco
+E Société des Bains de Mer;Casino y hoteles;Mónaco
+=LI
+P Josef Gabriel Rheinberger;1839;m;Compositor;Vaduz
+P Hanni Wenzel;1956;d;Esquiadora con dos oros olímpicos en 1980. Nació en Alemania;
+P Tina Weirather;1989;d;Esquiadora, bronce olímpico;Vaduz
+E Hilti;Herramientas;Schaan@47.17,9.51
+E LGT;Banco;Vaduz
+E Ivoclar;Productos dentales;Schaan@47.17,9.51
+E Hoval;Calefacción;Vaduz
+=SM
+P San Marino;~275;p;Picapedrero que fundó el país, según la tradición;
+P Manuel Poggiali;1983;d;Bicampeón mundial de motociclismo;San Marino
+P Alessandra Perilli;1988;d;Tiradora, primera medalla olímpica del país;
+E Colombini Group;Muebles;San Marino
+E Cassa di Risparmio;Banco;San Marino
+=VA
+P Juan Pablo II;1920;p;Papa de 1978 a 2005. Nació en Polonia;
+P Papa Francisco;1936;p;Papa de 2013 a 2025. Nació en Buenos Aires;
+I 1582;Calendario gregoriano;Papa Gregorio XIII y sus astrónomos;Ciudad del Vaticano@41.90,12.45;El que usamos hoy
+=FO
+P Niels Ryberg Finsen;1860;c;Nobel de Medicina en 1903;Tórshavn
+P William Heinesen;1900;l;Escritor;Tórshavn
+P Eivør;1983;m;Cantante;
+E Bakkafrost;Salmón;Glyvrar@62.14,-6.72
+E Atlantic Airways;Aerolínea;Tórshavn
+=IM
+P Barry Gibb;1946;m;Cantante de los Bee Gees;Douglas
+P Mark Cavendish;1985;d;Ciclista con más etapas ganadas en el Tour;Douglas
+=JE
+P Lillie Langtry;1853;x;Actriz famosa en la época victoriana;Saint Helier
+=GG
+P Matthew Le Tissier;1968;d;Futbolista del Southampton;Saint Peter Port
+=GI
+P John Galliano;1960;n;Diseñador de moda;Gibraltar

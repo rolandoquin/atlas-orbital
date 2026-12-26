@@ -12,8 +12,11 @@ import { pangea, asteroide } from './modo_paleo.js';
 import { tsunami } from './modo_tsunami.js';
 import { hielo } from './modo_hielo.js';
 import { travesia, krakatoa } from './modo_travesia.js';
+import { famosos } from './modo_famosos.js';
+import { inventos } from './modo_inventos.js';
+import { empresas } from './modo_empresas.js';
 
-const HACER = { viento, vuelos, sismos, oceano, interior, tunel, estaciones, orbita, comparar, medir, viaje, juego, conectar, datos, historia, pangea, asteroide, tsunami, hielo, travesia, krakatoa };
+const HACER = { viento, vuelos, sismos, oceano, interior, tunel, estaciones, orbita, comparar, medir, viaje, juego, conectar, datos, historia, pangea, asteroide, tsunami, hielo, travesia, krakatoa, famosos, inventos, empresas };
 const NORMAL = { uGris: 0, uBrillo: 1, uSeco: 0, uMar: 0, uEst: 0, uAmb: 0 };
 
 export class Modos {
@@ -37,7 +40,7 @@ export class Modos {
   salir(cambia) {
     const M = this.activo; if (!M) return; this.activo = null; this.pase = null; const A = this.a;
     try { M.salir && M.salir(); } catch (e) { console.error(e); }
-    this.obj = { ...NORMAL }; this.rapidez = 3.4; A.motor.animado = false; A.motor.forzarDia = null; A.motor.aire = 1; A.motor.forzarNoche = false; A.sinNombres = A.sinNubes = A.sinFronteras = A.sinProvincias = A.sinLuces = false; A.alfaFr = 1; A.rot.filtro = null; A.rot.valor = null; A.rot.fijas = []; A.rot.encima = null; A.camara.manda = null; A.camara.arrastre = null; A.camara.activo = true; A.aplicar(); A.motor.mover = 1; A.camara.orbita = 0;
+    this.obj = { ...NORMAL }; this.rapidez = 3.4; A.motor.animado = false; A.motor.forzarDia = null; A.motor.aire = 1; A.motor.forzarNoche = false; A.sinNombres = A.sinNubes = A.sinFronteras = A.sinProvincias = A.sinLuces = false; A.alfaFr = 1; A.rot.filtro = null; A.rot.valor = null; A.rot.propias = null; A.rot.fijas = []; A.rot.encima = null; A.camara.manda = null; A.camara.arrastre = null; A.camara.activo = true; A.aplicar(); A.motor.mover = 1; A.camara.orbita = 0;
     if (cambia) return; document.body.classList.remove('conModo', 'sinLado'); this.el.classList.add('abajo'); this.t = setTimeout(() => { this.el.hidden = true; this.el.innerHTML = ''; }, 430); A.hoja.encuadrar(); A.camara.tocado = performance.now();
     if (A.camara.ran > A.camara.maxR * .9) A.camara.ranO = A.camara.entero;
   }

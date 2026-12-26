@@ -1,0 +1,212 @@
+=AU
+P Truganini;~1812;h;Mujer aborigen de Tasmania;
+P Ned Kelly;~1854;h;Bandolero de la armadura de hierro;
+P Nellie Melba;1861;m;Soprano;Melbourne
+P Errol Flynn;1909;x;Actor de «Robin Hood»;Hobart
+P Patrick White;1912;l;Nobel de Literatura en 1973. Nació en Londres;
+P Eddie Mabo;1936;s;Logró que la justicia reconociera la tierra indígena;
+P Hugh Jackman;1968;x;Actor de «Lobezno»;Sídney
+P Cate Blanchett;1969;x;Actriz ganadora de dos Óscar;Melbourne
+P Kylie Minogue;1968;m;Cantante;Melbourne
+P Cathy Freeman;1973;d;Oro olímpico en 400 metros en Sídney;Mackay
+P Ian Thorpe;1982;d;Nadador con cinco oros olímpicos;Sídney
+P Bluey;;f;La perrita azul de los dibujos animados;Brisbane
+I ~-8000;Bumerán;Pueblos aborígenes;Alice Springs;Los más viejos de Australia tienen unos 10.000 años
+I 1939;Penicilina hecha medicamento;Howard Florey y su equipo;Oxford;Florey nació en Adelaida
+I 1953;Caja negra de los aviones;David Warren;Melbourne;
+I 1978;Implante para oír;Graeme Clark;Melbourne;
+I 1988;Billete de plástico;Banco de la Reserva y CSIRO;Melbourne;
+I 1996;Técnica que hizo rápido al wifi;John O'Sullivan y su equipo;Sídney;
+I 2004;Google Maps, primera versión;Lars y Jens Rasmussen;Sídney;
+I 2006;Vacuna contra el papiloma;Ian Frazer y Jian Zhou;Brisbane;
+=NZ
+P Hone Heke;~1807;h;Jefe maorí que cortó el mástil de la bandera británica;
+P Kate Sheppard;1848;s;Logró el voto femenino en 1893. Nació en Inglaterra;
+P Ernest Rutherford;1871;c;Padre de la física nuclear;Nelson
+P Katherine Mansfield;1888;l;Cuentista;Wellington
+P Edmund Hillary;1919;e;Uno de los dos primeros en la cima del Everest;Auckland
+P Kiri Te Kanawa;1944;m;Soprano;Gisborne
+P Jane Campion;1954;x;Directora de «El piano»;Wellington
+P Peter Jackson;1961;x;Director de «El señor de los anillos»;Wellington
+P Jonah Lomu;1975;d;Leyenda del rugby;Auckland
+P Lorde;1996;m;Cantante de «Royals»;Auckland
+I 1893;Voto femenino en todo un país;Kate Sheppard y su movimiento;Wellington;El primero del mundo
+I 1954;Lancha a chorro;Bill Hamilton;Fairlie@-44.10,170.83;
+I 1988;Salto en bungee como negocio;A. J. Hackett y Henry van Asch;Queenstown;Se inspiraron en un rito de Vanuatu
+I 2017;Cohete con motor impreso en 3D y baterías;Rocket Lab;Mahia@-39.26,177.86;
+E Fonterra;Lácteos;Auckland
+E Air New Zealand;Aerolínea;Auckland
+E Fletcher Building;Construcción;Auckland
+E Spark;Telefonía;Auckland
+E Zespri;Kiwis;Tauranga
+E Xero;Programas de contabilidad;Wellington
+=PG
+P Michael Somare;1936;h;Padre de la nación;Rabaul
+P Vincent Eri;1936;l;Autor de la primera novela del país;
+P Mathias Kauage;~1944;a;Pintor;
+P George Telek;1959;m;Músico;Rabaul
+P Dika Toua;1984;d;Levantadora de pesas en cinco Juegos Olímpicos;Puerto Moresby
+P Peter To Rot;1912;p;Catequista, primer santo del país;Rabaul
+I ~-7000;Agricultura de las tierras altas;Pueblos de Kuk;Mount Hagen;Una de las más antiguas del mundo
+E Ok Tedi;Cobre y oro;Tabubil@-5.27,141.23
+E Bank South Pacific;Banco;Puerto Moresby
+E Kumul Petroleum;Gas;Puerto Moresby
+E Air Niugini;Aerolínea;Puerto Moresby
+E Steamships;Transporte;Puerto Moresby
+=FJ
+P Seru Cakobau;~1815;h;Unificó las islas;
+P Ratu Sukuna;1888;h;Estadista;
+P Kamisese Mara;1920;h;Primer jefe de gobierno;
+P Vijay Singh;1963;d;Golfista que fue número uno;Lautoka
+P Waisale Serevi;1968;d;Leyenda del rugby de siete;Suva
+P Jerry Tuwai;1989;d;Doble oro olímpico en rugby;Suva
+E Fiji Airways;Aerolínea;Nadi
+E Fiji Water;Agua mineral;Rakiraki
+E Fiji Sugar;Azúcar;Lautoka
+E Vodafone Fiji;Telefonía;Suva
+E BSP Fiji;Banco;Suva
+=SB
+P Jacob Vouza;~1892;h;Explorador, héroe de Guadalcanal;
+P Peter Kenilorea;1943;h;Primer jefe de gobierno;
+P Eroni Kumana;~1918;h;Ayudó a rescatar a John F. Kennedy en 1943;Gizo
+P Jenly Tegu Wini;1983;d;Levantadora de pesas;
+E Solomon Airlines;Aerolínea;Honiara
+E SolTuna;Atún;Noro
+E Solomon Power;Electricidad;Honiara
+E Our Telekom;Telefonía;Honiara
+=VU
+P Roi Mata;;h;Jefe legendario que trajo la paz;Port Vila
+P Walter Lini;1942;h;Pastor y padre de la independencia;
+P Grace Mera Molisa;1946;l;Poeta y defensora de las mujeres;
+P Ralph Regenvanu;1970;s;Artista que llevó el clima ante la Corte Internacional;
+I ;Salto de tierra, abuelo del bungee;Pueblo de Pentecostés;Pentecostés@-15.95,168.19;Se tiran de una torre atados con lianas
+E Air Vanuatu;Aerolínea;Port Vila
+E National Bank of Vanuatu;Banco;Port Vila
+E Unelco;Electricidad;Port Vila
+E Tanna Coffee;Café;Port Vila
+=WS
+P Salamasina;;h;La primera en tener los cuatro títulos supremos;
+P Mata'afa Iosefo;1832;h;Líder contra las potencias coloniales;
+P Robert Louis Stevenson;1850;l;Autor de «La isla del tesoro», vivió y murió aquí. Nació en Escocia;
+P Albert Wendt;1939;l;Novelista;Apia
+P David Tua;1972;d;Boxeador;
+P Dwayne Johnson;1972;x;«La Roca», actor de familia samoana. Nació en Estados Unidos;
+E Samoa Airways;Aerolínea;Apia
+E Vailima;Cerveza;Apia
+E Electric Power Corporation;Electricidad;Apia
+E National Bank of Samoa;Banco;Apia
+=TO
+P George Tupou I;~1797;h;Unificó el reino;
+P Salote Tupou III;1900;h;Reina muy querida;Nukualofa
+P Epeli Hau'ofa;1939;l;Escritor. Nació en Papúa Nueva Guinea;
+P Paea Wolfgramm;1969;d;Boxeador, única medalla olímpica del país;
+P Pita Taufatofua;1983;d;El abanderado aceitado de los Juegos. Nació en Australia;
+P 'Akilisi Pōhiva;1941;h;Luchó por la democracia;
+E Tonga Power;Electricidad;Nukualofa
+E Tonga Communications;Telefonía;Nukualofa
+E Tonga Development Bank;Banco;Nukualofa
+=KI
+P Ieremia Tabai;1950;h;Primer presidente;
+P Teresia Teaiwa;1968;l;Poeta e investigadora. Nació en Hawái;
+P Anote Tong;1952;h;Presidente que alertó sobre el mar que sube;
+P David Katoatau;1984;d;El levantador de pesas que baila;
+E Kiribati Fish;Pescado;Tarawa
+E Air Kiribati;Aerolínea;Tarawa
+E ANZ Kiribati;Banco;Tarawa
+=FM
+P Tosiwo Nakayama;1931;h;Primer presidente;
+P Mau Piailug;1932;e;Cruzó el Pacífico guiándose por las estrellas;Satawal@7.36,147.04
+P Manuel Minginfel;1978;d;Levantador de pesas;
+I ~1180;Ciudad sobre el agua de Nan Madol;Dinastía Saudeleur;Nan Madol@6.84,158.33;
+E Bank of FSM;Banco;Palikir
+E FSM Telecom;Telefonía;Palikir
+E Vital;Combustibles;Palikir
+=MH
+P Amata Kabua;1928;h;Primer presidente;Majuro
+P Kathy Jetñil-Kijiner;~1988;l;Poeta del cambio climático;Majuro
+P Hilda Heine;1951;h;Primera presidenta de una nación del Pacífico;
+P Tony deBrum;1945;h;Impulsó el Acuerdo de París;
+P Darlene Keju;1951;s;Contó los efectos de las bombas nucleares;
+I ;Mapas de palitos para navegar;Navegantes marshaleses;Majuro;Marcaban las olas y las islas
+E Bank of Marshall Islands;Banco;Majuro
+E Air Marshall Islands;Aerolínea;Majuro
+E Pacific International;Construcción;Majuro
+=PW
+P Haruo Remeliik;1933;h;Primer presidente;
+P Ngiratkel Etpison;1925;h;Presidente y empresario;
+P Tommy Remengesau;1956;h;Protegió el mar del país;Koror
+P Jennifer Anson;1977;d;Judoca olímpica;
+E Palau National Communications;Telefonía;Koror
+E Palau Public Utilities;Agua y electricidad;Koror
+E Surangel and Sons;Supermercados;Koror
+=NR
+P Hammer DeRoburt;1922;h;Primer presidente;
+P Timothy Detudamo;;h;Educador y líder;
+P Marcus Stephen;1969;d;Levantador de pesas y presidente;
+P Itte Detenamo;1986;d;Levantador de pesas;
+E Nauru Airlines;Aerolínea;Yaren
+E Ronphos;Fosfatos;Yaren
+E Eigigu Holdings;Comercio;Yaren
+=TV
+P Toaripi Lauti;1928;h;Primer jefe de gobierno. Nació en Papúa Nueva Guinea;
+P Tomasi Puapua;1938;h;Jefe de gobierno y gobernador;
+P Tuau Lapua Lapua;1991;d;Levantador de pesas;
+P Etimoni Timuani;1991;d;Velocista;
+I 2022;Un país copiado en internet;Gobierno de Tuvalu;Funafuti;Por si el mar lo cubre
+E Tuvalu Telecom;Telefonía;Funafuti
+E National Bank of Tuvalu;Banco;Funafuti
+E Tuvalu Electricity;Electricidad;Funafuti
+=CK
+P Albert Henry;1907;h;Primer jefe de gobierno;
+P Makea Takau;1839;h;Reina de Rarotonga;Avarua
+P Kauraka Kauraka;1951;l;Poeta;
+P Kevin Iro;1968;d;Jugador de rugby. Nació en Nueva Zelanda;
+E Air Rarotonga;Aerolínea;Avarua
+E Bank of the Cook Islands;Banco;Avarua
+E Cook Islands Trading;Comercio;Avarua
+=NU
+P John Pule;1962;l;Escritor y artista;
+P Robert Rex;1909;h;Primer jefe de gobierno;
+P Young Vivian;1935;h;Jefe de gobierno y educador;
+=PF
+P Pomare IV;1813;h;Reina de Tahití;Papeete
+P Paul Gauguin;1848;a;Pintor francés que retrató Tahití;
+P Henri Hiro;1944;l;Poeta;
+P Vahine Fierro;1999;d;Surfista;
+E Air Tahiti Nui;Aerolínea;Papeete
+E OPT;Correo y telefonía;Papeete
+E Brasserie de Tahiti;Cerveza Hinano;Papeete
+=NC
+P Ataï;;h;Jefe kanak de la revuelta de 1878;
+P Jean-Marie Tjibaou;1936;h;Líder kanak;
+P Christian Karembeu;1970;d;Campeón del mundo de fútbol en 1998;
+P Déwé Gorodé;1949;l;Escritora;
+E SLN;Níquel;Numea
+E Aircalin;Aerolínea;Numea
+=GU
+P Quipuha;;h;Jefe chamorro del siglo XVII;Hagåtña@13.47,144.75
+P Angel Santos;1959;s;Defensor de los derechos chamorros;
+P Pia Mia;1996;m;Cantante;
+=AS
+P Peter Tali Coleman;1919;h;Primer gobernador samoano;Pago Pago
+=KY
+P Kemar Hyman;1989;d;Velocista;George Town@19.29,-81.38
+=TC
+P Delano Williams;1993;d;Velocista;
+=VG
+P Kyron McMaster;1997;d;Subcampeón mundial de 400 metros con vallas;
+=AI
+P Zharnel Hughes;1995;d;Velocista;
+P Bankie Banx;1953;m;Músico, el Dylan de Anguila;
+=MS
+P Arrow;1949;m;Cantante de «Hot Hot Hot»;
+=PN
+P Fletcher Christian;1764;h;Líder del motín del Bounty. Nació en Inglaterra;
+=NF
+P Colleen McCullough;1937;l;Autora de «El pájaro canta hasta morir», vivió en la isla. Nació en Australia;
+=AX
+P Janne Holmén;1977;d;Campeón europeo de maratón;
+=SX
+P Lasana Sekou;1959;l;Poeta;
+=BL
+P Eugénie Blanchard;1896;h;Llegó a ser la persona más anciana del mundo;Gustavia

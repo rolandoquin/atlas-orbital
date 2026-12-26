@@ -1,0 +1,502 @@
+# País: =XX | P nombre;año;tipo;qué hizo;ciudad | I año;invento;quién;ciudad;nota | E empresa;rubro;ciudad   (~ = aproximado)
+=PY
+P Augusto Roa Bastos;1917;l;Escritor, autor de «Yo el Supremo»;Asunción
+P Agustín Barrios Mangoré;1885;m;Guitarrista y compositor de «La catedral»;San Juan Bautista
+P José Asunción Flores;1904;m;Creador de la guarania;Asunción
+P José Félix Estigarribia;1888;h;Comandante en la guerra del Chaco;Caraguatay
+P Arsenio Erico;1915;d;Máximo goleador de la primera división argentina;Asunción
+P José Luis Chilavert;1965;d;Arquero que también hacía goles;Luque
+P Berta Rojas;1966;m;Guitarrista premiada con Grammy Latinos;Asunción
+P Josefina Plá;1903;l;Poeta y ceramista. Nació en Canarias y vivió en Paraguay;
+I ;Tereré;Pueblos guaraníes;Asunción;Mate con agua fría. La Unesco lo declaró patrimonio en 2020
+I 1925;Guarania;José Asunción Flores;Asunción;Género musical paraguayo, patrimonio de la Unesco desde 2024
+I ;Ñandutí;Tejedoras paraguayas;Itauguá;Encaje con forma de telaraña
+I 1899;Descripción científica de la stevia;Moisés Bertoni;Presidente Franco;Los guaraníes ya usaban el ka'a he'ẽ para endulzar
+E Itaipú Binacional;Energía;Hernandarias
+E ANDE;Electricidad;Asunción
+E Petropar;Combustibles;Asunción
+E Banco Continental;Banco;Asunción
+E Tigo Paraguay;Telefonía;Asunción
+E Grupo Vierci;Comercio y alimentos;Asunción
+=AR
+P Lionel Messi;1987;d;Campeón del mundo en 2022 y ganador de ocho Balones de Oro;Rosario
+P Diego Maradona;1960;d;Campeón del mundo en 1986;Lanús
+P Eva Perón;1919;h;Impulsó el voto femenino;Los Toldos
+P José de San Martín;1778;h;Libertador de Argentina, Chile y Perú;Yapeyú
+P Jorge Luis Borges;1899;l;Escritor de «Ficciones» y «El Aleph»;Buenos Aires
+P Mercedes Sosa;1935;m;La gran voz del folclore;San Miguel de Tucumán
+P Astor Piazzolla;1921;m;Compositor que renovó el tango;Mar del Plata
+P Papa Francisco;1936;p;Jorge Bergoglio, el primer papa de América;Buenos Aires
+P Quino;1932;a;Dibujante, creador de Mafalda;Mendoza
+P Mafalda;;f;La nena de historieta que hacía preguntas incómodas;Buenos Aires
+I 1943;Birome;László Bíró;Buenos Aires;Con esta patente argentina el bolígrafo se difundió por el mundo
+I 1967;Técnica del bypass coronario;René Favaloro;Cleveland@41.50,-81.62;Médico de La Plata que trabajaba en Estados Unidos
+I 1914;Transfusión con sangre que no se coagula;Luis Agote;Buenos Aires;Le agregó citrato de sodio
+I 1891;Identificación por huellas digitales;Juan Vucetich;La Plata;Policía nacido en la actual Croacia
+I 1917;Largometraje animado;Quirino Cristiani;Buenos Aires;«El apóstol», el primero del mundo
+I 1928;Colectivo;Taxistas de Buenos Aires;Buenos Aires;Taxis compartidos con recorrido fijo
+=BR
+P Pelé;1940;d;El único futbolista que ganó tres Mundiales;Três Corações
+P Ayrton Senna;1960;d;Tricampeón de Fórmula 1;São Paulo
+P Joaquim Machado de Assis;1839;l;Novelista, autor de «Dom Casmurro»;Río de Janeiro
+P Paulo Coelho;1947;l;Autor de «El alquimista»;Río de Janeiro
+P Oscar Niemeyer;1907;a;Arquitecto de los palacios de Brasilia;Río de Janeiro
+P Antonio Carlos Jobim;1927;m;Compositor de «Garota de Ipanema»;Río de Janeiro
+P Tarsila do Amaral;1886;a;Pintora de «Abaporu»;Capivari
+P Marta Vieira da Silva;1986;d;Seis veces mejor futbolista del mundo;Dois Riachos
+P Chico Mendes;1944;s;Defendió la Amazonía y a sus trabajadores;Xapuri
+I 1906;Vuelo del avión 14-bis;Alberto Santos Dumont;París;Primer vuelo de un avión ante un jurado oficial
+I 1709;Globo de aire caliente en miniatura;Bartolomeu de Gusmão;Lisboa;Lo mostró ante el rey de Portugal
+I 1900;Transmisión de voz sin cables;Roberto Landell de Moura;São Paulo;Un sacerdote pionero de la radio
+I 1901;Suero contra el veneno de cada serpiente;Vital Brazil;São Paulo;
+I 1996;Urna electrónica en elecciones nacionales;Justicia Electoral;Brasilia;
+=CL
+P Pablo Neruda;1904;l;Poeta, Nobel de Literatura en 1971;Parral
+P Gabriela Mistral;1889;l;Poeta, primera latinoamericana con el Nobel de Literatura;Vicuña
+P Violeta Parra;1917;m;Cantautora de «Gracias a la vida»;San Carlos
+P Víctor Jara;1932;m;Cantautor y director de teatro;
+P Bernardo O'Higgins;1778;h;Líder de la independencia;Chillán
+P Lautaro;~1534;h;Jefe mapuche que frenó a los conquistadores;
+P Roberto Matta;1911;a;Pintor surrealista;Santiago
+P Isabel Allende;1942;l;Novelista de «La casa de los espíritus». Nació en Lima;
+P Pedro Pascal;1975;x;Actor de «The Mandalorian»;Santiago
+P Condorito;;f;El cóndor de historieta más famoso de América;Santiago
+I 1963;Atrapanieblas;Carlos Espinosa;Antofagasta;Mallas que sacan agua de la niebla del desierto
+=UY
+P José Gervasio Artigas;1764;h;Héroe nacional;Montevideo
+P Mario Benedetti;1920;l;Escritor de «La tregua»;Paso de los Toros
+P Eduardo Galeano;1940;l;Autor de «Las venas abiertas de América Latina»;Montevideo
+P Juana de Ibarbourou;1892;l;Poeta conocida como Juana de América;Melo
+P Joaquín Torres García;1874;a;Pintor que dibujó América con el sur arriba;Montevideo
+P Luis Suárez;1987;d;Goleador histórico de la selección;Salto
+P Obdulio Varela;1917;d;Capitán del Maracanazo de 1950;Montevideo
+P José Mujica;1935;h;Presidente conocido por su vida austera;Montevideo
+P Jorge Drexler;1964;m;Cantautor, ganador de un Óscar;Montevideo
+I 1960;Implante pionero de marcapasos;Orestes Fiandra y Roberto Rubio;Montevideo;
+I 2007;Una computadora para cada alumno;Plan Ceibal;Montevideo;El primer país en lograrlo
+E ANCAP;Combustibles;Montevideo
+E UTE;Electricidad;Montevideo
+E Antel;Telefonía;Montevideo
+E Conaprole;Lácteos;Montevideo
+=BO
+P Túpac Katari;~1750;h;Líder aimara que sitió La Paz;
+P Bartolina Sisa;~1750;h;Heroína aimara de la rebelión de 1781;
+P Juana Azurduy;1780;h;Guerrillera de la independencia;Sucre
+P Adela Zamudio;1854;l;Poeta y pionera del feminismo;Cochabamba
+P Simón Patiño;~1860;n;Conocido como el rey del estaño;
+P Jaime Escalante;1930;s;Maestro de matemáticas de «Con ganas de triunfar»;La Paz
+P Marina Núñez del Prado;~1910;a;Escultora;La Paz
+P Marcelo Martins;1987;d;Máximo goleador de la selección;Santa Cruz de la Sierra
+I ;Chuño;Pueblos andinos;Oruro;Papa congelada y secada al sol que dura años
+I ;Charango;Músicos de Potosí;Potosí;
+E YPFB;Petróleo y gas;La Paz
+E Comibol;Minería;La Paz
+E Entel;Telefonía;La Paz
+E Boliviana de Aviación;Aerolínea;Cochabamba
+E Cervecería Boliviana Nacional;Bebidas;La Paz
+=PE
+P Mario Vargas Llosa;1936;l;Escritor, Nobel de Literatura en 2010;Arequipa
+P César Vallejo;1892;l;Poeta de «Trilce»;Santiago de Chuco
+P Pachacútec;~1418;h;El inca que hizo construir Machu Picchu;Cusco
+P Túpac Amaru II;1738;h;Encabezó la gran rebelión de 1780;
+P Rosa de Lima;1586;p;Primera santa de América;Lima
+P Chabuca Granda;1920;m;Autora de «La flor de la canela»;
+P Miguel Grau;1834;h;Héroe naval;Piura
+P Gastón Acurio;1967;n;Cocinero que llevó la cocina peruana al mundo;Lima
+P Teófilo Cubillas;1949;d;Goleador de los Mundiales de 1970 y 1978;Lima
+I ;Quipu;Pueblos andinos;Cusco;Cuerdas con nudos para llevar cuentas
+I ;Cultivo de la papa;Pueblos andinos;Puno;Domesticada hace unos 8.000 años cerca del lago Titicaca
+I ~1920;Pisco sour;Victor Morris;Lima;Un cantinero estadounidense radicado en Lima
+E Credicorp;Banco;Lima
+E Petroperú;Petróleo;Lima
+E Alicorp;Alimentos;Lima
+E InRetail;Supermercados y farmacias;Lima
+E Southern Peru;Cobre;Lima
+=EC
+P Oswaldo Guayasamín;1919;a;Pintor del dolor y la ternura;Quito
+P Manuela Sáenz;1797;h;Heroína de la independencia;Quito
+P Eugenio Espejo;1747;h;Médico y precursor de la independencia;Quito
+P Eloy Alfaro;1842;h;Líder de la Revolución Liberal;Montecristi
+P Julio Jaramillo;1935;m;Cantante, el Ruiseñor de América;Guayaquil
+P Jefferson Pérez;1974;d;Primer oro olímpico del país, en marcha;Cuenca
+P Richard Carapaz;1993;d;Ciclista, oro olímpico y ganador del Giro de Italia;Tulcán
+I ;Sombrero de paja toquilla;Tejedores de Manabí;Montecristi;El famoso «panama hat» es ecuatoriano
+I ;Uso del cacao;Cultura Mayo-Chinchipe;Zamora;Los restos más antiguos conocidos, de hace 5.300 años
+E Petroecuador;Petróleo;Quito
+E Corporación Favorita;Supermercados;Quito
+E Banco Pichincha;Banco;Quito
+E Pronaca;Alimentos;Quito
+E Corporación El Rosado;Supermercados;Guayaquil
+=CO
+P Gabriel García Márquez;1927;l;Nobel de Literatura, autor de «Cien años de soledad»;Aracataca
+P Shakira;1977;m;Cantante de «Waka Waka»;Barranquilla
+P Fernando Botero;1932;a;Pintor y escultor de figuras enormes;Medellín
+P Policarpa Salavarrieta;~1795;h;Espía y heroína de la independencia;Guaduas
+P Rodolfo Llinás;1934;c;Neurocientífico que estudió cómo trabaja el cerebro;Bogotá
+P Egan Bernal;1997;d;Primer latinoamericano en ganar el Tour de Francia;Bogotá
+P Sofía Vergara;1972;x;Actriz de «Modern Family»;Barranquilla
+P Carlos Vives;1961;m;Llevó el vallenato al mundo;Santa Marta
+I 1958;Marcapasos externo;Jorge Reynolds Pombo;Bogotá;Funcionaba con una batería de auto
+I ~1963;Cirugía que tallaba la córnea;José Ignacio Barraquer;Bogotá;El origen de la cirugía láser de los ojos
+I 1987;Vacuna sintética contra la malaria;Manuel Elkin Patarroyo;Bogotá;Una pionera, aunque protegía poco
+=VE
+P Simón Bolívar;1783;h;Libertador de buena parte de Sudamérica;Caracas
+P Francisco de Miranda;1750;h;Precursor de la independencia;Caracas
+P Andrés Bello;1781;l;Humanista, autor de una gran gramática del español;Caracas
+P Rómulo Gallegos;1884;l;Novelista de «Doña Bárbara»;Caracas
+P José Gregorio Hernández;1864;p;El médico de los pobres, hoy santo;
+P Gustavo Dudamel;1981;m;Director de orquesta;Barquisimeto
+P Yulimar Rojas;1995;d;Campeona olímpica de salto triple;Caracas
+P Carolina Herrera;1939;n;Diseñadora de moda;Caracas
+I 1955;Bisturí de diamante;Humberto Fernández-Morán;Caracas;
+I 1975;El Sistema;José Antonio Abreu;Caracas;Orquestas gratuitas para niños y jóvenes
+I ;Arepa;Pueblos indígenas;Cumaná;
+E PDVSA;Petróleo;Caracas
+E Empresas Polar;Alimentos y bebidas;Caracas
+E Banesco;Banco;Caracas
+E Corpoelec;Electricidad;Caracas
+E Cantv;Telefonía;Caracas
+=GY
+P Cheddi Jagan;1918;h;Líder de la independencia;
+P Walter Rodney;1942;p;Historiador y activista;Georgetown
+P E. R. Braithwaite;1912;l;Autor de «Al maestro, con cariño»;Georgetown
+P Eddy Grant;1948;m;Cantante de «Electric Avenue»;Georgetown
+P Shivnarine Chanderpaul;1974;d;Leyenda del críquet;
+P Letitia Wright;1993;x;Actriz de «Pantera Negra»;Georgetown
+E Banks DIH;Bebidas;Georgetown
+E Demerara Distillers;Ron;Georgetown
+E GuySuCo;Azúcar;Georgetown
+=SR
+P Anton de Kom;1898;s;Escritor que enfrentó al colonialismo;Paramaribo
+P Clarence Seedorf;1976;d;Ganó la Champions con tres clubes distintos;Paramaribo
+P Edgar Davids;1973;d;Futbolista de anteojos inconfundibles;Paramaribo
+P Johan Ferrier;1910;h;Primer presidente;Paramaribo
+P Cynthia McLeod;1936;l;Novelista de la historia del país;Paramaribo
+P Anthony Nesty;1967;d;Oro olímpico en natación en 1988. Nació en Trinidad;
+E Staatsolie;Petróleo;Paramaribo
+E Surinam Airways;Aerolínea;Paramaribo
+E Telesur;Telefonía;Paramaribo
+=US
+P Abraham Lincoln;1809;h;Presidente que puso fin a la esclavitud;Hodgenville
+P Martin Luther King;1929;s;Líder por los derechos civiles;Atlanta
+P Rosa Parks;1913;s;Se negó a ceder su asiento en un colectivo segregado;Tuskegee
+P Elvis Presley;1935;m;El rey del rock;Tupelo
+P Michael Jackson;1958;m;El rey del pop;Gary
+P Marilyn Monroe;1926;x;Ícono del cine;Los Ángeles
+P Walt Disney;1901;x;Creador del ratón Mickey;Chicago
+P Mark Twain;1835;l;Autor de «Las aventuras de Tom Sawyer»;
+P Neil Armstrong;1930;e;La primera persona que pisó la Luna;Wapakoneta
+P Muhammad Ali;1942;d;Tres veces campeón mundial de los pesos pesados;Louisville
+P Michael Jordan;1963;d;Seis veces campeón de la NBA;Nueva York
+P Steve Jobs;1955;n;Cofundador de Apple;San Francisco
+P Superman;;f;El primer gran superhéroe de historieta;Cleveland@41.50,-81.62
+I 1879;Lamparita eléctrica duradera;Thomas Edison;Edison@40.54,-74.36;
+I 1903;Avión con motor;Orville y Wilbur Wright;Kitty Hawk@36.02,-75.67;El primer vuelo duró 12 segundos
+I 1876;Teléfono;Alexander Graham Bell;Boston;Nacido en Escocia
+I 1844;Telégrafo Morse entre dos ciudades;Samuel Morse;Washington D. C.;
+I 1888;Cámara Kodak;George Eastman;Rochester;La primera fácil de usar para cualquiera
+I 1947;Transistor;Bardeen, Brattain y Shockley;Murray Hill@40.68,-74.40;La base de toda la electrónica
+I 1955;Vacuna contra la polio;Jonas Salk;Pittsburgh;
+I 1960;Láser;Theodore Maiman;Malibú@34.03,-118.70;
+I 1969;Arpanet, la semilla de internet;Universidades y Defensa;Los Ángeles;
+I 1973;Teléfono celular de mano;Martin Cooper;Nueva York;Pesaba más de un kilo
+I 1978;Primer satélite GPS;Defensa de Estados Unidos;Vandenberg@34.74,-120.57;
+=CA
+P Terry Fox;1958;s;Corrió 5.000 km con una pierna para luchar contra el cáncer;Winnipeg
+P Margaret Atwood;1939;l;Autora de «El cuento de la criada»;Ottawa
+P Joni Mitchell;1943;m;Cantautora de «Both Sides, Now»;
+P Leonard Cohen;1934;m;Cantautor de «Hallelujah»;Montreal
+P Céline Dion;1968;m;Cantante de «My Heart Will Go On»;Charlemagne
+P Wayne Gretzky;1961;d;El mejor jugador de hockey de la historia;Brantford
+P Jim Carrey;1962;x;Comediante y actor de «La máscara»;Newmarket
+P Viola Desmond;1914;s;Desafió la segregación en un cine;Halifax
+P Ana de las Tejas Verdes;;f;La huérfana pelirroja de la isla del Príncipe Eduardo;Charlottetown
+I 1921;Insulina;Frederick Banting y Charles Best;Toronto;
+I 1891;Básquet;James Naismith;Springfield@42.11,-72.54;Un canadiense que enseñaba en Estados Unidos
+I 1879;Husos horarios;Sandford Fleming;Toronto;
+I 1937;Moto de nieve;Joseph-Armand Bombardier;Valcourt@45.50,-72.32;
+I 1950;Marcapasos externo;John Hopps;Toronto;
+I 1970;Cine IMAX;Graeme Ferguson y sus socios;Toronto;
+=MX
+P Frida Kahlo;1907;a;Pintora de autorretratos;Ciudad de México
+P Diego Rivera;1886;a;Muralista;Guanajuato
+P Sor Juana Inés de la Cruz;~1648;l;Poeta y pensadora;
+P Octavio Paz;1914;l;Escritor, Nobel de Literatura en 1990;Ciudad de México
+P Benito Juárez;1806;h;Presidente zapoteca que defendió la república;
+P Emiliano Zapata;1879;h;Líder campesino de la Revolución;
+P Cantinflas;1911;x;Mario Moreno, el gran cómico del cine mexicano;Ciudad de México
+P Juan Gabriel;1950;m;Cantautor de «Amor eterno»;
+P Guillermo del Toro;1964;x;Director de «El laberinto del fauno»;Guadalajara
+P El Chavo del 8;;f;El personaje de barrio que creó Roberto Gómez Bolaños;Ciudad de México
+I ;Cultivo del maíz;Pueblos mesoamericanos;Iguala de la Independencia;Domesticado hace unos 9.000 años
+I ;Chinampas;Mexicas;Ciudad de México;Huertas flotantes que todavía se usan
+I 1940;Sistema de televisión en color;Guillermo González Camarena;Ciudad de México;
+I 1951;Noretisterona;Luis Miramontes y su equipo;Ciudad de México;Clave para la píldora anticonceptiva
+I 1924;Ensalada César;César Cardini;Tijuana;
+=GT
+P Miguel Ángel Asturias;1899;l;Escritor, Nobel de Literatura en 1967;Ciudad de Guatemala
+P Rigoberta Menchú;1959;s;Líder maya, Nobel de la Paz en 1992;
+P Tecún Umán;~1500;h;Héroe quiché que enfrentó a los españoles;Quetzaltenango
+P Ricardo Arjona;1964;m;Cantautor;Jocotenango
+P Carlos Ruiz;1979;d;Máximo goleador de la selección;Ciudad de Guatemala
+P Erick Barrondo;1991;d;Primera medalla olímpica del país, en marcha;Cobán
+I ;Uso del cero;Mayas;Flores;Uno de los primeros del mundo
+I 2011;Duolingo;Luis von Ahn y Severin Hacker;Pittsburgh;Von Ahn nació en Ciudad de Guatemala
+I 2007;reCAPTCHA;Luis von Ahn y su equipo;Pittsburgh;La prueba de «no soy un robot»
+E Corporación Multi Inversiones;Alimentos y energía;Ciudad de Guatemala
+E Banco Industrial;Banco;Ciudad de Guatemala
+E Cementos Progreso;Cemento;Ciudad de Guatemala
+E Cervecería Centro Americana;Bebidas;Ciudad de Guatemala
+E Tigo Guatemala;Telefonía;Ciudad de Guatemala
+=BZ
+P George Price;1919;h;Líder de la independencia;Ciudad de Belice
+P Zee Edgell;1940;l;Novelista de «Beka Lamb»;Ciudad de Belice
+P Andy Palacio;1960;m;Llevó la música garífuna al mundo;
+E Belize Telemedia;Telefonía;Ciudad de Belice
+E Belize Electricity;Electricidad;Ciudad de Belice
+E Bowen & Bowen;Cerveza Belikin y bebidas;Ciudad de Belice
+E Belize Sugar Industries;Azúcar;Orange Walk
+=SV
+P Óscar Arnulfo Romero;1917;p;Arzobispo y santo, defensor de los pobres;Ciudad Barrios
+P Roque Dalton;1935;l;Poeta;San Salvador
+P Salarrué;1899;l;Autor de «Cuentos de barro»;Sonsonate
+P Prudencia Ayala;1885;s;Quiso ser presidenta cuando las mujeres no votaban;Sonsonate
+P Jorge «Mágico» González;1958;d;Futbolista de gambeta única;San Salvador
+I ;Pupusa;Pueblos pipiles;San Salvador;Tortilla de maíz rellena, plato nacional
+E Grupo Calleja;Supermercados Selectos;San Salvador
+E Banco Agrícola;Banco;San Salvador
+E Industrias La Constancia;Bebidas;San Salvador
+E Unicomer;Electrodomésticos;San Salvador
+E CEL;Electricidad;San Salvador
+=HN
+P Francisco Morazán;1792;h;Líder de la unión centroamericana;Tegucigalpa
+P Lempira;~1500;h;Jefe lenca que resistió la conquista;Gracias
+P Berta Cáceres;1971;s;Defensora de los ríos, premio Goldman;La Esperanza
+P Ramón Amaya Amador;1916;l;Novelista de «Prisión verde»;Olanchito
+P José Antonio Velásquez;1906;a;Pintor de pueblos blancos y techos rojos;
+P Salvador Moncada;1944;c;Ayudó a descubrir cómo se dilatan las arterias;Tegucigalpa
+P David Suazo;1979;d;Futbolista veloz del Cagliari;San Pedro Sula
+E Banco Atlántida;Banco;Tegucigalpa
+E Ficohsa;Banco;Tegucigalpa
+E Grupo Terra;Energía y transporte;San Pedro Sula
+E Cervecería Hondureña;Bebidas;San Pedro Sula
+E ENEE;Electricidad;Tegucigalpa
+=NI
+P Rubén Darío;1867;l;Poeta, padre del modernismo;Ciudad Darío
+P Augusto César Sandino;1895;h;Guerrillero contra la ocupación estadounidense;Niquinohomo
+P Ernesto Cardenal;1925;l;Poeta y sacerdote;Granada
+P Gioconda Belli;1948;l;Novelista y poeta;Managua
+P Violeta Barrios de Chamorro;1929;h;Primera presidenta elegida por el voto en América;Rivas
+P Alexis Argüello;1952;d;Tres veces campeón mundial de boxeo;Managua
+P Román González;1987;d;Boxeador campeón en cuatro categorías;Managua
+E Grupo Pellas;Azúcar, ron y comercio;Managua
+E Flor de Caña;Ron;Chichigalpa
+E Banpro;Banco;Managua
+E Compañía Cervecera de Nicaragua;Bebidas;Managua
+=CR
+P Óscar Arias;1940;h;Presidente, Nobel de la Paz en 1987;Heredia
+P Juan Santamaría;1831;h;Tamborilero y héroe nacional;Alajuela
+P Franklin Chang-Díaz;1950;e;Astronauta con siete viajes al espacio;San José
+P Carmen Lyra;1887;l;Autora de «Los cuentos de mi tía Panchita»;San José
+P Chavela Vargas;1919;m;Cantante de rancheras;Heredia
+P Keylor Navas;1986;d;Arquero, tres veces campeón de la Champions;
+P Claudia Poll;1972;d;Nadadora, primer oro olímpico. Nació en Managua;
+I 1979;Motor de plasma para naves espaciales;Franklin Chang-Díaz;Houston;Se llama VASIMR y sigue en desarrollo
+I ;Carreta pintada;Artesanos de Sarchí;Alajuela;
+E ICE;Electricidad y telefonía;San José
+E FIFCO;Bebidas;Heredia
+E Dos Pinos;Lácteos;Alajuela
+E Banco Nacional;Banco;San José
+E Recope;Combustibles;San José
+=PA
+P Rubén Blades;1948;m;Cantautor de «Pedro Navaja»;Ciudad de Panamá
+P Roberto Durán;1951;d;Boxeador, «Mano de Piedra»;
+P Mariano Rivera;1969;d;El mejor cerrador del béisbol;Ciudad de Panamá
+P Belisario Porras;1856;h;Presidente que modernizó el país;Las Tablas
+P Irving Saladino;1983;d;Oro olímpico en salto largo;Colón
+P Danilo Pérez;1965;m;Pianista de jazz;Ciudad de Panamá
+I 1914;Canal de Panamá;Ingenieros de Estados Unidos;Ciudad de Panamá;Murieron miles de obreros, casi todos del Caribe
+E Autoridad del Canal de Panamá;Navegación;Ciudad de Panamá
+E Banco General;Banco;Ciudad de Panamá
+E Cervecería Nacional;Bebidas;Ciudad de Panamá
+E Grupo Rey;Supermercados;Ciudad de Panamá
+=CU
+P José Martí;1853;l;Poeta y héroe de la independencia;La Habana
+P Mariana Grajales;1815;h;Madre de los Maceo, heroína de la independencia;Santiago de Cuba
+P Celia Cruz;1925;m;La reina de la salsa;La Habana
+P Compay Segundo;1907;m;Músico de Buena Vista Social Club;
+P Alicia Alonso;1920;a;Bailarina que fundó el Ballet Nacional;La Habana
+P Wifredo Lam;1902;a;Pintor de «La jungla»;Sagua la Grande
+P José Raúl Capablanca;1888;d;Campeón mundial de ajedrez;La Habana
+P Mijaín López;1982;d;Luchador con cinco oros olímpicos seguidos;Pinar del Río
+I 1881;Mosquito que transmite la fiebre amarilla;Carlos Finlay;La Habana;Lo descubrió un médico nacido en Camagüey
+I 1953;Chachachá;Enrique Jorrín;La Habana;
+E Cupet;Petróleo;La Habana
+E Habanos;Cigarros;La Habana
+E Havana Club;Ron;La Habana
+E Etecsa;Telefonía;La Habana
+E BioCubaFarma;Medicamentos;La Habana
+=DO
+P Juan Pablo Duarte;1813;h;Padre de la patria;Santo Domingo
+P Minerva Mirabal;1926;s;Una de las tres hermanas que enfrentaron a la dictadura;
+P Juan Luis Guerra;1957;m;Cantautor de «Ojalá que llueva café»;Santo Domingo
+P Óscar de la Renta;1932;n;Diseñador de moda;Santo Domingo
+P Juan Bosch;1909;l;Cuentista y presidente;La Vega
+P Pedro Martínez;1971;d;Lanzador del Salón de la Fama del béisbol;Santo Domingo
+P Marileidy Paulino;1996;d;Oro olímpico en 400 metros;
+I ;Merengue;Músicos dominicanos;Santiago de los Caballeros;
+I 1962;Primera grabación de bachata;José Manuel Calderón;Santo Domingo;
+E Grupo Popular;Banco;Santo Domingo
+E Banreservas;Banco;Santo Domingo
+E Grupo Ramos;Supermercados;Santo Domingo
+E Cervecería Nacional Dominicana;Bebidas;Santo Domingo
+E Ron Barceló;Ron;Santo Domingo
+=HT
+P Toussaint Louverture;1743;h;Líder de la revolución que terminó con la esclavitud;Cabo Haitiano
+P Jean-Jacques Dessalines;1758;h;Proclamó la independencia en 1804;
+P Jacques Roumain;1907;l;Autor de «Gobernadores del rocío»;Puerto Príncipe
+P Edwidge Danticat;1969;l;Novelista;Puerto Príncipe
+P Dany Laferrière;1953;l;Escritor de la Academia Francesa;Puerto Príncipe
+P Wyclef Jean;1969;m;Músico de Fugees;
+P Emmanuel Sanon;1951;d;Le hizo un gol a Italia en el Mundial de 1974;Puerto Príncipe
+E Rhum Barbancourt;Ron;Puerto Príncipe
+E Sogebank;Banco;Puerto Príncipe
+E Unibank;Banco;Puerto Príncipe
+E Brasserie Nationale d'Haïti;Cerveza Prestige;Puerto Príncipe
+=JM
+P Bob Marley;1945;m;El rey del reggae;
+P Usain Bolt;1986;d;El hombre más rápido de la historia;
+P Marcus Garvey;1887;s;Líder del orgullo negro;Saint Ann's Bay
+P Nanny de los cimarrones;~1686;h;Heroína que venció a los ingleses. Nació en África;
+P Shelly-Ann Fraser-Pryce;1986;d;Tres oros olímpicos en velocidad;Kingston
+P Grace Jones;1948;m;Cantante y modelo;Spanish Town
+P Jimmy Cliff;1944;m;Cantante de «The Harder They Come»;
+I ~1968;Reggae;Músicos de Kingston;Kingston;Patrimonio de la Unesco
+E GraceKennedy;Alimentos y finanzas;Kingston
+E NCB Financial Group;Banco;Kingston
+E J. Wray & Nephew;Ron Appleton;Kingston
+E Jamaica Broilers;Alimentos;Kingston
+=TT
+P V. S. Naipaul;1932;l;Escritor, Nobel de Literatura en 2001;Chaguanas
+P Eric Williams;1911;h;Primer jefe de gobierno del país independiente;Puerto España
+P Brian Lara;1969;d;Bateador récord del críquet;
+P Hasely Crawford;1950;d;Primer oro olímpico, en 100 metros;San Fernando
+P Nicki Minaj;1982;m;Rapera;Puerto España
+P Dwight Yorke;1971;d;Goleador del Manchester United;
+P Billy Ocean;1950;m;Cantante de «Caribbean Queen»;
+I ~1939;Tambor metálico;Músicos de barrio;Puerto España;Se hace con barriles de petróleo
+E National Gas Company;Gas;Couva@10.42,-61.45
+E Republic Bank;Banco;Puerto España
+E Massy;Comercio;Puerto España
+E ANSA McAL;Conglomerado;Puerto España
+E Angostura;Amargo y ron;Laventille@10.65,-61.50
+=BS
+P Lynden Pindling;1930;h;Primer jefe de gobierno del país independiente;Nasáu
+P Sidney Poitier;1927;x;Primer actor negro con un Óscar principal. Nació en Miami;
+P Shaunae Miller-Uibo;1994;d;Bicampeona olímpica de 400 metros;Nasáu
+P Buddy Hield;1992;d;Jugador de la NBA;Freeport
+E Commonwealth Bank;Banco;Nasáu
+E BTC;Telefonía;Nasáu
+E Bahamasair;Aerolínea;Nasáu
+=BB
+P Rihanna;1988;m;Cantante y empresaria;Bridgetown
+P Garfield Sobers;1936;d;Uno de los mejores jugadores de críquet;Bridgetown
+P Errol Barrow;1920;h;Líder de la independencia;
+P George Lamming;1927;l;Novelista;Bridgetown
+P Grandmaster Flash;1958;m;Pionero del hip hop;Bridgetown
+E Mount Gay;Ron, desde 1703;Bridgetown
+E Goddard Enterprises;Conglomerado;Bridgetown
+E Banks Barbados;Cerveza;Bridgetown
+=LC
+P Derek Walcott;1930;l;Poeta, Nobel de Literatura en 1992;Castries
+P Arthur Lewis;1915;c;Nobel de Economía en 1979;Castries
+P Julien Alfred;2001;d;Oro olímpico en 100 metros en 2024;Castries
+P Daren Sammy;1983;d;Capitán bicampeón mundial de críquet;
+E LUCELEC;Electricidad;Castries
+E Bank of Saint Lucia;Banco;Castries
+E Saint Lucia Distillers;Ron;Castries
+=GD
+P Kirani James;1992;d;Primer oro olímpico, en 400 metros;
+P Mighty Sparrow;1935;m;Cantante, el rey del calipso;
+P T. A. Marryshow;1887;h;Periodista que soñó con un Caribe unido;Saint George
+P Maurice Bishop;1944;h;Líder revolucionario. Nació en Aruba;
+P Anderson Peters;1997;d;Bicampeón mundial de jabalina;
+E Grenlec;Electricidad;Saint George
+E Grenada Co-operative Bank;Banco;Saint George
+E Grenada Chocolate Company;Chocolate;Saint George
+=VC
+P Joseph Chatoyer;;h;Jefe garífuna que enfrentó a los británicos;
+P Kevin Lyttle;1976;m;Cantante de «Turn Me On»;Kingstown
+P Adonal Foyle;1975;d;Jugador de la NBA;
+E VINLEC;Electricidad;Kingstown
+E St. Vincent Brewery;Cerveza Hairoun;Kingstown
+E Bank of St. Vincent and the Grenadines;Banco;Kingstown
+=AG
+P Viv Richards;1952;d;Leyenda del críquet;Saint John
+P Vere Cornwall Bird;1909;h;Primer jefe de gobierno;Saint John
+P Jamaica Kincaid;1949;l;Escritora de «Un pequeño lugar»;Saint John
+P Curtly Ambrose;1963;d;Lanzador temible del críquet;
+E Antigua Commercial Bank;Banco;Saint John
+E APUA;Agua, luz y teléfono;Saint John
+E Antigua Distillery;Ron;Saint John
+=KN
+P Kim Collins;1976;d;Campeón mundial de 100 metros en 2003;Basseterre
+P Alexander Hamilton;~1757;h;Fundador de Estados Unidos, nacido en Nieves;Charlestown
+P Robert Bradshaw;1916;h;Primer jefe de gobierno;
+P Caryl Phillips;1958;l;Novelista;
+E SKELEC;Electricidad;Basseterre
+E St Kitts-Nevis-Anguilla National Bank;Banco;Basseterre
+E TDC Group;Comercio;Basseterre
+=DM
+P Jean Rhys;1890;l;Novelista de «Ancho mar de los Sargazos»;Roseau
+P Eugenia Charles;1919;h;Primera jefa de gobierno del Caribe;
+P Thea LaFond;1994;d;Primer oro olímpico, en salto triple;Roseau
+E Domlec;Electricidad;Roseau
+E National Bank of Dominica;Banco;Roseau
+=PR
+P Roberto Clemente;1934;d;Beisbolista y benefactor;Carolina
+P Bad Bunny;1994;m;Cantante de reguetón;Vega Baja
+P Ricky Martin;1971;m;Cantante de «Livin' la vida loca»;San Juan
+P Rita Moreno;1931;x;Actriz de «Amor sin barreras»;Humacao
+P Julia de Burgos;1914;l;Poeta;Carolina
+I 1954;Piña colada;Ramón Marrero;San Juan;
+I ~1990;Reguetón;DJ y cantantes de San Juan;San Juan;Creció sobre el reggae en español de Panamá
+E Popular;Banco;San Juan
+E Evertec;Pagos electrónicos;San Juan
+E Triple-S;Seguros médicos;San Juan
+=GL
+P Knud Rasmussen;1879;e;Recorrió el Ártico en trineo;Ilulissat
+I ;Kayak;Inuit;Nuuk;
+E Royal Greenland;Pescado y mariscos;Nuuk
+E Air Greenland;Aerolínea;Nuuk
+E Polar Seafood;Pescado y mariscos;Nuuk
+=GP
+P Maryse Condé;1934;l;Novelista de «Yo, Tituba, la bruja negra de Salem»;Pointe-à-Pitre
+P Saint-John Perse;1887;l;Poeta, Nobel de Literatura en 1960;Pointe-à-Pitre
+P Marie-José Pérec;1968;d;Tres oros olímpicos en atletismo;Basse-Terre
+P Lilian Thuram;1972;d;Campeón del mundo de fútbol en 1998;Pointe-à-Pitre
+P Teddy Riner;1989;d;El judoca más ganador;Les Abymes
+=MQ
+P Aimé Césaire;1913;l;Poeta y político;Basse-Pointe
+P Frantz Fanon;1925;p;Pensador contra el colonialismo;Fort-de-France
+P Josefina de Beauharnais;1763;h;Emperatriz de Francia, esposa de Napoleón;Les Trois-Îlets
+=GF
+P Henri Salvador;1917;m;Cantante;Cayena
+P Christiane Taubira;1952;h;Impulsó la ley que declara crimen la esclavitud;Cayena
+P Florent Malouda;1980;d;Campeón de la Champions;Cayena
+E Centro Espacial Guayanés;Lanzamiento de cohetes;Kourou
+=BM
+P Flora Duffy;1987;d;Primer oro olímpico, en triatlón;Hamilton
+=AW
+P Xander Bogaerts;1992;d;Beisbolista, dos veces campeón;Oranjestad
+P Bobby Farrell;1949;m;Bailarín y voz de Boney M.;San Nicolas
+P Betico Croes;1938;h;Líder de la autonomía;
+=CW
+P Andruw Jones;1977;d;Beisbolista del Salón de la Fama;Willemstad
+P Tula;;h;Encabezó la rebelión de esclavizados de 1795;
+I 1896;Licor Curaçao;Senior & Co.;Willemstad;Hecho con cáscaras de laraha
+=VI
+P Tim Duncan;1976;d;Cinco veces campeón de la NBA;Christiansted
+P Camille Pissarro;1830;a;Pintor impresionista;Charlotte Amalie
+=AQ
+P Emilio Palma;1978;e;La primera persona nacida en la Antártida;Base Esperanza@-63.40,-57.00

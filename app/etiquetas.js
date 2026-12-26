@@ -6,7 +6,8 @@ const AGUA = new Set(['océano', 'mar', 'golfo', 'bahía', 'estrecho', 'canal', 
 const EST = {
   pais: { f: 600, t: 15, c: '#ffffff', h: 'rgba(5,10,20,.78)' }, cap: { f: 600, t: 13, c: '#ffffff', h: 'rgba(5,10,20,.8)', pto: 2 }, ciudad: { f: 400, t: 12.5, c: '#f4f6f8', h: 'rgba(5,10,20,.8)', pto: 1 },
   agua: { f: 500, t: 14.5, c: '#cfe9ff', h: 'rgba(4,22,50,.62)', s: 1 }, fis: { f: 400, t: 12.5, c: '#ffe6c4', h: 'rgba(30,16,4,.72)' }, monte: { f: 400, t: 12, c: '#ffffff', h: 'rgba(20,14,8,.78)', pto: 3 }, prov: { f: 400, t: 12, c: 'rgba(255,255,255,.80)', h: 'rgba(5,10,20,.55)' }, sitio: { f: 600, t: 12.5, c: '#ffd9cc', h: 'rgba(40,8,0,.72)', pto: 4 },
-  sale: { f: 600, t: 15, c: '#ffffff', h: 'rgba(96,24,2,.92)', pto: 5 }, meta: { f: 600, t: 15, c: '#ffffff', h: 'rgba(0,58,78,.92)', pto: 6 }
+  sale: { f: 600, t: 15, c: '#ffffff', h: 'rgba(96,24,2,.92)', pto: 5 }, meta: { f: 600, t: 15, c: '#ffffff', h: 'rgba(0,58,78,.92)', pto: 6 },
+  gente: { f: 600, t: 13, c: '#ffffff', h: 'rgba(5,10,20,.86)', pto: 7 }, torre: { f: 600, t: 13, c: '#ffffff', h: 'rgba(5,10,20,.86)' }
 };
 
 const LIMITE_MONTE = [9, 1.1, .5, .34, .26, .2, .17, .13, .10, .08];
@@ -33,7 +34,7 @@ export class Etiquetas {
     if (sub) lin.push(sub); const pto = E.pto ? 13 : 0, w = Math.max(...lin.map(l => x.measureText(l).width)) + 8 + pto, lh = t * 1.16, h = lin.length * lh + 6;
     c.width = Math.ceil(w * p); c.height = Math.ceil(h * p); x.scale(p, p); x.font = f; x.lineJoin = 'round'; x.textBaseline = 'middle'; x.textAlign = inv ? 'right' : E.pto ? 'left' : 'center';
     lin.forEach((l, i) => { if (sub && i === lin.length - 1) x.font = f.replace(t + 'px', t * .88 + 'px'); const X = inv ? w - pto - 3 : E.pto ? pto + 3 : w / 2, Y = 3 + lh * (i + .5); x.strokeStyle = E.h; x.lineWidth = 3.4; x.strokeText(l, X, Y); x.fillStyle = E.c; x.fillText(l, X, Y); });
-    if (E.pto) { const X = inv ? w - 7 : 7, Y = 3 + lh / 2; x.lineWidth = 1.6; x.strokeStyle = 'rgba(5,10,20,.85)'; x.fillStyle = '#fff'; x.beginPath(); if (E.pto === 3) { x.moveTo(X, Y - 4.2); x.lineTo(X + 4.6, Y + 3.6); x.lineTo(X - 4.6, Y + 3.6); x.closePath(); } else if (E.pto === 4) { x.moveTo(X, Y - 4.6); x.lineTo(X + 4.6, Y); x.lineTo(X, Y + 4.6); x.lineTo(X - 4.6, Y); x.closePath(); x.fillStyle = '#ff5a36'; } else if (E.pto === 6) { x.moveTo(X - 3, Y + 7); x.lineTo(X - 3, Y - 7.5); x.lineTo(X + 7, Y - 3.6); x.lineTo(X - 3, Y + .4); x.fillStyle = '#35d6f0'; } else if (E.pto === 5) { x.arc(X, Y, 4.6, 0, 7); x.fillStyle = '#ff6b45'; } else x.arc(X, Y, E.pto === 2 ? 3.6 : 2.5, 0, 7); x.stroke(); x.fill(); if (E.pto === 2) { x.beginPath(); x.fillStyle = '#10151d'; x.arc(X, Y, 1.5, 0, 7); x.fill(); } }
+    if (E.pto && E.pto < 7) { const X = inv ? w - 7 : 7, Y = 3 + lh / 2; x.lineWidth = 1.6; x.strokeStyle = 'rgba(5,10,20,.85)'; x.fillStyle = '#fff'; x.beginPath(); if (E.pto === 3) { x.moveTo(X, Y - 4.2); x.lineTo(X + 4.6, Y + 3.6); x.lineTo(X - 4.6, Y + 3.6); x.closePath(); } else if (E.pto === 4) { x.moveTo(X, Y - 4.6); x.lineTo(X + 4.6, Y); x.lineTo(X, Y + 4.6); x.lineTo(X - 4.6, Y); x.closePath(); x.fillStyle = '#ff5a36'; } else if (E.pto === 6) { x.moveTo(X - 3, Y + 7); x.lineTo(X - 3, Y - 7.5); x.lineTo(X + 7, Y - 3.6); x.lineTo(X - 3, Y + .4); x.fillStyle = '#35d6f0'; } else if (E.pto === 5) { x.arc(X, Y, 4.6, 0, 7); x.fillStyle = '#ff6b45'; } else x.arc(X, Y, E.pto === 2 ? 3.6 : 2.5, 0, 7); x.stroke(); x.fill(); if (E.pto === 2) { x.beginPath(); x.fillStyle = '#10151d'; x.arc(X, Y, 1.5, 0, 7); x.fill(); } }
     s = { c, esc, w: c.width / p, h: c.height / p, ax: inv ? w - 7 : E.pto ? 7 : c.width / p / 2, ay: E.pto ? 3 + lh / 2 : c.height / p / 2 };
     if (this.sello.size > 420) { let n = 120; for (const v of this.sello.keys()) { if (!n--) break; this.sello.delete(v); } } this.sello.set(k, s); return s;
   }
@@ -53,6 +54,7 @@ export class Etiquetas {
       if (m.celdas.size && ciu && r < 1.75) { const b = borde(.5), top = r < .3 ? 400 : 240; let n = 0; for (const g of m.cerca(c.lat, c.lon, Math.min(med + 1, 60))) { for (const k of g) { if (k.v < r) { if (k.v < r * .5) break; continue; } if (k.vx * cx + k.vy * cy + k.vz * cz < b) continue; const q = Math.log10(k.p + 10); this.#pon(k.et || this.#rec(k, k.n, k.lat, k.lon, k.cap ? 'cap' : 'ciudad', k), (k.cap ? 700 : 560) + q * 22, k.cap ? 1 : lim(.86 + q * .035, .9, 1.12)); if (++n > top) break; } if (n > top * 2) break; } }
       if (m.provincias && r < .40 && this.verProv !== false && ciu) { const b = borde(1); for (const p of m.provincias) { if (p.vx * cx + p.vy * cy + p.vz * cz < b) continue; const px = p.tam * K; if (px < p.n.length * 7.4 || px > H * 1.3) continue; this.#pon(p.et || this.#rec(p, p.n, p.lat, p.lon, 'prov', null), 300 + Math.min(90, px / 4)); } }
     }
+    this.propias?.({ r, med, b: borde(1), cx, cy, cz, pon: (o, est, pri, esc) => this.#pon(o.et || this.#rec(o, o.n, 0, 0, est, o, o.sub), pri, esc) }); // las que agrega un modo
     for (const x of this.fijas) { let e = this.mf.get(x.id); if (!e || e.n !== x.n || e.est !== (x.est || 'cap') || e.sub !== x.sub) this.mf.set(x.id, e = { ...this.#rec(vec({}, x.lat, x.lon), x.n, x.lat, x.lon, x.est || 'cap', x.ref || null, x.sub), fija: true, a: e?.a || 0 }); else vec(e, x.lat, x.lon, 1 + (x.sube || 0)); this.#pon(e, x.pri ?? 2000, x.esc || 1); }
     if (!this.fijas.length && this.mf.size) this.mf.clear();
   }

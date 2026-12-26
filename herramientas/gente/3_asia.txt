@@ -1,0 +1,580 @@
+=CN
+P Confucio;-551;p;Filósofo que enseñó el respeto y la honradez;Qufu
+P Qin Shi Huang;-259;h;Primer emperador, el de los guerreros de terracota;
+P Li Bai;701;l;Poeta clásico;
+P Zheng He;1371;e;Almirante que navegó hasta África;
+P Lu Xun;1881;l;Padre de la literatura china moderna;Shaoxing
+P Sun Yat-sen;1866;h;Fundador de la república;Zhongshan@22.52,113.39
+P Tu Youyou;1930;c;Halló un remedio contra la malaria, Nobel en 2015;Ningbo
+P Yao Ming;1980;d;Basquetbolista de 2,29 metros;Shanghái
+P Mo Yan;1955;l;Novelista, Nobel de Literatura en 2012;
+P Sun Wukong, el Rey Mono;;f;El héroe travieso de «Viaje al Oeste»;Lianyungang
+I ~-200;Brújula;Sabios de la dinastía Han;Xi'an;Al principio se usaba para adivinar
+I 105;Papel;Cai Lun;Luoyang;Mejoró una técnica anterior
+I 132;Detector de terremotos;Zhang Heng;Luoyang;
+I ~850;Pólvora;Alquimistas taoístas;Xi'an;Buscaban la inmortalidad
+I ~1040;Imprenta de tipos móviles;Bi Sheng;Hangzhou;400 años antes que Gutenberg
+I 1973;Arroz híbrido;Yuan Longping;Changsha;Ayudó a alimentar a millones
+=TW
+P Teresa Teng;1953;m;Cantante querida en toda Asia;
+P Ang Lee;1954;x;Director de «Una aventura extraordinaria»;
+P Yuan Tseh Lee;1936;c;Nobel de Química en 1986;Hsinchu
+P Morris Chang;1931;n;Fundador de TSMC. Nació en Ningbo;
+P Jensen Huang;1963;n;Fundador de Nvidia;
+P Tai Tzu-ying;1994;d;Estrella del bádminton;Kaohsiung
+I 1986;Té de burbujas;Casas de té de Taichung y Tainan;Taichung;Dos locales se disputan el invento
+=HK
+P Bruce Lee;1940;x;Actor y maestro de artes marciales. Nació en San Francisco;
+P Jackie Chan;1954;x;Actor que hace sus propias acrobacias;Hong Kong
+P Charles K. Kao;1933;c;Padre de la fibra óptica, Nobel en 2009. Nació en Shanghái;
+P Wong Kar-wai;1958;x;Director de «Deseando amar». Nació en Shanghái;
+=MO
+P Xian Xinghai;1905;m;Compositor de la «Cantata del río Amarillo»;Macao
+=JP
+P Murasaki Shikibu;~973;l;Autora de «La historia de Genji»;Kioto
+P Miyamoto Musashi;1584;h;Samurái invicto;
+P Matsuo Bashō;1644;l;Maestro del haiku;
+P Katsushika Hokusai;1760;a;Autor de «La gran ola»;Tokio
+P Hideki Yukawa;1907;c;Primer Nobel japonés, en Física en 1949;Tokio
+P Akira Kurosawa;1910;x;Director de «Los siete samuráis»;Tokio
+P Hayao Miyazaki;1941;x;Director de «El viaje de Chihiro»;Tokio
+P Akira Toriyama;1955;a;Creador de «Dragon Ball»;Nagoya
+P Haruki Murakami;1949;l;Novelista de «Tokio blues»;Kioto
+P Shohei Ohtani;1994;d;Beisbolista que lanza y batea como nadie;Oshu
+P Doraemon;;f;El gato robot que viene del futuro;Takaoka
+I 1908;Umami, el quinto sabor;Kikunae Ikeda;Tokio;
+I 1958;Fideos instantáneos;Momofuku Ando;Ikeda@34.82,135.43;
+I 1964;Tren bala;Ferrocarriles de Japón;Tokio;
+I 1971;Karaoke;Daisuke Inoue;Kobe;Hubo una máquina parecida en 1967
+I 1979;Walkman;Sony;Tokio;
+I 1980;Pac-Man;Toru Iwatani;Tokio;
+I 1981;Primera propuesta de impresión 3D;Hideo Kodama;Nagoya;
+I 1993;Luz LED azul brillante;Shuji Nakamura;Tokushima;Hizo posibles las lámparas LED blancas
+I 1994;Código QR;Masahiro Hara;Kariya;
+I 1999;Emojis;Shigetaka Kurita;Tokio;El juego de 176 dibujos que los hizo populares
+I 2006;Células madre a partir de la piel;Shinya Yamanaka;Kioto;
+=KR
+P Yi Sun-sin;1545;h;Almirante que venció con los barcos tortuga;Seúl
+P Yu Gwan-sun;1902;h;Joven mártir de la independencia;
+P Kim Dae-jung;1924;h;Presidente, Nobel de la Paz en 2000;
+P Bong Joon-ho;1969;x;Director de «Parásitos»;Daegu
+P Han Kang;1970;l;Escritora, Nobel de Literatura en 2024;Gwangju
+P Yuna Kim;1990;d;Patinadora con récord mundial;Bucheon
+P Son Heung-min;1992;d;Futbolista;Chuncheon
+P Jungkook;1997;m;Cantante de BTS;Busan
+P Pororo;;f;El pingüinito de los dibujos animados;Seongnam
+I 1377;Libro impreso con tipos de metal;Monjes de Heungdeok;Cheongju;El más antiguo que se conserva
+I 1441;Medidor de lluvia;Corte del rey Sejong;Seúl;
+I 1443;Alfabeto hangul;Rey Sejong;Seúl;
+I 1998;Reproductor MP3 portátil;Saehan;Seúl;
+=KP
+P Jumong;-58;h;Fundador del reino de Goguryeo, según la leyenda;
+P Hwang Jini;~1506;l;Poeta y música;Kaesong
+P Sohn Kee-chung;1912;d;Oro olímpico en la maratón de 1936;Sinuiju
+P Pak Doo-ik;~1942;d;Su gol eliminó a Italia en el Mundial de 1966;Pyongyang
+P Ri Se-gwang;1985;d;Gimnasta, oro olímpico en salto;Hamhung
+E Air Koryo;Aerolínea;Pyongyang
+E Taedonggang;Cerveza;Pyongyang
+=MN
+P Gengis Kan;1162;h;Fundador del Imperio mongol;
+P Kublai Kan;1215;h;Emperador que gobernó China;
+P Mandukhai Khatun;~1449;h;Reina guerrera que reunificó a los mongoles;
+P Zanabazar;1635;a;Escultor y líder budista;
+P Damdin Sükhbaatar;1893;h;Líder de la independencia;Ulán Bator
+P Hakuhō Shō;1985;d;El luchador de sumo más ganador;Ulán Bator
+P Naidangiin Tüvshinbayar;1984;d;Judoca, primer oro olímpico;
+I 1204;Alfabeto mongol;Escribas de Gengis Kan;Karakórum@47.20,102.82;
+I ~1234;Correo a caballo con postas;Imperio mongol;Karakórum@47.20,102.82;
+E Erdenes Tavan Tolgoi;Carbón;Ulán Bator
+E Erdenet;Cobre;Erdenet
+E Oyu Tolgoi;Cobre y oro;Ulán Bator
+E MCS;Conglomerado;Ulán Bator
+E Khan Bank;Banco;Ulán Bator
+=IN
+P Buda;~-563;p;Fundador del budismo. Nació en el actual Nepal;
+P Ashoka;~-304;h;Emperador que renunció a la guerra;Patna
+P Mahatma Gandhi;1869;s;Logró la independencia sin violencia;Porbandar
+P Rabindranath Tagore;1861;l;Poeta, Nobel de Literatura en 1913;Calcuta
+P Srinivasa Ramanujan;1887;c;Genio de las matemáticas;Erode
+P C. V. Raman;1888;c;Nobel de Física en 1930;Tiruchirappalli
+P Indira Gandhi;1917;h;Primera jefa de gobierno;Allahabad
+P Ravi Shankar;1920;m;Maestro del sitar;Benarés
+P Sachin Tendulkar;1973;d;Leyenda del críquet;Bombay
+P Shah Rukh Khan;1965;x;El rey de Bollywood;Nueva Delhi
+P Viswanathan Anand;1969;d;Campeón mundial de ajedrez;
+P Chhota Bheem;;f;El nene forzudo de los dibujos animados;Hyderabad
+I 628;Reglas para usar el cero;Brahmagupta;Bhinmal@25.00,72.26;
+I ~600;Chaturanga, el origen del ajedrez;Corte del Imperio gupta;Kannauj;
+I ~-600;Cirugía de nariz;Sushruta;Benarés;
+I 1895;Ondas de radio milimétricas;Jagadish Chandra Bose;Calcuta;
+I 1928;Efecto Raman;C. V. Raman;Calcuta;Muestra de qué está hecho algo con luz
+=PK
+P Muhammad Ali Jinnah;1876;h;Fundador del país;Karachi
+P Muhammad Iqbal;1877;l;Poeta nacional;Sialkot
+P Abdus Salam;1926;c;Nobel de Física en 1979;
+P Abdul Sattar Edhi;1928;s;Creó una red enorme de ambulancias. Nació en la India;
+P Nusrat Fateh Ali Khan;1948;m;La gran voz del qawwali;Faisalabad
+P Benazir Bhutto;1953;h;Primera jefa de gobierno de un país musulmán;Karachi
+P Malala Yousafzai;1997;s;La persona más joven en ganar un Nobel;Mingora
+P Arshad Nadeem;1997;d;Oro olímpico en jabalina en 2024;
+I ~-2500;Ciudades con cloacas;Civilización del Indo;Mohenjo-Daro@27.33,68.14;
+I 1986;Brain, el primer virus de computadora para PC;Basit y Amjad Farooq Alvi;Lahore;
+=BD
+P Lalon;~1774;m;Místico y cantautor;Kushtia
+P Begum Rokeya;1880;s;Pionera de la educación de las mujeres;Rangpur
+P Sheikh Mujibur Rahman;1920;h;Líder de la independencia;
+P Kazi Nazrul Islam;1899;l;Poeta nacional. Nació en la India;
+P Fazlur Rahman Khan;1929;a;Ingeniero que hizo posibles los rascacielos altísimos;Daca
+P Muhammad Yunus;1940;s;Nobel de la Paz en 2006;Chittagong
+P Shakib Al Hasan;1987;d;Leyenda del críquet;
+I 1968;Suero oral contra la deshidratación;Laboratorio del Cólera;Daca;Salvó decenas de millones de vidas
+I 1976;Microcrédito;Muhammad Yunus;Chittagong;Préstamos chicos para gente pobre
+E Square;Medicamentos;Daca
+E Beximco;Conglomerado;Daca
+E Grameenphone;Telefonía;Daca
+E BRAC Bank;Banco;Daca
+E Walton;Electrónica;Gazipur
+E Petrobangla;Gas;Daca
+=LK
+P Sirimavo Bandaranaike;1916;h;Primera mujer del mundo elegida jefa de gobierno;Ratnapura
+P Anagarika Dharmapala;1864;p;Difundió el budismo;Colombo
+P Martin Wickramasinghe;1890;l;Novelista;Galle
+P Geoffrey Bawa;1919;a;Arquitecto;Colombo
+P Muttiah Muralitharan;1972;d;Récord mundial de wickets en críquet;Kandy
+P Susanthika Jayasinghe;1975;d;Medallista olímpica en 200 metros;
+E John Keells;Conglomerado;Colombo
+E Hayleys;Conglomerado;Colombo
+E Ceylon Petroleum;Combustibles;Colombo
+E Commercial Bank of Ceylon;Banco;Colombo
+E Dilmah;Té;Colombo
+=NP
+P Buda;~-563;p;Siddhartha Gautama, fundador del budismo;Lumbini@27.48,83.28
+P Bhrikuti;~612;h;Princesa que llevó el budismo al Tíbet;
+P Tenzing Norgay;1914;e;Uno de los dos primeros en la cima del Everest;
+P Laxmi Prasad Devkota;1909;l;Poeta;Katmandú
+P Pasang Lhamu Sherpa;1961;d;Primera nepalí en la cima del Everest;
+P Kulman Ghising;1970;c;Ingeniero que terminó con los cortes de luz;
+P Nirmal Purja;1983;d;Subió las 14 montañas más altas en 189 días;
+E Nepal Telecom;Telefonía;Katmandú
+E Nepal Oil;Combustibles;Katmandú
+E Chaudhary Group;Fideos Wai Wai y más;Katmandú
+E Nabil Bank;Banco;Katmandú
+E Nepal Airlines;Aerolínea;Katmandú
+=BT
+P Shabdrung Ngawang Namgyal;1594;h;Unificó el país. Nació en el Tíbet;
+P Jigme Singye Wangchuck;1955;h;Rey que propuso medir la felicidad;Timbu
+P Khyentse Norbu;1961;x;Monje y director de «La copa»;
+P Kunzang Choden;1952;l;Novelista;
+I 1972;Felicidad nacional bruta;Rey Jigme Singye Wangchuck;Timbu;Una medida que no mira solo el dinero
+E Druk Green Power;Energía del agua;Timbu
+E Drukair;Aerolínea;Paro
+E Bhutan Telecom;Telefonía;Timbu
+E Bank of Bhutan;Banco;Phuntsholing
+=MV
+P Muhammad Thakurufaanu;;h;Héroe que expulsó a los portugueses;
+P Ibrahim Nasir;1926;h;Encabezó la independencia;
+P Mohamed Nasheed;1967;h;Reunió a sus ministros bajo el mar por el clima;Malé
+P Ali Ashfaq;1985;d;Goleador histórico de la selección;Malé
+E Maldivian;Aerolínea;Malé
+E Dhiraagu;Telefonía;Malé
+E STO;Comercio y combustibles;Malé
+E Bank of Maldives;Banco;Malé
+E Universal Resorts;Hoteles;Malé
+=AF
+P Yalal ad-Din Rumi;1207;l;Poeta místico;Balkh
+P Ahmad Shah Durrani;~1722;h;Fundador del país;Herat
+P Malalai de Maiwand;1861;h;Heroína de la batalla de Maiwand;
+P Ahmad Zahir;1946;m;El cantante más querido;
+P Khaled Hosseini;1965;l;Autor de «Cometas en el cielo»;Kabul
+P Rohullah Nikpai;1987;d;Primera medalla olímpica del país;Kabul
+P Rashid Khan;1998;d;Estrella del críquet;Jalalabad
+E Ariana Afghan Airlines;Aerolínea;Kabul
+E Kam Air;Aerolínea;Kabul
+E Azizi Bank;Banco;Kabul
+E Roshan;Telefonía;Kabul
+E DABS;Electricidad;Kabul
+=IR
+P Ciro el Grande;~-600;h;Fundador del Imperio persa;
+P Ferdousí;940;l;Poeta del «Libro de los reyes»;Mashhad
+P Omar Jayam;1048;c;Poeta, matemático y astrónomo;Nishapur
+P Hafez;~1325;l;Poeta;Shiraz
+P Shirin Ebadi;1947;s;Abogada, Nobel de la Paz en 2003;Hamadán
+P Abbas Kiarostami;1940;x;Director de «El sabor de las cerezas»;Teherán
+P Asghar Farhadi;1972;x;Director con dos premios Óscar;
+P Maryam Mirzajani;1977;c;Primera mujer con la medalla Fields;Teherán
+P Ali Daei;1969;d;Goleador con 108 goles en la selección;Ardabil
+I ~-1000;Canales subterráneos de riego;Ingenieros persas;Kermán;Se llaman qanats
+I ~-400;Depósitos de hielo en el desierto;Persas;Yazd;
+I ~700;Molino de viento;Persas;Zabol;
+I 1025;Canon de medicina;Avicena;Hamadán;Se estudió en Europa durante siglos
+=IQ
+P Gilgamesh;;f;El rey del poema más antiguo del mundo;Uruk@31.32,45.64
+P Hammurabi;~-1810;h;Rey que mandó tallar sus leyes en piedra;Babilonia@32.54,44.42
+P Enheduanna;;l;La primera escritora con nombre conocido;Ur@30.96,46.10
+P Alhacén;965;c;Padre de la óptica;Basora
+P Badr Shakir al-Sayyab;1926;l;Poeta;Basora
+P Zaha Hadid;1950;a;Arquitecta de edificios con curvas;Bagdad
+P Kazem Al Saher;1957;m;Cantante;Mosul
+P Nadia Murad;1993;s;Nobel de la Paz en 2018;Sinyar@36.32,41.88
+P Simbad el Marino;;f;El navegante de «Las mil y una noches»;Basora
+I ~-3500;Rueda;Mesopotamia;Ur@30.96,46.10;
+I ~-3300;Escritura;Sumerios;Uruk@31.32,45.64;
+I ~820;Álgebra;Al-Juarismi;Bagdad;La palabra «algoritmo» viene de su nombre
+E SOMO;Petróleo;Bagdad
+E Basra Oil Company;Petróleo;Basora
+E Zain Iraq;Telefonía;Bagdad
+E Asiacell;Telefonía;Sulaymaniyah
+E Rafidain Bank;Banco;Bagdad
+E Iraqi Airways;Aerolínea;Bagdad
+=SY
+P Zenobia;~240;h;Reina de Palmira que desafió a Roma;Palmira
+P Abul Ala al-Maarri;973;l;Poeta ciego y pensador;
+P Nizar Qabbani;1923;l;Poeta del amor;Damasco
+P Adonis;1930;l;Poeta;
+P Asmahan;~1912;m;Cantante y actriz;
+P Ghada Shouaa;1972;d;Oro olímpico en heptatlón;
+P Yusra Mardini;1998;d;Nadadora que salvó a otros refugiados en el mar;Damasco
+I ~-1400;Alfabeto de Ugarit;Escribas de Ugarit;Latakia;Uno de los primeros alfabetos
+I ~-1400;Canción escrita más antigua que se conserva casi entera;Músicos hurritas;Latakia;
+E Syrian Petroleum Company;Petróleo;Damasco
+E Syriatel;Telefonía;Damasco
+E Syrian Air;Aerolínea;Damasco
+E Banque Bemo Saudi Fransi;Banco;Damasco
+=LB
+P Gibran Jalil Gibran;1883;l;Autor de «El profeta»;Bsharri
+P Fairuz;~1934;m;La voz del Líbano;
+P Amin Maalouf;1949;l;Novelista de «León el Africano»;Beirut
+P Elie Saab;1964;n;Diseñador de moda;
+P Nadine Labaki;1974;x;Directora de «Cafarnaúm»;
+P Mika;1983;m;Cantante de «Grace Kelly»;Beirut
+I ~-1050;Alfabeto fenicio;Fenicios;Biblos@34.12,35.65;De ahí viene nuestro abecedario
+E Middle East Airlines;Aerolínea;Beirut
+E Bank Audi;Banco;Beirut
+E Blom Bank;Banco;Beirut
+E Solidere;Inmobiliaria;Beirut
+E Almaza;Cerveza;Beirut
+=IL
+P Salomón;;h;Rey famoso por su sabiduría, según la Biblia;Jerusalén
+P Golda Meir;1898;h;Primera jefa de gobierno. Nació en Kiev;
+P Isaac Rabin;1922;h;Nobel de la Paz en 1994;Jerusalén
+P Daniel Kahneman;1934;c;Estudió cómo decidimos, Nobel en 2002;Tel Aviv
+P Amos Oz;1939;l;Novelista;Jerusalén
+P Ada Yonath;1939;c;Nobel de Química en 2009;Jerusalén
+P Gal Gadot;1985;x;Actriz de «La Mujer Maravilla»;Petaj Tikva
+P Linoy Ashram;1999;d;Oro olímpico en gimnasia rítmica;
+I 1965;Riego por goteo;Simcha Blass;Hatzerim@31.24,34.71;
+I 1996;ICQ, uno de los primeros chats masivos;Mirabilis;Tel Aviv;
+I 1998;Cámara en una pastilla;Gavriel Iddan;Yokneam@32.66,35.10;
+I 2000;Memoria USB;M-Systems;Kfar Saba;También la reclama una empresa de Singapur
+=PS
+P Jesús de Nazaret;~-4;p;Figura central del cristianismo;Belén
+P Edward Said;1935;p;Pensador, autor de «Orientalismo»;Jerusalén
+P Yasir Arafat;1929;h;Líder palestino. Nació en El Cairo;
+P Mahmud Darwish;1941;l;Poeta nacional;
+P Ghassan Kanafani;1936;l;Escritor;Acre
+P Mohammed Assaf;1989;m;Cantante de Gaza;
+P Hanan Al Hroub;1972;s;Elegida la mejor maestra del mundo en 2016;Belén
+E Paltel;Telefonía;Nablus
+E Bank of Palestine;Banco;Ramala
+E PADICO;Inversiones;Ramala
+E Birzeit Pharmaceutical;Medicamentos;Ramala
+=JO
+P Rey Husein;1935;h;Reinó 46 años;Amán
+P Mustafa Wahbi Tal;1899;l;Poeta conocido como Arar;Irbid
+P Rania de Jordania;1970;s;Reina que impulsa la educación. Nació en Kuwait;
+P Omar Yaghi;1965;c;Nobel de Química en 2025;Amán
+P Ahmad Abughaush;1996;d;Primer oro olímpico, en taekwondo;
+P Musa Al-Taamari;1997;d;Futbolista;
+E Arab Bank;Banco;Amán
+E Jordan Phosphate Mines;Fertilizantes;Amán
+E Arab Potash;Fertilizantes;Amán
+E Royal Jordanian;Aerolínea;Amán
+E Hikma;Medicamentos;Amán
+=SA
+P Mahoma;~570;p;Profeta del islam;La Meca
+P Aisha;~614;p;Transmitió muchas enseñanzas del islam;La Meca
+P Rey Abdulaziz;1875;h;Fundador del país;Riad
+P Mohammed Abdu;1949;m;El artista de los árabes;
+P Haifaa al-Mansour;1974;x;Primera directora de cine del país;
+P Rayyanah Barnawi;1988;e;Primera mujer árabe en la Estación Espacial;Yeda
+P Sultán bin Salmán;1956;e;Primer árabe en el espacio;Riad
+P Sami Al-Jaber;1972;d;Goleador en tres Mundiales;Riad
+=YE
+P La reina de Saba;;f;La reina que visitó a Salomón, según la tradición;Marib
+P Arwa al-Sulayhi;~1048;h;Reina durante medio siglo;
+P Tawakkol Karman;1979;s;Periodista, Nobel de la Paz en 2011;Taiz
+P Abdullah al-Baradouni;1929;l;Poeta ciego;
+P Naseem Hamed;1974;d;Boxeador de familia yemení, nacido en Inglaterra;
+I ~-750;Gran represa de Marib;Reino de Saba;Marib;Regó el desierto por más de mil años
+I ~1450;Café como bebida;Monjes sufíes;Mocha@13.32,43.25;
+E Yemenia;Aerolínea;Saná
+E Hayel Saeed Anam;Alimentos y comercio;Taiz
+E Yemen LNG;Gas;Saná
+E Safer;Petróleo;Marib
+=OM
+P Ahmad ibn Mayid;~1432;e;Navegante que escribió guías del mar;
+P Sayyida Salme;1844;l;Princesa que escribió sus memorias. Nació en Zanzíbar;
+P Sultán Qabus;1940;h;Modernizó el país;Salalah
+P Jokha Alharthi;1978;l;Novelista, ganó el Booker Internacional;
+P Ali Al-Habsi;1981;d;Arquero que jugó en Inglaterra;
+E OQ;Energía;Mascate
+E Petroleum Development Oman;Petróleo;Mascate
+E Bank Muscat;Banco;Mascate
+E Omantel;Telefonía;Mascate
+E Oman Air;Aerolínea;Mascate
+=AE
+P Zayed bin Sultan;1918;h;Fundador del país;
+P Mohammed bin Rashid;1949;h;Transformó Dubái;Dubái
+P Sultan Al Neyadi;1981;e;Pasó seis meses en el espacio;
+P Hussain Al Jasmi;1979;m;Cantante;
+P Ahmed bin Hasher;1963;d;Tirador, primer oro olímpico;Dubái
+I 2010;Burj Khalifa, el edificio más alto del mundo;Adrian Smith y Bill Baker;Dubái;Mide 828 metros
+=QA
+P Tamim bin Hamad Al Thani;1980;h;Emir en el Mundial de 2022;Doha
+P Moza bint Nasser;1959;s;Impulsa la educación en el mundo;
+P Mutaz Barshim;1991;d;Campeón olímpico de salto en alto;Doha
+P Nasser Al-Attiyah;1970;d;Ganador de varios Dakar;Doha
+P Dana Al Fardan;1985;m;Compositora;Doha
+=BH
+P Ebrahim Al-Arrayedh;1908;l;Poeta. Nació en la India;
+P Winfred Yavi;1999;d;Oro olímpico en 3.000 metros con obstáculos. Nació en Kenia;
+P Ruth Jebet;1996;d;Oro olímpico en 2016. Nació en Kenia;
+P Isa bin Salman Al Khalifa;1933;h;Primer emir del país independiente;
+I 1932;Primer pozo de petróleo de la orilla árabe del Golfo;Bahrain Petroleum;Awali@26.09,50.55;
+E Bapco Energies;Petróleo;Manama
+E Aluminium Bahrain;Aluminio;Manama
+E Gulf Air;Aerolínea;Manama
+E Ahli United Bank;Banco;Manama
+E Batelco;Telefonía;Manama
+=KW
+P Abdullah Al-Salim;1895;h;Emir de la independencia;Kuwait
+P Abdulhussain Abdulredha;1939;x;Actor cómico;Kuwait
+P Souad Al-Sabah;1942;l;Poeta;
+P Fehaid Al-Deehani;1966;d;Tirador, oro olímpico en 2016;Kuwait
+P Jasem Yaqoub;1953;d;Goleador de la selección de 1982;Kuwait
+=GE
+P Tamara de Georgia;~1160;h;Reina de la edad de oro;
+P Shota Rustaveli;~1160;l;Poeta de «El caballero de la piel de tigre»;
+P Ilia Chavchavadze;1837;l;Escritor y líder nacional;
+P Niko Pirosmani;1862;a;Pintor de escenas sencillas;
+P Nona Gaprindashvili;1941;d;Primera mujer gran maestra de ajedrez;Zugdidi
+P Katie Melua;1984;m;Cantante;Kutaisi
+P Khvicha Kvaratskhelia;2001;d;Futbolista;Tiflis
+I ~-6000;Vino;Agricultores del Cáucaso;Tiflis;Los restos más antiguos del mundo
+E Georgian Railway;Trenes;Tiflis
+E Bank of Georgia;Banco;Tiflis
+E TBC Bank;Banco;Tiflis
+E Silknet;Telefonía;Tiflis
+E Borjomi;Agua mineral;Borjomi
+=AM
+P Tigranes el Grande;-140;h;Rey en la época de mayor poder;
+P Komitas;1869;m;Sacerdote que salvó la música popular. Nació en Turquía;
+P Aram Jachaturián;1903;m;Compositor de la «Danza del sable». Nació en Tiflis;
+P Serguéi Paradzhánov;1924;x;Director de «El color de la granada». Nació en Tiflis;
+P Charles Aznavour;1924;m;Cantante de familia armenia, nacido en París;
+P Tigran Petrosian;1929;d;Campeón mundial de ajedrez. Nació en Tiflis;
+P Henrikh Mkhitaryan;1989;d;Futbolista;Ereván
+I 405;Alfabeto armenio;Mesrop Mashtots;Echmiadzin;
+I ~-3500;Zapato de cuero más antiguo;Pueblos del Cáucaso;Areni@39.73,45.20;
+E Zangezur Copper Molybdenum;Cobre;Kajaran@39.15,46.15
+E Ameriabank;Banco;Ereván
+E Gazprom Armenia;Gas;Ereván
+E Yerevan Brandy Company;Brandy;Ereván
+E Picsart;Tecnología;Ereván
+=AZ
+P Nezamí Ganyaví;1141;l;Poeta de «Layla y Majnún»;Ganja
+P Nasimí;~1369;l;Poeta místico;
+P Uzeyir Hajibeyov;1885;m;Compositor de la primera ópera del país;
+P Muslim Magomayev;1942;m;Cantante;Bakú
+P Garri Kaspárov;1963;d;Campeón mundial de ajedrez;Bakú
+P Hazi Aslanov;1910;h;Héroe de la Segunda Guerra Mundial;Lankaran
+I 1846;Pozo de petróleo perforado con máquina;Ingenieros de Bakú;Bakú;Trece años antes que en Estados Unidos
+E SOCAR;Petróleo y gas;Bakú
+E Kapital Bank;Banco;Bakú
+E Azercell;Telefonía;Bakú
+E Azerbaijan Airlines;Aerolínea;Bakú
+E Azersun;Alimentos;Bakú
+=KZ
+P Al-Farabi;~872;p;Filósofo y músico;Otrar@42.85,68.30
+P Ablai Kan;1711;h;Unió a los kazajos;
+P Abai Kunanbaiuly;1845;l;Poeta nacional;
+P Kanysh Satpayev;1899;c;Geólogo;
+P Gennady Golovkin;1982;d;Campeón mundial de boxeo;Karaganda
+P Yelena Rybákina;1999;d;Tenista, ganadora de Wimbledon. Nació en Moscú;
+P Dimash Kudaibergen;1994;m;Cantante de voz enorme;Aktobe
+I ~-3500;Doma del caballo;Cultura botai;Petropavl;Todavía se investiga
+E KazMunayGas;Petróleo;Astaná
+E Kazatomprom;Uranio;Astaná
+E Kaspi.kz;Pagos y tienda por celular;Almaty
+E Halyk Bank;Banco;Almaty
+E Kazakhmys;Cobre;Karaganda
+E Air Astana;Aerolínea;Almaty
+=UZ
+P Al-Juarismi;~780;c;Matemático, padre del álgebra;Urgench
+P Avicena;980;c;Médico y filósofo;Bujará
+P Al-Biruni;973;c;Midió el tamaño de la Tierra;
+P Tamerlán;1336;h;Conquistador;Shahrisabz
+P Ulugh Beg;1394;c;Rey astrónomo. Nació en el actual Irán;
+P Alisher Navoi;1441;l;Poeta. Nació en Herat;
+P Oksana Chusovitina;1975;d;Gimnasta en ocho Juegos Olímpicos;Bujará
+P Abdukodir Khusanov;2004;d;Futbolista;Tashkent
+I 1437;Catálogo de más de mil estrellas;Ulugh Beg;Samarcanda;
+E Navoi Mining;Oro y uranio;Navoi
+E Uzbekneftegaz;Gas;Tashkent
+E UzAuto;Autos;Asaka
+E Uzbekistan Airways;Aerolínea;Tashkent
+E Almalyk MMC;Cobre;Olmaliq
+=TM
+P Oğuz Kan;;f;El antepasado legendario de los turcomanos;
+P Magtymguly Pyragy;~1724;l;Poeta nacional. Nació en el actual Irán;
+P Sultán Sanjar;1086;h;Sultán selyúcida, enterrado en Merv;
+P Polina Guryeva;1999;d;Primera medalla olímpica, en pesas;
+E Türkmengaz;Gas;Asjabad
+E Türkmennebit;Petróleo;Balkanabat
+E Turkmenistan Airlines;Aerolínea;Asjabad
+E Türkmenhaly;Alfombras;Asjabad
+=KG
+P Manás;;f;El héroe de un poema de medio millón de versos;Talas
+P Kurmanjan Datka;1811;h;Líder que evitó la guerra;Osh
+P Toktogul Satylganov;1864;m;Poeta y músico;
+P Chinguiz Aitmátov;1928;l;Autor de «Yamilia»;
+P Valentina Shevchenko;1988;d;Campeona de artes marciales mixtas;Biskek
+P Aisuluu Tynybekova;1993;d;Luchadora, campeona mundial;
+E Kumtor;Oro;Karakol
+E MBank;Banco;Biskek
+E MegaCom;Telefonía;Biskek
+E Kyrgyzaltyn;Oro;Biskek
+=TJ
+P Rudaki;~858;l;Padre de la poesía persa;Panjakent
+P Ismail Samani;849;h;Fundó un gran reino. Nació en Ferganá;
+P Sadriddin Ayni;1878;l;Padre de la literatura tayika. Nació en Bujará;
+P Bobojon Ghafurov;1908;p;Historiador;Khujand
+P Mirzo Tursunzoda;1911;l;Poeta;
+P Dilshod Nazarov;1982;d;Martillista, primer oro olímpico;Dusambé
+E Talco;Aluminio;Tursunzoda
+E Somon Air;Aerolínea;Dusambé
+E Barqi Tojik;Electricidad;Dusambé
+E Tcell;Telefonía;Dusambé
+E Amonatbonk;Banco;Dusambé
+=TH
+P Rama V;1853;h;Rey que modernizó el país;Bangkok
+P Sunthorn Phu;1786;l;Poeta;Bangkok
+P Bhumibol Adulyadej;1927;h;Reinó 70 años. Nació en Estados Unidos;
+P Apichatpong Weerasethakul;1970;x;Director de cine, Palma de Oro;Bangkok
+P Tony Jaa;1976;x;Actor de «Ong-Bak»;
+P Lalisa Manobal;1997;m;Lisa, cantante de Blackpink;Buriram
+P Panipak Wongpattanakit;1997;d;Bicampeona olímpica de taekwondo;
+I 1955;Lluvia artificial real;Rey Bhumibol;Hua Hin;
+I 1976;Red Bull original;Chaleo Yoovidhya;Bangkok;Se llamaba Krating Daeng
+=VN
+P Hermanas Trưng;~12;h;Se rebelaron contra el dominio chino;Hanói
+P Trần Hưng Đạo;~1228;h;Venció a los mongoles;
+P Nguyễn Du;~1765;l;Poeta de «La historia de Kieu»;
+P Ho Chi Minh;1890;h;Líder de la independencia;
+P Thích Nhất Hạnh;1926;p;Monje que difundió la atención plena;Huế
+P Ngô Bảo Châu;1972;c;Matemático, medalla Fields;Hanói
+P Hoàng Xuân Vinh;1974;d;Tirador, primer oro olímpico;
+I ~1905;Pho, la sopa nacional;Cocineros de Nam Định;Nam Định;
+I ~1651;Alfabeto vietnamita con letras latinas;Misioneros jesuitas;Hội An;
+E PetroVietnam;Petróleo;Hanói
+E Viettel;Telefonía;Hanói
+E Vingroup;Conglomerado y autos;Hanói
+E Vinamilk;Lácteos;Ciudad Ho Chi Minh
+E Vietcombank;Banco;Hanói
+E FPT;Tecnología;Hanói
+=LA
+P Fa Ngum;1316;h;Fundador del reino de Lan Xang;Luang Prabang
+P Setthathirath;1534;h;Rey que construyó Pha That Luang;Luang Prabang
+P Souphanouvong;1909;h;El príncipe rojo, primer presidente;Luang Prabang
+P Outhine Bounyavong;1942;l;Cuentista;
+P Alexandra Bounxouei;1987;m;Cantante;Vientián
+P Phetsarath Rattanavongsa;1890;h;Impulsor de la independencia;Luang Prabang
+E Électricité du Laos;Electricidad;Vientián
+E Beerlao;Cerveza;Vientián
+E Lao Airlines;Aerolínea;Vientián
+E BCEL;Banco;Vientián
+=KH
+P Jayavarman VII;~1125;h;Rey que levantó el Bayón de Angkor;Siem Reap
+P Suryavarman II;~1094;h;Rey que mandó construir Angkor Wat;Siem Reap
+P Norodom Sihanouk;1922;h;Rey de la independencia;Nom Pen
+P Sinn Sisamouth;~1932;m;La voz de oro;
+P Rithy Panh;1964;x;Director de «La imagen perdida»;Nom Pen
+P Sorn Seavmey;1995;d;Campeona de taekwondo;
+E ACLEDA Bank;Banco;Nom Pen
+E Royal Group;Conglomerado;Nom Pen
+E Cambodia Brewery;Cerveza;Nom Pen
+E Electricité du Cambodge;Electricidad;Nom Pen
+E NagaCorp;Casinos y hoteles;Nom Pen
+=MM
+P Anawrahta;1014;h;Fundador del primer imperio birmano;Bagan
+P Aung San;1915;h;Padre de la independencia;
+P U Thant;1909;h;Secretario general de la ONU;
+P Aung San Suu Kyi;1945;h;Nobel de la Paz en 1991, líder muy discutida;Rangún
+P Aung La Nsang;1985;d;Campeón de artes marciales mixtas;Myitkyina
+E Myanma Oil and Gas;Gas;Naipyidó
+E KBZ Bank;Banco;Rangún
+E Yoma;Conglomerado;Rangún
+E Myanmar Brewery;Cerveza;Rangún
+E Ayeyarwady Bank;Banco;Rangún
+=MY
+P Hang Tuah;;h;Guerrero legendario de Malaca;Melaka
+P Tunku Abdul Rahman;1903;h;Padre de la independencia;Alor Setar
+P P. Ramlee;1929;x;Actor, director y cantante;George Town
+P Mahathir Mohamad;1925;h;Dos veces jefe de gobierno;Alor Setar
+P Michelle Yeoh;1962;x;Actriz ganadora del Óscar;Ipoh
+P Lee Chong Wei;1982;d;Leyenda del bádminton;
+P Yuna;1986;m;Cantautora;Alor Setar
+P Upin e Ipin;;f;Los mellizos de los dibujos animados;Kuala Lumpur
+I 1910;Barbijo contra la peste;Wu Lien-teh;Harbin;Médico nacido en Penang
+=SG
+P Lee Kuan Yew;1923;h;Transformó el país en uno de los más ricos;Singapur
+P Yusof Ishak;1910;h;Primer presidente. Nació en Malasia;
+P Sang Nila Utama;;h;Príncipe que le dio nombre a la ciudad del león;
+P JJ Lin;1981;m;Cantautor;Singapur
+P Joseph Schooling;1995;d;Primer oro olímpico, en natación;Singapur
+P Loh Kean Yew;1997;d;Campeón mundial de bádminton. Nació en Malasia;
+I 1998;Cobro automático a los autos por congestión;Autoridad de Transporte;Singapur;
+I 1915;Cóctel Singapore Sling;Ngiam Tong Boon;Singapur;
+=ID
+P Gajah Mada;~1290;h;Unió las islas del Imperio majapahit;
+P Raden Adjeng Kartini;1879;s;Pionera de la educación de las mujeres;Jepara
+P Sukarno;1901;h;Primer presidente;Surabaya
+P Pramoedya Ananta Toer;1925;l;Novelista de «Tierra humana»;Blora
+P Susi Susanti;1971;d;Primer oro olímpico, en bádminton;Tasikmalaya
+P Joko Widodo;1961;h;Presidente nacido en un barrio humilde;Surakarta
+P Anggun;1974;m;Cantante;Yakarta
+P Rich Brian;1999;m;Rapero;Yakarta
+I ;Batik;Artesanas de Java;Pekalongan;Telas pintadas con cera, patrimonio de la Unesco
+I 1961;Cimientos «pata de gallina» para suelos blandos;Sedijatmo;Yakarta;Sostienen el aeropuerto de la ciudad
+=TL
+P Xanana Gusmão;1946;h;Líder de la resistencia y primer presidente;Manatuto
+P Nicolau Lobato;1946;h;Héroe nacional;
+P José Ramos-Horta;1949;h;Nobel de la Paz en 1996;Dili
+P Francisco Borja da Costa;1946;l;Poeta, autor de la letra del himno;
+P Luís Cardoso;1958;l;Novelista;
+E Timor GAP;Petróleo;Dili
+E Timor Telecom;Telefonía;Dili
+E BNCTL;Banco;Dili
+E Timor Global;Café;Dili
+=PH
+P Lapu-Lapu;~1491;h;Jefe que venció a Magallanes;Lapu-Lapu
+P José Rizal;1861;l;Novelista y héroe nacional;Calamba
+P Andrés Bonifacio;1863;h;Líder de la revolución;Manila
+P Corazón Aquino;1933;h;Presidenta que devolvió la democracia;Paniqui
+P Lea Salonga;1971;m;La voz de Jazmín y Mulán;Manila
+P Manny Pacquiao;1978;d;Boxeador campeón en ocho categorías;Kibawe@7.57,124.99
+P Maria Ressa;1963;s;Periodista, Nobel de la Paz en 2021;Manila
+P Hidilyn Diaz;1991;d;Primer oro olímpico, en pesas;Zamboanga
+P Carlos Yulo;2000;d;Dos oros olímpicos en gimnasia;Manila
+P Darna;;f;La superheroína de historieta;Manila
+I 1949;Eritromicina;Abelardo Aguilar;Iloilo;Antibiótico hallado en la tierra del jardín
+I 1928;Yoyo moderno;Pedro Flores;Santa Bárbara@34.42,-119.70;Un filipino hizo famoso en Estados Unidos un juguete muy antiguo
+=BN
+P Sultán Bolkiah;;h;Sultán del siglo XV en la época de mayor poder;Bandar Seri Begawan
+P Omar Ali Saifuddien III;1914;h;Arquitecto del Brunéi moderno;Bandar Seri Begawan
+P Hassanal Bolkiah;1946;h;Uno de los monarcas con más años en el trono;Bandar Seri Begawan
+P Wu Chun;1979;x;Actor y cantante;Bandar Seri Begawan
+E Brunei Shell Petroleum;Petróleo;Seria
+E Royal Brunei Airlines;Aerolínea;Bandar Seri Begawan
+E Baiduri Bank;Banco;Bandar Seri Begawan
+E BIBD;Banco;Bandar Seri Begawan

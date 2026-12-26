@@ -36,6 +36,7 @@ Cada modo es una función `(atlas, modos) => ({ titulo, entrar(op), paso(dt, t),
 | oceano, interior, tunel, estaciones, orbita | `modo_tierra.js` |
 | comparar, medir | `modo_medir.js` |
 | datos (el mundo pintado por indicador) | `modo_mundo.js`, `datos_pais.js` |
+| famosos, inventos, empresas | `modo_famosos.js`, `modo_inventos.js`, `modo_empresas.js`; tipos, colores y pestañas de la ficha en `gente.js` |
 | historia (máquina del tiempo) | `modo_historia.js`, `historia_datos.js` |
 | pangea, asteroide | `modo_paleo.js`, `paleo.js` |
 | tsunami | `modo_tsunami.js`, `olas.js` |
@@ -60,13 +61,16 @@ Para agregar uno: escribí el archivo, sumalo a `HACER`, poné su tarjeta en `ap
 | Archivo | Contenido |
 | --- | --- |
 | `data/fichas.json` | Por país: `l` líderes, `d` cifras como `[valor, año, puesto]`, gobierno y demás. `al` es la fecha de los líderes |
+| `data/gente.json` | Por país: `g` personajes, `i` inventos, `e` empresas. Sale de `herramientas/gente/*.txt` |
+| `data/famosos.json` | Casi 20.000 personas agrupadas por lugar de nacimiento (Pantheon): `[nombre, nació, murió, oficio, fama, frase, tipo]`. En `murió`, 0 quiere decir que vivía en 2020 |
+| `data/empresas.json` | Las torres del modo empresas, de mayor a menor según sus ventas en miles de millones de dólares |
 | `data/historia.json` | Fronteras históricas de Cliopatria, simplificadas |
 | `data/placas.json`, `t/placas.webp` | Placas y sus giros desde hace 750 millones de años |
 | `t/hielo.jpg` | 33 cuadros de hielo, de 80.000 años a hoy |
 | `data/mundo.json`, `provincias.json`, `lugares.json`, `cities.csv` | Mapa de hoy |
 | `t/dN_X_Y.webp` y demás | Mosaicos ya preparados: no hace falta rehacerlos |
 
-Los líderes se cambian en `herramientas/lideres.txt` y se aplican con `herramientas/lideres.py`. En `herramientas/datos/` están los programas que armaron los datos. Quedan como referencia: usan rutas de la máquina original y archivos fuente que no vienen acá.
+Los líderes se cambian en `herramientas/lideres.txt` y se aplican con `herramientas/lideres.py`. Los personajes, inventos y empresas sin cifra se cambian en `herramientas/gente/*.txt` y se aplican con `herramientas/gente.py`. En `herramientas/datos/` están los programas que armaron los datos. Quedan como referencia: usan rutas de la máquina original y archivos fuente que no vienen acá.
 
 ## Publicación
 

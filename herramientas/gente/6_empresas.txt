@@ -1,0 +1,71 @@
+=CZ
+E Škoda Auto;Autos;Mladá Boleslav@50.41,14.91
+E Agrofert;Alimentos y química;Praga
+E Budvar;Cerveza;České Budějovice
+E Kofola;Bebidas;Praga
+=HU
+E Audi Hungaria;Autos;Győr
+E Richter Gedeon;Medicamentos;Budapest
+E Wizz Air;Aerolínea;Budapest
+=RO
+E OMV Petrom;Petróleo y gas;Bucarest
+E Dacia;Autos;Mioveni@44.96,24.94
+E Hidroelectrica;Electricidad;Bucarest
+E Digi;Telefonía;Bucarest
+E Bitdefender;Seguridad informática;Bucarest
+=EG
+E National Bank of Egypt;Banco;El Cairo
+E Autoridad del Canal de Suez;Navegación;Ismailia@30.60,32.27
+E Orascom;Construcción;El Cairo
+E EgyptAir;Aerolínea;El Cairo
+E Telecom Egypt;Telefonía;Guiza
+=MA
+E OCP;Fosfatos y fertilizantes;Casablanca
+E Maroc Telecom;Telefonía;Rabat
+E Royal Air Maroc;Aerolínea;Casablanca
+=AR
+E Pampa Energía;Energía;Buenos Aires
+E Arcor;Golosinas y alimentos;Arroyito@-31.42,-63.05
+E Aerolíneas Argentinas;Aerolínea;Buenos Aires
+E Globant;Programas;Buenos Aires
+=PK
+E Pakistan State Oil;Combustibles;Karachi
+E OGDCL;Petróleo y gas;Islamabad
+E Engro;Fertilizantes;Karachi
+E Habib Bank;Banco;Karachi
+E PIA;Aerolínea;Karachi
+=EE
+E Eesti Energia;Electricidad;Tallin
+E Tallink;Barcos de pasajeros;Tallin
+E Bolt;Viajes por aplicación;Tallin
+E LHV;Banco;Tallin
+=LT
+E Ignitis;Electricidad;Vilna
+E Orlen Lietuva;Combustibles;Mažeikiai
+E Maxima;Supermercados;Vilna
+E Vinted;Ropa usada por internet;Vilna
+E Girteka;Transporte;Vilna
+=IS
+E Icelandair;Aerolínea;Reikiavik
+E Landsvirkjun;Electricidad;Reikiavik
+E Íslandsbanki;Banco;Reikiavik
+E Brim;Pescado;Reikiavik
+E Össur;Prótesis;Reikiavik
+=IR
+E NIOC;Petróleo;Teherán
+E Iran Khodro;Autos;Teherán
+E Mobarakeh Steel;Acero;Isfahán
+E Bank Melli;Banco;Teherán
+E Iran Air;Aerolínea;Teherán
+E Digikala;Comercio por internet;Teherán
+=UY
+E Mercado Libre;Comercio por internet, con sede legal acá;Montevideo
+=MO
+E SJM;Casinos y hoteles;Macao
+E Sands China;Casinos y hoteles;Macao
+=MQ
+E Rhum Clément;Ron;Le François@14.62,-60.90
+=GP
+E Air Caraïbes;Aerolínea;Les Abymes
+=RE
+E Air Austral;Aerolínea;Saint-Denis
