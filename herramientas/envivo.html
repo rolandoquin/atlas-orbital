@@ -1,0 +1,12 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Atlas orbital: datos en vivo</title><pre id="s" style="white-space:pre-wrap;font:13px/1.45 ui-monospace,monospace">Trabajando…</pre>
+<script type="module">
+// Pide los datos en vivo con el mismo código que usa el globo y muestra un resumen.
+import { clima, frase, grados, temblores, sucesos, estacion, hace } from '../app/vivo.js';
+const s = document.getElementById('s'), o = [], prueba = async (n, f) => { const t = performance.now(); try { o.push(`${n}: ${await f()} [${Math.round(performance.now() - t)} ms]`); } catch (e) { o.push(`${n}: FALLÓ, ${e.message}`); } s.textContent = o.join('\n'); };
+await prueba('Clima', async () => { const w = await clima([{ lat: -25.28, lon: -57.63 }, { lat: 35.68, lon: 139.69 }, { lat: 64.15, lon: -21.94 }]); return w.map(x => grados(x.t) + ' ' + frase(x) + ' ' + x.hora).join(' | '); });
+await prueba('Temblores del día', async () => { const d = await temblores(false); return `${d.length}, el mayor M ${d[0].m} ${hace(d[0].t)} en ${d[0].lat.toFixed(1)}, ${d[0].lon.toFixed(1)} a ${d[0].p} km`; });
+await prueba('Temblores de la semana', async () => { const d = await temblores(true); return `${d.length}, el mayor M ${d[0].m} ${hace(d[0].t)}`; });
+await prueba('Sucesos', async () => { const d = await sucesos(); return d.length + ': ' + d.map(x => `${x.n} (${x.dato || 'sin dato'}, ${hace(x.t)}, ${x.ruta.length} puntos)`).join('; '); });
+await prueba('Estación Espacial', async () => { const e = await estacion(), t = Date.now(), p = m => { const q = e.en(t + m * 6e4); return `${q.lat.toFixed(1)}, ${q.lon.toFixed(1)}`; }; const r = await (await fetch('https://api.wheretheiss.at/v1/satellites/25544?timestamp=' + Math.round(t / 1000 + 2700))).json(); return `${Math.round(e.alto)} km, ${Math.round(e.vel)} km/h, vuelta de ${e.vuelta.toFixed(1)} min; ahora ${p(0)}; en 45 min calculo ${p(45)} y el servicio dice ${r.latitude.toFixed(1)}, ${r.longitude.toFixed(1)}`; });
+o.push('Fin.'); s.textContent = o.join('\n');
+</script></html>

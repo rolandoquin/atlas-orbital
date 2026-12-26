@@ -59,7 +59,7 @@ export async function suelo({ L, x, y }) {
 
 // ---------- foto: 16 mosaicos de 256, con los colores llevados a los de la NASA para que no se note el cambio
 const K = [[.0368, 1.0569, .2009, -.1039, -.2015, .0036, -.0182], [.0608, .1120, 1.1253, -.1636, .0027, -.0561, -.0964], [.0421, .1433, -.1769, 1.0369, .2540, -.1148, -.1773]];
-const tablas = {}, CURVA = Uint8ClampedArray.from({ length: 340 }, (_, i) => { const v = i / 255; return 255 * v * 1.13 / (1 + .30 * v); }); // suaviza los blancos, que en estas fotos vienen quemados
+const tablas = {}, CURVA = Uint8ClampedArray.from({ length: 340 }, (_, i) => { const v = (i / 255) ** .93; return 255 * v * 1.13 / (1 + .30 * v); }); // suaviza los blancos, que en estas fotos vienen quemados, y aclara un poco las sombras
 function tabla(m) {                                        // m: cuánto se parece a la NASA (1) o a la foto original (0)
   if (tablas[m]) return tablas[m]; const o = K.map((k, c) => { const o = [new Float32Array(256), new Float32Array(256), new Float32Array(256)]; for (let q = 0; q < 3; q++) for (let v = 0; v < 256; v++) { const t = v / 255; o[q][v] = 255 * (m * (k[1 + q] * t + k[4 + q] * t * t + (q ? 0 : k[0])) + (1 - m) * (q === c ? t : 0)); } return o; });
   for (let q = 0; q < 3; q++) for (let v = 0; v < 256; v++) { const l = .3 * o[0][q][v] + .6 * o[1][q][v] + .1 * o[2][q][v]; for (let c = 0; c < 3; c++) o[c][q][v] += (l - o[c][q][v]) * .12; } return tablas[m] = o; // y les baja un poco la saturación

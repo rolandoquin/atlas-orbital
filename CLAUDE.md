@@ -73,7 +73,7 @@ El sitio publicado se conecta a estos servicios. Ninguno pide clave. Si alguno f
 | Tormentas, volcanes, témpanos | `eonet.gsfc.nasa.gov` | `vivo.js` |
 | Estación Espacial | `api.wheretheiss.at` | `vivo.js` |
 
-Para comprobarlos desde la dirección publicada: `herramientas/servicios.html` (responden o no), `herramientas/cerca.html` (cómo queda un mosaico) y `herramientas/colores.html` (corrección de color). Dentro de Claude no hay conexión a otros sitios: `app.enlinea()` da falso y esas partes no se muestran.
+Para comprobarlos desde la dirección publicada: `herramientas/servicios.html` (responden o no), `herramientas/envivo.html` (clima, temblores y demás, ya leídos), `herramientas/cerca.html` (cómo queda un mosaico) y `herramientas/colores.html` (corrección de color). Dentro de Claude no hay conexión a otros sitios: `app.enlinea()` da falso y esas partes no se muestran.
 
 ## Datos
 
