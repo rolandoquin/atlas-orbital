@@ -107,8 +107,9 @@ void main(){
   // luces de las ciudades
   float l=texture(uNoc,vUv*uNocT.xy+uNocT.zw).r; if(uNocM<1.) l=mix(texture(uNocP,vUv*uNocPT.xy+uNocPT.zw).r,l,uNocM);
   float noche=1.-smoothstep(-.13,.05,mu);
-  l=max(l-.035,0.); vec3 lc=mix(vec3(1.,.47,.15),vec3(1.,.86,.62),smoothstep(.25,.95,l));
-  col+=lc*mix(l*l*1.5+pow(l,4.)*2.2,pow(l,3.5)*.85+pow(l,11.)*.75,uCiu)*noche*uLuces;
+  float edif=1., calle=0.; { float q=uFoto*uDet; if(q>0.&&noche>0.){ float y=dot(c,vec3(.25,.65,.10)), z=smoothstep(.030,.25,y)*(1.-agua); float n=ruidoG(vM*1398101.); edif=mix(1.,z*(.03+.62*z*z*n*n*n+.07*n),q); calle=q*(1.-.55*z*n); } } // de cerca, la foto dice dónde hay calles y edificios
+  l=max(l-.035,0.); vec3 lc=mix(mix(vec3(1.,.47,.15),vec3(1.,.86,.62),smoothstep(.25,.95,l)),vec3(1.,.50,.17),calle);
+  col+=lc*mix(l*l*1.5+pow(l,4.)*2.2,pow(l,3.5)*.85+pow(l,11.)*.75,uCiu)*edif*noche*uLuces;
   col+=(c*(1.-.75*agua)+.010)*vec3(.115,.165,.31)*noche*uBrillo*(.7+.6*max(dot(N,V),0.)); // claro de luna
   if(uModo==0&&uSel>0.){ col*=mix(1.-.42*uSel,1.,m); col*=1.-.72*uSel*som; }
   if(uCuad>0.){ vec2 q=vec2(ln,la)*57.29578/15.; vec2 f=abs(fract(q-.5)-.5)/max(fwidth(q),vec2(1e-5)); col=mix(col,vec3(.8),(1.-min(min(f.x,f.y),1.))*.35*uCuad); }

@@ -15,7 +15,7 @@ export function vivo(A, G) {
   const q = s => e.querySelector(s), cerca = (la, lo) => { const c = W.completo && W.ciudadCercana(la, lo); return c ? { c: c.c, km: c.km, t: `${c.km < 12 ? 'en' : 'a ' + km(c.km) + ' de'} ${c.c.n}${W.porIso[c.c.c] ? ', ' + W.porIso[c.c.c].n : ''}` } : null; };
   const lugares = () => {                                  // capitales y ciudades grandes, bien repartidas
     const o = [], K = W.ciudades.filter(c => c.cap || c.q > 25e4).map(c => ({ c, p: Math.log10((c.q || 1e4) + 10) + (c.cap ? 1.6 : 0) })).sort((a, b) => b.p - a.p);
-    for (const { c } of K) { if (o.length >= 115) break; const g = c.cap ? .055 : .10; if (o.some(x => (x.vx - c.vx) ** 2 + (x.vy - c.vy) ** 2 + (x.vz - c.vz) ** 2 < g * g)) continue; o.push(c); } return o;
+    for (const { c } of K) { if (o.length >= 100) break; const g = c.cap ? .055 : .10; if (o.some(x => (x.vx - c.vx) ** 2 + (x.vy - c.vy) ** 2 + (x.vz - c.vz) ** 2 < g * g)) continue; o.push(c); } return o;
   };
   const masClima = async () => {                           // al acercarse, suma las ciudades de esa zona
     const r = C.altura, w = aVec(C.lat, C.lon), b = Math.cos(Math.min(.6, r * .8)), g = Math.max(.001, r * .115), min = r > .4 ? 1e5 : r > .15 ? 3e4 : 4e3, K = [], o = [], yo = pase; if (L.length > 420) return;
@@ -65,7 +65,7 @@ export function vivo(A, G) {
   const suceso = x => { const z = cerca(x.lat, x.lon); sel = x; q('.txt').innerHTML = `<b>${esc(x.n)}</b>${x.dato ? ', ' + x.dato : ''}. ${z ? 'Está ' + esc(z.t) + '. ' : ''}Último dato: ${hace(x.t)}.`; A.hoja.encuadrar(); };
   const abrir = async k => {
     const yo = ++pase; cual = k; A.rot.filtro.paises = k !== 'clima'; sel = null; L = []; S = null; sigue = false; A.marcar(null); A.rot.encima = null; vista = zona = ''; puntos([]); estela.malla.visible = orbita.malla.visible = false; A.rot.t = 0; motor.mover = 1; e.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === k)); texto('Buscando los datos de este momento…'); toca = performance.now() + (k === 'clima' ? 13 : k === 'alertas' ? 31 : 5) * 6e4;
-    try { await VER[k](); } catch (er) { if (yo !== pase || G.activo !== M) return; console.warn(er); texto('No pude traer los datos. Puede ser tu conexión o que el servicio esté caído.', [{ t: 'Probar otra vez', f: () => abrir(k) }]); }
+    try { await VER[k](); } catch (er) { if (yo !== pase || G.activo !== M) return; console.warn(er); texto(/429/.test(er.message) ? 'El servicio está muy pedido en este momento. Probá dentro de un rato.' : 'No pude traer los datos. Puede ser tu conexión o que el servicio esté caído.', [{ t: 'Probar otra vez', f: () => abrir(k) }]); }
   };
   const M = {
     titulo: 'En vivo', async entrar({ que = 'clima' } = {}) {
