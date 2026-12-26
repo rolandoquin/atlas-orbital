@@ -29,7 +29,7 @@ export function existe(tipo, L, x, y) {
 
 export class Mosaicos {
   constructor(renderer, { movil, base = '' }) {
-    this.r = renderer; this.base = base; this.max = movil ? 210 : 460; this.maxBit = movil ? 12 : 36; this.movil = movil; // max: megas en la tarjeta gráfica
+    this.r = renderer; this.base = base; this.max = movil ? navigator.deviceMemory <= 3 ? 140 : 190 : 460; this.maxBit = movil ? 12 : 36; this.movil = movil; // max: megas en la tarjeta gráfica
     this.t = new Map(); this.arch = new Map(); this.cola = []; this.enVuelo = 0; this.tope = movil ? 4 : 8;
     this.cuadro = 0; this.id = 0; this.esperan = new Map(); this.fallos = 0; this.pendientes = 0; this.grandes = []; this.curso = null; this.directo = true; this.finas = new Map(); this.nivel = new Array(14).fill(0); this.lejanas = 0; this.topeLejanas = movil ? 3 : 5; this.fallosLejos = 0;
     this.sub = new Subidor(renderer, Math.min(movil ? 3 : 8, renderer.capabilities.getMaxAnisotropy()));
