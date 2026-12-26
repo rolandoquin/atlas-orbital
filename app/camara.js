@@ -12,34 +12,37 @@ export class Camara {
     this.lat = -10; this.lon = -58; this.ran = 9; this.rum = 0; this.inc = 0;       // punto mirado, distancia, rumbo e inclinación
     this.ranO = 9; this.rumO = 0; this.incO = 0;                                    // valores a los que tiende
     this.vx = 0; this.vy = 0; this.vuelo = null; this.orbita = 0; this.desv = 0; this.desvO = 0; this.desvX = 0; this.desvXO = 0;
-    this.minR = .034; this.maxR = 14; this.activo = true; this.tocado = 0; this.oyentes = {}; this.P = new Map(); this.w = this.h = 1;
+    this.minR = .034; this.maxR = 14; this.cerca = false; this.suelo = this.sueloO = 0; this.bajo = this.bajoO = 0; // suelo: altura del terreno mirado; bajo: la del que queda debajo de la cámara
+    this.activo = true; this.tocado = 0; this.oyentes = {}; this.P = new Map(); this.w = this.h = 1;
     this.rayo = new THREE.Raycaster(); this.#gestos();
   }
   al(n, f) { (this.oyentes[n] ||= []).push(f); return this; }
   quita(n, f) { this.oyentes[n] = (this.oyentes[n] || []).filter(g => g !== f); }
   #avisa(n, x) { for (const f of this.oyentes[n] || []) f(x); }
-  medida(w, h) { this.w = w; this.h = h; this.caja = null; this.cam.aspect = w / h; this.cam.fov = w < h ? 40 : 36; this.cam.updateProjectionMatrix(); this.minR = lim(.030 * 844 / Math.max(500, h), .022, .040); }
+  medida(w, h) { this.w = w; this.h = h; this.caja = null; this.cam.aspect = w / h; this.cam.fov = w < h ? 40 : 36; this.cam.updateProjectionMatrix(); this.limites(); }
+  limites(cerca = this.cerca) { this.cerca = cerca; const k = 844 / Math.max(500, this.h); this.minR = cerca ? lim(.0009 * k, .0007, .0013) : lim(.030 * k, .022, .040); } // con fotos de cerca se baja hasta unos 6 km
   // distancia a la que el globo entero entra en pantalla
   get entero() { const v = this.cam.fov * RAD / 2, a = Math.atan(Math.tan(v) * Math.min(1, this.cam.aspect * (this.w < this.h ? 1 : .8))); return 1 / Math.sin(a * .88) - 1; }
   get altura() { return this.cam.position.length() - 1; }
-  topeInc(r) { return mez(74, 0, suave(Math.log(.5), Math.log(5), Math.log(r))); }
+  topeInc(r) { return r < .08 ? mez(80, 74, suave(.015, .08, r)) : mez(74, 0, suave(Math.log(.5), Math.log(5), Math.log(r))); }
   colocar() {
     const n = aVec(this.lat, this.lon, 1, t1), a = this.lat * RAD, o = this.lon * RAD;
     const e = t2.set(-Math.sin(o), 0, -Math.cos(o)), no = t3.set(-Math.sin(a) * Math.cos(o), Math.cos(a), Math.sin(a) * Math.sin(o));
     const R = this.rum * RAD, I = this.inc * RAD, f = no.multiplyScalar(Math.cos(R)).addScaledVector(e, Math.sin(R)), c = this.cam;
-    c.position.copy(n).multiplyScalar(1 + this.ran * Math.cos(I)).addScaledVector(f, -this.ran * Math.sin(I));
-    c.up.copy(f).multiplyScalar(Math.cos(I)).addScaledVector(n, Math.sin(I)); c.lookAt(n);
-    const D = c.position.length(), al = Math.max(D - 1, .002); c.near = Math.max(al * .22, .0006); c.far = D + 1.6;
+    const G = 1 + this.suelo; c.position.copy(n).multiplyScalar(G + this.ran * Math.cos(I)).addScaledVector(f, -this.ran * Math.sin(I));
+    c.up.copy(f).multiplyScalar(Math.cos(I)).addScaledVector(n, Math.sin(I)); let D = c.position.length();
+    if (this.ran < .3) { const piso = 1 + this.bajo + Math.max(.0001, this.ran * .05); if (D < piso) { c.position.multiplyScalar(piso / D); D = piso; } } // nunca por debajo de una montaña
+    c.lookAt(n.multiplyScalar(G)); const al = Math.max(D - 1 - this.bajo, .0001); c.near = Math.max(al * .22, .00003); c.far = D + 1.6;
     if (Math.abs(this.desv) > .5 || Math.abs(this.desvX) > .5) c.setViewOffset(this.w, this.h, this.desvX, this.desv, this.w, this.h); else c.clearViewOffset();
     c.updateProjectionMatrix(); c.updateMatrixWorld();
   }
   rayoEn(x, y) { this.rayo.setFromCamera({ x: x / this.w * 2 - 1, y: 1 - y / this.h * 2 }, this.cam); return this.rayo.ray; }
   toca(x, y) {                                            // lat/lon bajo un punto de la pantalla, o null si es espacio
-    const r = this.rayoEn(x, y), b = r.origin.dot(r.direction), h = b * b - r.origin.lengthSq() + 1; if (h < 0) return null;
+    const r = this.rayoEn(x, y), b = r.origin.dot(r.direction), h = b * b - r.origin.lengthSq() + (1 + this.suelo) ** 2; if (h < 0) return null;
     return aLL(t1.copy(r.origin).addScaledVector(r.direction, -b - Math.sqrt(h)));
   }
   #punto(x, y, out) {                                     // igual, pero en el espacio usa el borde más cercano
-    const r = this.rayoEn(x, y), b = r.origin.dot(r.direction), h = b * b - r.origin.lengthSq() + 1;
+    const r = this.rayoEn(x, y), b = r.origin.dot(r.direction), h = b * b - r.origin.lengthSq() + (1 + this.suelo) ** 2;
     return out.copy(r.origin).addScaledVector(r.direction, h < 0 ? -b : -b - Math.sqrt(h)).normalize();
   }
   proyecta(lat, lon, r = 1, out = {}) {
@@ -60,7 +63,7 @@ export class Camara {
     const libre = Math.atan2(f.dot(e), f.dot(no)) * DEG, k = suave(58, 80, Math.max(Math.abs(c.lat), Math.abs(this.lat)));
     this.lat = c.lat; this.lon = c.lon; this.rum = this.rumO = giroCorto(this.rum, this.rum + (giroCorto(this.rum, libre) - this.rum) * k); if (k > 0) this.torcido = true;
   }
-  #dentro(x, y) { const r = this.rayoEn(x, y), b = r.origin.dot(r.direction), h = b * b - r.origin.lengthSq() + 1; if (h < 0) return false; t1.copy(r.origin).addScaledVector(r.direction, -b - Math.sqrt(h)); return -t1.dot(r.direction) > .26; }
+  #dentro(x, y) { const r = this.rayoEn(x, y), b = r.origin.dot(r.direction), h = b * b - r.origin.lengthSq() + (1 + this.suelo) ** 2; if (h < 0) return false; t1.copy(r.origin).addScaledVector(r.direction, -b - Math.sqrt(h)); return -t1.dot(r.direction) > .26; }
   // Arrastre desde fuera del disco, o impulso: gira como si se empujara el centro. Horizontal = sobre el eje de la Tierra.
   #rodar(dx, dy) {
     const m = 2 * Math.tan(this.cam.fov * RAD / 2) * this.ran / this.h, R = this.rum * RAD, a = -dx * m, u = Math.min(dy * m / Math.max(.3, Math.cos(this.inc * RAD)), .5), es = a * Math.cos(R) + u * Math.sin(R), no = u * Math.cos(R) - a * Math.sin(R), k = suave(56, 74, Math.abs(this.lat));
@@ -160,6 +163,7 @@ export class Camara {
     const k = x => 1 - Math.exp(-dt * x); let m = !!this.guiada; this.guiada = false;
     this.desv += (this.desvO - this.desv) * k(7); if (Math.abs(this.desvO - this.desv) > .4) m = true; else this.desv = this.desvO;
     this.desvX += (this.desvXO - this.desvX) * k(7); if (Math.abs(this.desvXO - this.desvX) > .4) m = true; else this.desvX = this.desvXO;
+    { const a = this.sueloO - this.suelo, b = this.bajoO - this.bajo; this.suelo += a * k(this.vuelo ? 4 : 6); this.bajo += b * k(b > 0 ? 12 : 4); if (Math.abs(a) + Math.abs(b) > .0004 * this.ran + 1e-7) m = true; }
     if (this.vuelo) { this.#paso(dt); this.colocar(); return true; }
     if (this.manda) { if (!this.manda(dt)) this.colocar(); return true; }
     if (Math.abs(this.ranO / this.ran - 1) > .0008) {

@@ -1,11 +1,11 @@
 // Motor: une cámara, planeta y cielo; lleva el reloj, la calidad automática y el ciclo de dibujo.
 import * as THREE from '../lib/three.module.min.js';
-import { Mosaicos } from './mosaicos.js';
+import { Mosaicos, CERCA } from './mosaicos.js';
 import { Planeta } from './planeta.js';
 import { Cielo, compila } from './cielo.js';
 import { Camara } from './camara.js';
 import { Calidad } from './calidad.js';
-import { aVec, sol, lim, suave, envLon, RAD } from './geo.js';
+import { aVec, aLL, sol, lim, suave, envLon, RAD } from './geo.js';
 import { pedir } from './tareas.js';
 
 const V3 = () => new THREE.Vector3(), S0 = V3(), D0 = V3(), no = V3(), e = V3(), der = V3(), arr = V3();
@@ -22,7 +22,7 @@ export class Motor {
     this.capas = [];                                      // funciones de cada modo que corren en cada cuadro
     this.tiempo = Date.now(); this.ritmo = 1; this.real = true;  // instante simulado y velocidad del reloj
     this.luz = 'auto'; this.mezclaDia = 0; this.reloj = 0; this.q = new Calidad(); this.cargando = true; this.medido = medido; this.alMedirRitmo = null; this.fijarNivel(nivel, true);
-    this.vivo = false; this.exag = 2; this.solV = new THREE.Vector3(1, 0, 0); this.mover = 0; this.elevar = 0;
+    this.vivo = false; this.exag = this.exagV = 2; this.planeta.suelo = (a, o) => this.alturaBase(a, o); this.solV = new THREE.Vector3(1, 0, 0); this.mover = 0; this.elevar = 0;
     this.medir(); addEventListener('resize', () => this.medir()); if (window.ResizeObserver) new ResizeObserver(() => this.medir()).observe(lienzo.parentElement);
     lienzo.addEventListener('webglcontextlost', e => { e.preventDefault(); this.vivo = false; this.alPerder && this.alPerder(); });
     document.addEventListener('visibilitychange', () => { this.ult = 0; if (!document.hidden) this.arrancar(); });
@@ -45,7 +45,7 @@ export class Motor {
   }
   async cargarBase(avance) {                              // lo mínimo para ver el planeta; el relieve llega enseguida
     const M = this.mosaicos, P = this.planeta; let n = 0; const paso = x => { avance(++n / 2); return x; };
-    M.fija('r0.jpg', { modo: 'relieve' }).then(t => { this.alturas = t.alturas; P.ponBase(P.base.d, P.base.n, t); this.mover = 1; this.relieveListo = true; }, () => {});
+    M.fija('r0.jpg', { modo: 'relieve' }).then(t => { this.alturas = t.alturas; CERCA.tierra = t.tierra; P.ponBase(P.base.d, P.base.n, t); this.mover = 1; this.relieveListo = true; this.alRelieve?.(); }, () => {});
     const [d, l] = await Promise.all([M.fija('d3_0_0.webp').then(paso), M.fija('n3_0_0.webp', { modo: 'gris' }).then(paso)]);
     P.ponBase(d, l, P.base.r); this.listo = true;
   }
@@ -54,6 +54,21 @@ export class Motor {
     M.fija('clouds.webp', { modo: 'gris', repite: true }).then(t => { this.cielo.uN.uTex.value = t; this.planeta.u.uNube.value = t; this.cielo.hayNubes = true; }, () => {});
     M.fija('via.jpg', { modo: 'gris', repite: true }).then(async t => { await this.cielo.revelarVia(this.r, t); this.mover = 1; }).catch(() => {}); M.fija('luna.jpg', { modo: 'gris' }).then(t => this.cielo.uL.uTex.value = t, () => {});
     try { this.cielo.ponEstrellas(await pedir('estrellas')); const p = this.cielo.puntos; p.visible = false; await compila(this.r, this.cielo.escena, this.cielo.cam); p.visible = true; this.mover = 1; } catch {}
+  }
+  // Altura del terreno en metros (negativa bajo el mar): con el relieve fino si ya llegó, o con el general
+  altura(lat, lon) { const h = this.mosaicos.alturaFina(lat, lon); return h == null ? this.alturaBase(lat, lon) : h; }
+  alturaBase(lat, lon) {
+    const alt = this.alturas; if (!alt || Math.abs(lat) > 84.9) return 0; const y = (.5 - Math.log(Math.tan(Math.PI / 4 + lat * RAD / 2)) / (2 * Math.PI)) * 1024 - .5, x = (lon + 180) / 360 * 1024 - .5, i = Math.floor(x), j = lim(Math.floor(y), 0, 1022), a = x - i, b = y - j, q = (X, Y) => alt[Y * 1024 + ((X % 1024) + 1024) % 1024];
+    const v = (q(i, j) * (1 - a) + q(i + 1, j) * a) * (1 - b) + (q(i, j + 1) * (1 - a) + q(i + 1, j + 1) * a) * b; return v >= 128 ? ((v - 128) / 127) ** 2 * 8848 : -(((128 - v) / 128) ** 2) * 11000;
+  }
+  #terreno() {                                            // de cerca la cámara se apoya en el terreno, y las montañas se exageran menos
+    const c = this.camara, k = 1 - suave(.012, .10, c.altura), v = this.exagV = this.exag + (1 + (this.exag - 1) * .35 - this.exag) * k, ex = this.planeta.ex = v / 6371000, f = 1 - suave(.05, .30, c.ran);
+    if (f <= 0) { c.sueloO = c.bajoO = 0; return; } c.sueloO = Math.max(0, this.altura(c.lat, c.lon)) * ex * f; const p = aLL(c.cam.position); c.bajoO = Math.max(0, this.altura(p.lat, p.lon)) * ex;
+  }
+  // Nubes de ahora, vistas por los satélites meteorológicos. Si no llegan, quedan las del atlas
+  nubesDeHoy() {
+    if (this.pidioNubes && Date.now() - this.pidioNubes < 108e5) return; this.pidioNubes = Date.now();
+    this.mosaicos.fija('https://clouds.matteason.co.uk/images/2048x1024/clouds.jpg', { modo: 'nubes', repite: true }).then(t => { this.cielo.nuevas = { t, d: Date.now() }; this.mover = 1; }, () => { this.pidioNubes = 0; });
   }
   iluminar(dt) {                                          // dirección del Sol según el modo de luz
     const c = this.camara, a = c.altura, u = this.planeta.u, S = this.solV; if (this.tiempo !== this.tSol) { const s = sol(this.tiempo); this.tSol = this.tiempo; aVec(s.lat, s.lon, 1, S0); } S.copy(S0);
@@ -73,12 +88,12 @@ export class Motor {
     const c = this.camara, P = this.planeta, u = P.u; this.reloj += dt;
     if (this.real) this.tiempo = Date.now(); else this.tiempo += dt * 1000 * this.ritmo;
     for (const f of [...this.capas]) f(dt, this.reloj); 
-    const mv = this.mv = c.actualizar(dt); if (mv) this.mover = 1; else this.mover = Math.max(0, this.mover - dt * 1.4);
-    u.uCam.value.copy(c.cam.position); this.iluminar(dt); u.uT.value = this.reloj; u.uAhorro.value = this.ahorro;
-    const cerca = 1 - suave(.25, 1.6, c.altura); u.uDet.value = 1 - suave(.045, .22, c.altura); u.uReflejo.value = 1 - .94 * this.mezclaDia; u.uCiu.value = 1 - suave(.12, 1.7, c.altura); { const o = this.aire ?? 1, v = this.aireV ?? 1; this.aireV = Math.abs(o - v) < .004 ? o : v + (o - v) * (1 - Math.exp(-dt * 3)); } u.uAireF.value = (1 - .42 * cerca) * (1 - .40 * u.uSeco.value) * this.aireV; u.uSolF.value = 1.72 - .34 * cerca; u.uExag.value = this.exag; u.uRelieve.value = (1 - .42 * cerca) * (this.relieveSombra ?? 1);
-    this.cielo.uN.uT.value = this.reloj / 190; u.uNubeD.value = (this.tiempo / 864e5 * .035) % 1;
+    this.#terreno(); const mv = this.mv = c.actualizar(dt); if (mv) this.mover = 1; else this.mover = Math.max(0, this.mover - dt * 1.4);
+    u.uCam.value.copy(c.cam.position); P.mirar(c); this.iluminar(dt); u.uT.value = this.reloj; u.uAhorro.value = this.ahorro;
+    const cerca = 1 - suave(.25, 1.6, c.altura); u.uDet.value = 1 - suave(.045, .22, c.altura); u.uOlas.value = 1 - suave(.012, .075, c.altura); u.uReflejo.value = 1 - (.94 - .5 * u.uOlas.value * suave(22, 52, c.inc)) * this.mezclaDia; u.uCiu.value = 1 - suave(.12, 1.7, c.altura); { const o = this.aire ?? 1, v = this.aireV ?? 1; this.aireV = Math.abs(o - v) < .004 ? o : v + (o - v) * (1 - Math.exp(-dt * 3)); } u.uAireF.value = (1 - .42 * cerca) * (1 - .40 * u.uSeco.value) * this.aireV; u.uSolF.value = 1.72 - .34 * cerca; u.uExag.value = this.exagV; u.uRelieve.value = (1 - .42 * cerca) * (this.relieveSombra ?? 1);
+    this.cielo.uN.uT.value = this.reloj / 190; u.uNubeD.value = ((this.tiempo - (this.cielo.deHoy || 0)) / 864e5 * .035) % 1;
     const H = this.h * this.pxAct; this.nm = P.dibujar(c.cam, H, dt); P.dibujarPieza(this.rectPieza, c.cam, H, dt);
-    this.subidas = this.mosaicos.atender(this.movil ? (mv ? 1.05e6 : 4e6) : mv ? 4.2e6 : 1.2e7); // quieto se puede copiar más: no hay movimiento que cortar
+    this.subidas = this.mosaicos.atender((this.movil ? (mv ? 6e5 : 4e6) : mv ? 3.2e6 : 1.2e7) * (mv ? lim(dt * 60, 1, 4) : 1)); // quieto se puede copiar más: no hay movimiento que cortar
     this.cielo.actualizar(c.cam, this.tiempo, this.reloj, this.pxAct, dt);
     const r = this.r; r.info.reset(); r.clear(); r.render(this.cielo.escena, this.cielo.cam); r.clearDepth(); r.render(this.escena, c.cam);
     this.alDibujar && this.alDibujar(dt, mv);

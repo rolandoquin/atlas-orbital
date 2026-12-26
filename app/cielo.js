@@ -127,8 +127,9 @@ export class Cielo {
     const l = luna(t), m = aVec(l.lat, l.lon, l.r, new THREE.Vector3()).sub(cam.position); this.lunaM.position.copy(m).multiplyScalar(1); const dm = m.length(), r = .2727 * 2.1; this.lunaM.scale.setScalar(r); this.lunaM.lookAt(0, 0, 0); this.lunaM.rotateY(-Math.PI / 2);
     const cl = -cam.position.dot(m) / (D * dm); this.lunaM.visible = !(cl > 0 && Math.acos(lim(cl, -1, 1)) < Math.asin(1 / D) - .002 && dm > D);
     // nubes: se desvanecen al acercarse para dejar ver el suelo
-    const alt = D - 1, obj = this.verNubes * suave(.10, .46, alt); this.nubeA += (obj - this.nubeA) * Math.min(1, dt * 3.5);
+    const alt = D - 1, obj = this.nuevas ? 0 : this.verNubes * suave(.10, .46, alt); this.nubeA += (obj - this.nubeA) * Math.min(1, dt * (this.nuevas ? 5 : 3.5));
+    if (this.nuevas && this.nubeA < .03) { const v = this.uN.uTex.value; this.uN.uTex.value = this.p.u.uNube.value = this.nuevas.t; this.deHoy = this.nuevas.d; this.nuevas = null; if (v.propia) v.dispose(); } // las nubes de hoy reemplazan a las del atlas cuando no se ven
     this.uN.uA.value = this.nubeA; this.nubes.visible = this.nubeA > .004; this.p.u.uNubes.value = this.nubeA;
-    this.p.u.uNubeL.value = Math.max(0, Math.log2(4096 / (2 * Math.PI) * alt * 2 * Math.tan(cam.fov * RAD / 2) / Math.max(600, this.altoPx || 1600)));
+    this.p.u.uNubeL.value = Math.max(0, Math.log2((this.deHoy ? 2048 : 4096) / (2 * Math.PI) * alt * 2 * Math.tan(cam.fov * RAD / 2) / Math.max(600, this.altoPx || 1600)));
   }
 }

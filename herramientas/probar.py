@@ -10,7 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 aqui = Path(__file__).resolve().parent
-MODOS = ['viento', 'vuelos', 'sismos', 'oceano', 'interior', 'tunel', 'estaciones', 'orbita', 'comparar', 'medir', 'conectar', 'datos', 'famosos', 'inventos', 'empresas', 'historia', 'pangea', 'asteroide', 'tsunami', 'hielo', 'travesia', 'krakatoa']
+MODOS = ['vivo', 'viento', 'vuelos', 'sismos', 'oceano', 'interior', 'tunel', 'estaciones', 'orbita', 'comparar', 'medir', 'conectar', 'datos', 'famosos', 'inventos', 'empresas', 'historia', 'pangea', 'asteroide', 'tsunami', 'hielo', 'travesia', 'krakatoa']
 
 
 class Callado(http.server.SimpleHTTPRequestHandler):
@@ -28,7 +28,8 @@ with sync_playwright() as p:
     nav = p.chromium.launch(executable_path=os.environ.get('CHROME') or None, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     pag = nav.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True, locale='es-PY').new_page()
     pag.on('pageerror', lambda e: errores.append(f'{e}'))
-    pag.on('console', lambda m: errores.append(m.text) if m.type == 'error' else None)
+    # los servicios de afuera (fotos de cerca, clima, temblores) pueden no responder: eso no es un error del sitio
+    pag.on('console', lambda m: errores.append(m.text) if m.type == 'error' and '//127.0.0.1' in (m.location or {}).get('url', '//127.0.0.1') else None)
     pag.goto(f'http://127.0.0.1:{servidor.server_port}/index.html')
     pag.wait_for_function('window.atlas && atlas.lista && atlas.mundo.completo', timeout=300000)
     pag.screenshot(path=str(capturas / '0_inicio.png'), timeout=120000)

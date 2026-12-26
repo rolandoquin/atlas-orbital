@@ -1,0 +1,16 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Atlas orbital: mosaico de cerca</title>
+<style>body{margin:0;font:13px/1.4 ui-monospace,monospace;background:#111;color:#eee}canvas{width:512px;height:512px;display:inline-block}pre{margin:8px;white-space:pre-wrap}</style><canvas id="a"></canvas><canvas id="b"></canvas><pre id="s">Trabajando…</pre>
+<script type="module">
+// Arma un mosaico con el mismo código que usa el globo y muestra la foto corregida y, al lado, las pendientes del relieve.
+//   ?lat=-25.28&lon=-57.63&L=11      L: nivel, de 7 (más lejos) a 12 (más cerca)
+import { foto, suelo } from '../app/satelite.js';
+const q = new URLSearchParams(location.search), lat = +(q.get('lat') ?? -25.28), lon = +(q.get('lon') ?? -57.63), L = +(q.get('L') ?? 11), s = document.getElementById('s');
+const N = 2 ** L, x = Math.floor((lon + 180) / 360 * N), y = Math.floor((.5 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / 2 / Math.PI) * N), z = { d8: 6, d7: 5, d6: 4 };
+const pinta = (id, p, f) => { const c = document.getElementById(id); c.width = p.w; c.height = p.h; const k = c.getContext('2d'), o = k.createImageData(p.w, p.h); let i = 0; for (const t of p.filas) for (let j = 0; j < t.length; j += 4, i += 4) { const v = f(t, j); o.data[i] = v[0]; o.data[i + 1] = v[1]; o.data[i + 2] = v[2]; o.data[i + 3] = 255; } k.putImageData(o, 0, 0); };
+try {
+  let fondo; for (const k in z) { const l = z[k], d = L - l, X = x >> d, Y = y >> d, url = new URL(`../t/${k}_${X >> 1}_${Y >> 1}.webp`, location.href).href; if ((await fetch(url, { method: 'HEAD' })).ok) { const w = 1024 / 2 ** d; fondo = { url, x: (X & 1) * 1024 + (x - X * 2 ** d) * w, y: (Y & 1) * 1024 + (y - Y * 2 ** d) * w, s: w }; break; } }
+  const t = performance.now(), [[f], [r]] = await Promise.all([foto({ L, x, y, fondo }), suelo({ L, x, y })]); let agua = 0; for (const u of f.filas) for (let i = 3; i < u.length; i += 4) if (u[i] < 128) agua++;
+  const solo = q.has('agua'); pinta('a', f, (u, j) => solo && u[j + 3] < 128 ? [255, 40, 160] : [u[j], u[j + 1], u[j + 2]]); pinta('b', r, (u, j) => { const v = Math.max(0, Math.min(255, 128 + (128 - u[j]) * 1.2 + (u[j + 1] - 128) * 1.2)); return [v, v, v]; });
+  s.textContent = `Listo. Nivel ${L}, mosaico ${x}, ${y}. Alturas de ${Math.round(r.mi)} a ${Math.round(r.mi + r.ran)} m. Agua: ${(agua / 1024 / 1024 * 100).toFixed(1)} %. Tardó ${Math.round(performance.now() - t)} ms.`;
+} catch (e) { s.textContent = 'Listo, con error: ' + e.message; }
+</script></html>

@@ -11,6 +11,19 @@ const HIELO = p('Campo de Hielo Patagónico Sur', -49.4, -73.2, .13, 58, 200, 'L
 const NEMO = p('Punto Nemo, océano Pacífico', -48.88, -123.39, 1.5, 0, 0, 'El lugar del mar más alejado de la tierra: 2.688 km hasta la isla más cercana. Muchas veces, los humanos más próximos son los astronautas de la Estación Espacial.');
 
 export const VIAJES = {
+  rasante: { n: 'Vuelo rasante', d: 'Montañas y ciudades bien de cerca, en 3D. Gasta unos 100 MB de internet', cerca: true, paradas: [
+    p('Aconcagua, Argentina', -32.653, -70.011, .0082, 72, 345, 'La montaña más alta fuera de Asia: 6.961 metros. La cara sur, una pared de hielo y roca de casi 3 kilómetros, es una de las escaladas más difíciles del mundo.'),
+    p('Asunción, Paraguay', -25.282, -57.635, .0036, 64, 112, 'Fundada en 1537 junto a una bahía del río Paraguay. De este lado del agua empieza el Chaco: el 60 % del país, donde vive menos del 3 % de la gente.'),
+    p('Cataratas del Iguazú', -25.691, -54.441, .0020, 58, 135, 'Unos 275 saltos repartidos en casi 3 kilómetros, entre Argentina y Brasil. El más grande, la Garganta del Diablo, cae unos 80 metros.'),
+    p('Río de Janeiro, Brasil', -22.957, -43.172, .0048, 68, 305, 'El Cristo Redentor mira la bahía desde el Corcovado, a unos 700 metros. Abajo están Copacabana, Ipanema y el Pan de Azúcar, un bloque de granito de 396 metros.'),
+    p('Machu Picchu, Perú', -13.161, -72.545, .0024, 66, 345, 'Los incas la construyeron en el siglo XV sobre una cresta a 2.430 metros. El río Urubamba rodea la montaña casi por completo.'),
+    p('Gran Cañón, Estados Unidos', 36.095, -112.100, .0062, 70, 60, 'El río Colorado lo talló durante millones de años. Tiene 446 km de largo y llega a 1.800 metros de profundidad.'),
+    p('Monte Santa Helena, Estados Unidos', 46.198, -122.188, .0046, 66, 180, 'El 18 de mayo de 1980 explotó de costado y perdió 400 metros de altura. Por eso le falta la ladera norte y el cráter parece una herradura.'),
+    p('Vesubio y Nápoles, Italia', 40.821, 14.420, .0056, 67, 300, 'En el año 79 enterró Pompeya y Herculano. Hoy viven cientos de miles de personas en la zona de mayor riesgo.'),
+    p('Cervino, entre Suiza e Italia', 45.976, 7.658, .0050, 72, 218, 'Una pirámide de 4.478 metros. La primera escalada fue en 1865: de los siete que llegaron a la cumbre, cuatro murieron en la bajada.'),
+    p('Kilimanjaro, Tanzania', -3.070, 37.355, .0085, 70, 170, 'El techo de África: 5.895 metros. Es un volcán que se levanta solo en medio de la llanura y perdió más del 80 % de su hielo desde 1912.'),
+    p('Everest, Himalaya', 27.985, 86.925, .0082, 72, 355, 'La cumbre más alta del mundo, con 8.849 metros. Edmund Hillary y Tenzing Norgay fueron los primeros en llegar y volver, en 1953.'),
+    p('Monte Fuji, Japón', 35.361, 138.731, .0072, 70, 200, 'La montaña más alta de Japón, con 3.776 metros. Es un volcán casi perfecto: su última erupción fue en 1707.')] },
   maravillas: { n: 'Maravillas desde el espacio', d: 'Lo más lindo que se ve desde la órbita', paradas: [
     p('Ojo del Sahara, Mauritania', 21.12, -11.4, .05, 24, 0, 'Anillos de roca de unos 40 km de ancho, conocidos como la estructura de Richat. No los hizo un meteorito: es una cúpula que la erosión fue cortando en capas.'),
     p('Bahamas', 24.2, -77.6, .17, 20, 340, 'El turquesa es agua de pocos metros de profundidad sobre arena blanca. La lengua azul oscura es un cañón submarino de más de mil metros.'),
@@ -60,11 +73,12 @@ const MAS = [
   p('Manicouagan, Canadá', 51.38, -68.7, .075, 34, 0, 'El “ojo de Quebec”: un anillo de agua de unos 70 km, la huella de un asteroide que cayó hace 214 millones de años.'),
   p('Pantanal', -17.8, -57.3, .16, 34, 0, 'El humedal tropical más grande del mundo, repartido entre Brasil, Bolivia y Paraguay. En la época de lluvias se inunda casi por completo.'),
   p('Lago Natron y Serengueti, Tanzania', -2.6, 35.8, .11, 56, 200, 'Cada año más de un millón de ñus dan la vuelta a estas llanuras siguiendo la lluvia.')];
+const SOLO_CERCA = VIAJES.rasante.paradas; // lugares que solo lucen con las fotos de cerca
 export const SORPRESAS = [...new Set([...VIAJES.maravillas.paradas, ...VIAJES.sudamerica.paradas, ...VIAJES.records.paradas, ...VIAJES.noche.paradas, ...MAS])];
 
 let mazo = [];
 export function sorpresa(A) {                             // baraja sin repetir hasta agotar los lugares
-  if (!mazo.length) { mazo = SORPRESAS.map(s => [Math.random(), s]).sort((a, b) => a[0] - b[0]).map(s => s[1]); }
+  if (!mazo.length) { mazo = (A.hayCerca() ? [...SORPRESAS, ...SOLO_CERCA] : SORPRESAS).map(s => [Math.random(), s]).sort((a, b) => a[0] - b[0]).map(s => s[1]); }
   const s = mazo.pop(); A.modos.activo && A.modos.salir(); A.modos.entrar('viaje', { suelto: s });
 }
 
@@ -84,7 +98,7 @@ export function viaje(A, G) {
       if (n >= V.paradas.length) { anda = false; const b = e.querySelector('#vP'); b.innerHTML = ico('play'); b.setAttribute('aria-label', 'Ver de nuevo'); aviso('Fin del viaje. Podés girar el globo o elegir otro.'); espera = 0; return; }
       i = n; const s = V.paradas[i]; llego = false; e.querySelector('h2').textContent = s.t; e.querySelector('.txt').textContent = s.x; e.querySelectorAll('.puntos i').forEach((d, k) => d.style.setProperty('--p', k < i ? '100%' : '0%')); A.hoja.encuadrar(); total = espera = lim(s.x.split(' ').length * .40 + 3.5, 8, 19);
       motor.forzarNoche = s.noche; motor.forzarDia = s.noche ? null : 1; A.sinNubes = s.noche; A.aplicar(); if (voz) this.hablar(); C.activo = true;
-      const ok = await C.volar({ lat: s.lat, lon: s.lon, ran: s.ran * (C.cam.aspect < 1 ? 1.12 : .95), inc: s.inc, rum: s.rum, dur: i || suelto ? undefined : 3.2 }); if (G.activo !== this || V.paradas[i] !== s) return; llego = true; if (ok) C.orbita = s.ran > .6 ? 0 : 1.7;
+      const ok = await C.volar({ lat: s.lat, lon: s.lon, ran: s.ran * (C.cam.aspect < 1 ? 1.12 : .95), inc: s.inc, rum: s.rum, dur: i || suelto ? undefined : 3.2 }); if (G.activo !== this || V.paradas[i] !== s) return; llego = true; if (ok) C.orbita = s.ran > .6 ? 0 : s.ran < .02 ? 3.2 : 1.7;
     },
     hablar() { if (!A.voz) return; const s = V.paradas[i]; hablando = true; A.voz.speak(s.t + '. ' + s.x, { language: 'es' }).catch(er => { if (er?.code === 'not_granted') { voz = false; const b = e.querySelector('#vV'); if (b) b.hidden = true; } }).finally(() => { hablando = false; }); },
     paso(dt) { if (!e || suelto) return; const P = e.querySelectorAll('.puntos i')[i]; if (!llego || !anda) return; espera -= dt; P && P.style.setProperty('--p', lim((1 - espera / total) * 100, 0, 100) + '%'); if (espera <= 0 && !hablando) { if (C.P.size || performance.now() - C.tocado < 2500) return; this.ir(i + 1); } },

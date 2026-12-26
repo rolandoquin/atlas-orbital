@@ -7,7 +7,8 @@ const EST = {
   pais: { f: 600, t: 15, c: '#ffffff', h: 'rgba(5,10,20,.78)' }, cap: { f: 600, t: 13, c: '#ffffff', h: 'rgba(5,10,20,.8)', pto: 2 }, ciudad: { f: 400, t: 12.5, c: '#f4f6f8', h: 'rgba(5,10,20,.8)', pto: 1 },
   agua: { f: 500, t: 14.5, c: '#cfe9ff', h: 'rgba(4,22,50,.62)', s: 1 }, fis: { f: 400, t: 12.5, c: '#ffe6c4', h: 'rgba(30,16,4,.72)' }, monte: { f: 400, t: 12, c: '#ffffff', h: 'rgba(20,14,8,.78)', pto: 3 }, prov: { f: 400, t: 12, c: 'rgba(255,255,255,.80)', h: 'rgba(5,10,20,.55)' }, sitio: { f: 600, t: 12.5, c: '#ffd9cc', h: 'rgba(40,8,0,.72)', pto: 4 },
   sale: { f: 600, t: 15, c: '#ffffff', h: 'rgba(96,24,2,.92)', pto: 5 }, meta: { f: 600, t: 15, c: '#ffffff', h: 'rgba(0,58,78,.92)', pto: 6 },
-  gente: { f: 600, t: 13, c: '#ffffff', h: 'rgba(5,10,20,.86)', pto: 7 }, torre: { f: 600, t: 13, c: '#ffffff', h: 'rgba(5,10,20,.86)' }
+  gente: { f: 600, t: 13, c: '#ffffff', h: 'rgba(5,10,20,.86)', pto: 7 }, torre: { f: 600, t: 13, c: '#ffffff', h: 'rgba(5,10,20,.86)' },
+  ...Object.fromEntries(['#b9c4ff', '#9fd2ff', '#a4f0ec', '#d8f5a6', '#ffe37d', '#ffb75f', '#ff8a63'].map((c, i) => ['clima' + i, { f: 600, t: 17, z: .68, c, cs: '#ffffff', h: 'rgba(5,10,20,.88)' }])) // temperaturas, de muy frío a muy caluroso
 };
 
 const LIMITE_MONTE = [9, 1.1, .5, .34, .26, .2, .17, .13, .10, .08];
@@ -24,7 +25,7 @@ export class Etiquetas {
   #conDato(p) { const v = this.valor(p); if (!p.ed || p.ed.sub !== v) p.ed = { n: p.n, est: 'pais', ref: p, sub: v, vx: p.vx, vy: p.vy, vz: p.vz, pri: 0, esc: 1, a: p.ed?.a || 0, ok: false, s: null, X: 0, Y: 0 }; return p.ed; } // nombre con su cifra debajo
   #pon(e, pri, esc = 1) { e.pri = pri + (e.a > .3 ? 45 : 0); e.esc = esc; this.cand.push(e); }
   #mide(e) {                                              // medida estimada, para ubicarlo antes de dibujarlo
-    const E = EST[e.est], t = E.t * e.esc, L = e.n.length, dos = L > 15 && !E.pto && e.n.includes(' '), pto = E.pto ? 13 : 0, w = (dos ? L * .56 : Math.max(L, e.sub ? e.sub.length * .9 : 0)) * t * .57 + 8 + pto, lh = t * 1.16, h = (1 + (dos ? 1 : 0) + (e.sub ? 1 : 0)) * lh + 6, m = this.mm ||= {};
+    const E = EST[e.est], t = E.t * e.esc, L = e.n.length, dos = L > 15 && !E.pto && e.n.includes(' '), pto = E.pto ? 13 : 0, w = (dos ? L * .56 : Math.max(L, e.sub ? e.sub.length * (E.z || .9) : 0)) * t * .55 + 6 + pto, lh = t * 1.16, h = (1 + (dos ? 1 : 0) + (e.sub ? 1 : 0)) * lh + 6, m = this.mm ||= {};
     m.w = w; m.h = h; m.ax = E.pto ? 7 : w / 2; m.ay = E.pto ? 3 + lh / 2 : h / 2; m.k = 1; return m;
   }
   #estampa(e) {                                           // texto ya dibujado con su halo, listo para copiar
@@ -33,7 +34,7 @@ export class Etiquetas {
     x.font = f; let lin = [txt]; if (txt.length > 15 && !E.pto && txt.includes(' ')) { const w = txt.split(' '); let m = 0, b = 1e9; for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < b) { b = d; m = i; } } lin = [w.slice(0, m).join(' '), w.slice(m).join(' ')]; }
     if (sub) lin.push(sub); const pto = E.pto ? 13 : 0, w = Math.max(...lin.map(l => x.measureText(l).width)) + 8 + pto, lh = t * 1.16, h = lin.length * lh + 6;
     c.width = Math.ceil(w * p); c.height = Math.ceil(h * p); x.scale(p, p); x.font = f; x.lineJoin = 'round'; x.textBaseline = 'middle'; x.textAlign = inv ? 'right' : E.pto ? 'left' : 'center';
-    lin.forEach((l, i) => { if (sub && i === lin.length - 1) x.font = f.replace(t + 'px', t * .88 + 'px'); const X = inv ? w - pto - 3 : E.pto ? pto + 3 : w / 2, Y = 3 + lh * (i + .5); x.strokeStyle = E.h; x.lineWidth = 3.4; x.strokeText(l, X, Y); x.fillStyle = E.c; x.fillText(l, X, Y); });
+    lin.forEach((l, i) => { if (sub && i === lin.length - 1) x.font = f.replace(t + 'px', t * (E.z || .88) + 'px'); const X = inv ? w - pto - 3 : E.pto ? pto + 3 : w / 2, Y = 3 + lh * (i + .5); x.strokeStyle = E.h; x.lineWidth = 3.4; x.strokeText(l, X, Y); x.fillStyle = sub && i === lin.length - 1 && E.cs || E.c; x.fillText(l, X, Y); });
     if (E.pto && E.pto < 7) { const X = inv ? w - 7 : 7, Y = 3 + lh / 2; x.lineWidth = 1.6; x.strokeStyle = 'rgba(5,10,20,.85)'; x.fillStyle = '#fff'; x.beginPath(); if (E.pto === 3) { x.moveTo(X, Y - 4.2); x.lineTo(X + 4.6, Y + 3.6); x.lineTo(X - 4.6, Y + 3.6); x.closePath(); } else if (E.pto === 4) { x.moveTo(X, Y - 4.6); x.lineTo(X + 4.6, Y); x.lineTo(X, Y + 4.6); x.lineTo(X - 4.6, Y); x.closePath(); x.fillStyle = '#ff5a36'; } else if (E.pto === 6) { x.moveTo(X - 3, Y + 7); x.lineTo(X - 3, Y - 7.5); x.lineTo(X + 7, Y - 3.6); x.lineTo(X - 3, Y + .4); x.fillStyle = '#35d6f0'; } else if (E.pto === 5) { x.arc(X, Y, 4.6, 0, 7); x.fillStyle = '#ff6b45'; } else x.arc(X, Y, E.pto === 2 ? 3.6 : 2.5, 0, 7); x.stroke(); x.fill(); if (E.pto === 2) { x.beginPath(); x.fillStyle = '#10151d'; x.arc(X, Y, 1.5, 0, 7); x.fill(); } }
     s = { c, esc, w: c.width / p, h: c.height / p, ax: inv ? w - 7 : E.pto ? 7 : c.width / p / 2, ay: E.pto ? 3 + lh / 2 : c.height / p / 2 };
     if (this.sello.size > 420) { let n = 120; for (const v of this.sello.keys()) { if (!n--) break; this.sello.delete(v); } } this.sello.set(k, s); return s;
@@ -58,24 +59,29 @@ export class Etiquetas {
     for (const x of this.fijas) { let e = this.mf.get(x.id); if (!e || e.n !== x.n || e.est !== (x.est || 'cap') || e.sub !== x.sub) this.mf.set(x.id, e = { ...this.#rec(vec({}, x.lat, x.lon), x.n, x.lat, x.lon, x.est || 'cap', x.ref || null, x.sub), fija: true, a: e?.a || 0 }); else vec(e, x.lat, x.lon, 1 + (x.sube || 0)); this.#pon(e, x.pri ?? 2000, x.esc || 1); }
     if (!this.fijas.length && this.mf.size) this.mf.clear();
   }
-  #vista() { this.P.set(this.c.cam.projectionMatrix.clone().multiply(this.c.cam.matrixWorldInverse).elements); const p = this.c.cam.position; this.cx = p.x; this.cy = p.y; this.cz = p.z; this.cb = Math.max(.02, p.length() - 1); }
+  #vista() { this.P.set(this.c.cam.projectionMatrix.clone().multiply(this.c.cam.matrixWorldInverse).elements); const p = this.c.cam.position; this.cx = p.x; this.cy = p.y; this.cz = p.z; const al = p.length() - 1; this.cb = Math.max(.02, al); this.kmin = 1 + Math.min(.0006, al * .15); }
   #proy(e, q) {                                           // posición en pantalla; q.borde: 0 en el horizonte, 1 en el centro
-    const R = 1.0008, x = e.vx * R, y = e.vy * R, z = e.vz * R, P = this.P, w = P[3] * x + P[7] * y + P[11] * z + P[15], k = (x * this.cx + y * this.cy + z * this.cz) / R; if (w <= 0 || k < 1.0006) return false;
+    const R = e.R || 1.0008, x = e.vx * R, y = e.vy * R, z = e.vz * R, P = this.P, w = P[3] * x + P[7] * y + P[11] * z + P[15], k = (x * this.cx + y * this.cy + z * this.cz) / R; if (w <= 0 || k < this.kmin) return false;
     q.x = ((P[0] * x + P[4] * y + P[8] * z + P[12]) / w + 1) / 2 * this.w; q.y = (1 - (P[1] * x + P[5] * y + P[9] * z + P[13]) / w) / 2 * this.h; const b = (k - 1) / this.cb; q.borde = b > 1 ? 1 : b; return true;
+  }
+  #tapado(e) {                                            // ¿hay una montaña entre la cámara y el lugar?
+    const p = this.c.cam.position; for (let i = 0; i < 7; i++) { const t = .22 + i * .11, x = p.x + (e.vx * e.R - p.x) * t, y = p.y + (e.vy * e.R - p.y) * t, z = p.z + (e.vz * e.R - p.z) * t, r = Math.hypot(x, y, z); if (r < 1 + this.alto(Math.asin(y / r) * DEG, Math.atan2(-z, x) * DEG) - .00002) return true; }
+    return false;
   }
   mover(x) { const e = this.mf.get(x.id); if (e) { vec(e, x.lat, x.lon, 1 + (x.sube || 0)); this.sucio = true; } } // corre un nombre fijo sin esperar a la próxima pasada
   elegir(mueve) {                                         // qué nombres caben, por prioridad
     const c = this.c, lista = this.cand, q = this.q ||= {}, oc = this.oc ||= [], puestos = this.puestos ||= new Set(), W0 = this.w; this.#candidatas(); for (const e of this.act) e.ok = false; lista.sort((a, b) => b.pri - a.pri); oc.length = 0; puestos.clear();
     let n = 0; const tope = Math.min(this.tope, W0 < 600 ? 46 : 90), lejos = c.altura > .5;
+    const bajo = c.altura < .12 && this.alto, tapa = bajo && c.altura < .02 && c.inc > 25; if (!bajo && this.conAlto) { for (const e of this.act) e.R = 0; for (const e of lista) e.R = 0; } this.conAlto = !!bajo;
     for (const e of lista) {
-      if (n >= tope) break; if (!this.#proy(e, q) || q.x < -20 || q.x > W0 + 20 || q.y < 4 || q.y > this.h - 4 || (q.borde < .10 && lejos)) continue;
+      if (n >= tope) break; if (bajo && !e.fija) { if (!e.R) e.R = 1 + c.suelo; if (!this.#proy(e, q) || q.x < -90 || q.x > W0 + 90 || q.y < -140 || q.y > this.h + 140) continue; const h = this.alto(Math.asin(lim(e.vy, -1, 1)) * DEG, Math.atan2(-e.vz, e.vx) * DEG); e.R = 1 + h + c.altura * .004; } if (!this.#proy(e, q) || q.x < -20 || q.x > W0 + 20 || q.y < 4 || q.y > this.h - 4 || (q.borde < .10 && lejos)) continue;
       const s = e.s || this.#mide(e); let ax = s.ax; if (EST[e.est].pto > 4) { const v = q.x + s.w - 8 > W0 - (e.inv ? 30 : 3) && q.x - s.w > 0; if (v !== !!e.inv) { e.inv = v; e.gira = true; } ax = v ? s.w - 7 : 7; } // si no entra a la derecha de la marca, el nombre va a la izquierda
       e.nueva = !e.s || e.gira || Math.abs(e.s.esc - e.esc) > (mueve ? .34 : .07);
       const k = !e.s || s.esc === Math.round(e.esc * 8) / 8 ? 1 : e.esc / s.esc, X = q.x - ax * k, Y = q.y - s.ay * k, W = s.w * k, H = s.h * k, fija = e.pri >= 2000, fue = fija && e.est !== 'pais' ? .3 : e.a > .3 ? .04 : 0;
       if (X < 2 - W * fue || X + W > W0 - 2 + W * fue) continue; // sin nombres cortados por el borde
       let ch = false; if (!fija && this.zonas) for (const z of this.zonas) if (X < z[2] && X + W > z[0] && Y < z[3] && Y + H > z[1]) { ch = true; break; } if (ch) continue;
-      const rep = e.est + '|' + e.n; if (e.est !== 'ciudad' && puestos.has(rep)) continue;
-      for (let i = 0; i < oc.length; i += 4) if (X < oc[i + 2] && X + W > oc[i] && Y < oc[i + 3] && Y + H > oc[i + 1]) { ch = true; break; } if (ch) continue;
+      const rep = e.est + '|' + e.n + (e.sub || ''); if (e.est !== 'ciudad' && puestos.has(rep)) continue;
+      for (let i = 0; i < oc.length; i += 4) if (X < oc[i + 2] && X + W > oc[i] && Y < oc[i + 3] && Y + H > oc[i + 1]) { ch = true; break; } if (ch || tapa && !e.fija && this.#tapado(e)) continue;
       oc.push(X - 3, Y - 1, X + W + 3, Y + H + 1); n++; puestos.add(rep); e.ok = true; this.act.add(e);
     }
   }

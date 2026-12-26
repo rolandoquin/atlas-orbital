@@ -1,6 +1,6 @@
 # Atlas orbital
 
-Un globo terráqueo 3D que se gira con el dedo o el mouse, con imágenes reales de la NASA, datos de cada país, juegos y simulaciones de historia.
+Un globo terráqueo 3D que se gira con el dedo o el mouse: fotos de satélite de cerca, montañas en relieve, datos en vivo, personajes y empresas de cada país, juegos y simulaciones de historia.
 
 Es un sitio estático: no hay que instalar ni compilar nada.
 
@@ -11,7 +11,7 @@ Abrí <https://rolandoquin.github.io/atlas-orbital/> en el celular.
 - **iPhone:** en Safari, tocá Compartir y después **Agregar a inicio**.
 - **Android:** en Chrome, abrí el menú ⋮ y tocá **Instalar app** o **Agregar a pantalla principal**.
 
-Sin internet siguen andando la app y las zonas que ya hayas mirado de cerca.
+Sin internet siguen andando la app y las imágenes generales que ya hayas visto. Las fotos de cerca, las nubes de hoy y los datos en vivo necesitan conexión. Las fotos de cerca gastan bastantes datos: se apagan en **Capas**.
 
 ## Verlo en tu compu
 
@@ -30,7 +30,7 @@ Abrí este repositorio con Claude Code, desde el celular o la compu, y pedile lo
 
 Cada cambio que llega a la rama `main` se publica solo en unos minutos.
 
-Fuera de Claude, todo funciona igual salvo dos cosas: no aparecen las respuestas escritas por Claude ni la lectura en voz alta.
+Hay una copia dentro de Claude con dos diferencias: ahí están las respuestas escritas por Claude y la lectura en voz alta, pero no las fotos de cerca ni los datos en vivo.
 
 ## Actualizar los líderes
 
@@ -49,6 +49,12 @@ Conservá los créditos si publicás el sitio. Están completos en el panel **Ca
 | Qué | De dónde sale | Licencia |
 | --- | --- | --- |
 | Imágenes de día y de noche, nubes | NASA Blue Marble, Black Marble y Visible Earth | Uso libre, citando a la NASA |
+| Fotos de cerca | [Sentinel-2 cloudless - https://s2maps.eu](https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024) | CC BY-NC-SA 4.0: solo uso no comercial |
+| Relieve fino | Terrain Tiles, de Mapzen ([fuentes](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)) | Citar las fuentes |
+| Nubes de hoy | EUMETSAT, por [clouds.matteason.co.uk](https://clouds.matteason.co.uk) | CC0, citando a EUMETSAT |
+| Clima | [Open-Meteo](https://open-meteo.com) | CC BY 4.0, uso no comercial |
+| Tormentas, volcanes y témpanos | NASA EONET | Uso libre, citando a la NASA |
+| Posición de la Estación Espacial | wheretheiss.at | Uso libre |
 | Relieve y fondo del mar | GEBCO | Uso libre, citando la fuente |
 | Fronteras y nombres | Natural Earth | Dominio público |
 | Ciudades | GeoNames | CC BY 4.0 |

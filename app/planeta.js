@@ -1,37 +1,44 @@
 // El planeta: malla por mosaicos que se subdivide al acercarse, con relieve real, día, noche y modos especiales.
 import * as THREE from '../lib/three.module.min.js';
 import { GLSL_BASE, GLSL_AIRE, RUIDO } from './luz.js';
-import { existe } from './mosaicos.js';
+import { existe, CERCA } from './mosaicos.js';
 import { lim, suave } from './geo.js';
 
-const VERT = GLSL_BASE + GLSL_AIRE + /* glsl */`
+const ALTURA = /* glsl */`
+uniform vec3 uAltT; // relieve fino: altura mínima y escala de los dos bytes; con escala 0, el relieve de un byte que trae el atlas
+float altura(vec4 r){ if(uAltT.y>0.) return uAltT.x+r.b*uAltT.y+r.a*uAltT.z; float v=r.b*255., a=max(v-128.,0.)/127., b=max(128.-v,0.)/128.; return a*a*8848.-b*b*11000.; }
+`;
+const VERT = GLSL_BASE + GLSL_AIRE + ALTURA + /* glsl */`
 in vec3 position;
 uniform mat4 projectionMatrix, viewMatrix; uniform mat3 uGiro;
-uniform vec3 uTes, uCam, uSol; uniform vec4 uRelT; uniform sampler2D uRel;
-uniform float uExag, uMar, uSube, uFalda, uCasq;
+uniform vec3 uTes, uCam, uSol; uniform vec4 uRelT, uRelPT; uniform vec3 uAltPT; uniform sampler2D uRel, uRelP;
+uniform vec3 uC, uO, uPu, uPv, uPuu, uPuv, uPvv; uniform float uLoc; // de cerca, cada mosaico se calcula alrededor de su centro: así no tiembla
+uniform float uExag, uMar, uSube, uFalda, uCasq, uRelM;
 out vec2 vUv, vM; out vec3 vG, vP, vLuz, vPasa;
-float altura(float v){ v*=255.; float a=max(v-128.,0.)/127., b=max(128.-v,0.)/128.; return a*a*8848.-b*b*11000.; }
 void main(){
-  vUv=position.xy; vM=uTes.xy+position.xy*uTes.z;
-  float my=PI*(1.-2.*vM.y), sl=tanh(my), cl=1./cosh(my), lo=(vM.x-.5)*2.*PI;
-  if(uCasq!=0.){ float la=mix(84.5,90.,position.y)*.01745329252*uCasq; sl=sin(la); cl=cos(la); vM.y=uCasq>0.?.0004:.9996; vUv=vec2(vM.x,vM.y); }
-  vG=vec3(cl*cos(lo),sl,-cl*sin(lo));
-  vec2 r=vUv*uRelT.xy+uRelT.zw; float h=altura(textureLod(uRel,vec2(r.x,clamp(r.y,.0004,.9996)),0.).b);
-  float R=1.+max(h,uMar)*uExag/6371000.+uSube-position.z*uFalda;
+  vUv=position.xy; vM=uTes.xy+position.xy*uTes.z; vec3 dl=vec3(0.);
+  if(uLoc>.5){ vec2 q=position.xy-.5; dl=uPu*q.x+uPv*q.y+uPuu*(.5*q.x*q.x)+uPuv*(q.x*q.y)+uPvv*(.5*q.y*q.y); vG=normalize(uC+dl); }
+  else {
+    float my=PI*(1.-2.*vM.y), sl=tanh(my), cl=1./cosh(my), lo=(vM.x-.5)*2.*PI;
+    if(uCasq!=0.){ float la=mix(84.5,90.,position.y)*.01745329252*uCasq; sl=sin(la); cl=cos(la); vM.y=uCasq>0.?.0004:.9996; vUv=vec2(vM.x,vM.y); }
+    vG=vec3(cl*cos(lo),sl,-cl*sin(lo));
+  }
+  vec2 r=vUv*uRelT.xy+uRelT.zw; float h=altura(textureLod(uRel,vec2(r.x,clamp(r.y,.0004,.9996)),0.));
+  if(uRelM<1.){ r=vUv*uRelPT.xy+uRelPT.zw; vec4 p=textureLod(uRelP,vec2(r.x,clamp(r.y,.0004,.9996)),0.); float v=p.b*255., a=max(v-128.,0.)/127., b=max(128.-v,0.)/128.; h=mix(uAltPT.y>0.?uAltPT.x+p.b*uAltPT.y+p.a*uAltPT.z:a*a*8848.-b*b*11000.,h,uRelM); } // el relieve nuevo crece de a poco
+  float R=1.+max(h,uMar)*uExag/6371000.+uSube-position.z*uFalda; vec3 d;
   if(uCasq!=0.) R-=.0014*(1.-smoothstep(.0,.10,position.y)); // el casquete entra por debajo del borde de los mosaicos y tapa la unión
-  vP=uGiro*vG*R;
-  vec3 a0=uGiro*vG*(R-uSube); vec3 d=a0-uCam; float t=length(d); d/=t; vec2 k=corteAire(uCam,d);
+  if(uLoc>.5){ d=uO+dl+vG*(R-1.); vP=uCam+d; } else { vP=uGiro*vG*R; d=uGiro*vG*(R-uSube)-uCam; }
+  gl_Position=uLoc>.5?projectionMatrix*vec4(mat3(viewMatrix)*d,1.):projectionMatrix*viewMatrix*vec4(vP,1.);
+  float t=length(d); d/=t; vec2 k=corteAire(uCam,d);
   if(k.y<k.x){ vLuz=vec3(0.); vPasa=vec3(1.); } else aire(uCam,d,min(k.x,t),t,uSol,6,vLuz,vPasa);
-  gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
 }`;
 
-const FRAG = GLSL_BASE + GLSL_AIRE + /* glsl */`
+const FRAG = GLSL_BASE + GLSL_AIRE + ALTURA + /* glsl */`
 in vec2 vUv, vM; in vec3 vG, vP, vLuz, vPasa; out vec4 frag;
 uniform mat3 uGiro; uniform vec3 uCam, uSol; uniform vec2 uMascT; uniform int uModo;
 uniform sampler2D uDia,uDiaP,uNoc,uNocP,uRel,uNube,uMasc,uEstA,uEstB,uEst0,uCapaA,uCapaB,uOla; uniform vec2 uCapaY; uniform float uCapaK,uCapaF,uOlaF,uOlaM,uHieloF,uHieloT,uEstepa; uniform sampler3D uHielos;
 uniform vec4 uDiaT,uDiaPT,uNocT,uNocPT,uRelT,uMascR;
-uniform vec4 uHoyo; uniform float uAhorro,uCiu,uReflejo,uDet,uSolF,uAireF,uDiaM,uNocM,uRelieve,uMar,uSeco,uNubes,uNubeD,uNubeL,uLuces,uGris,uBrillo,uCorte,uCorteLon,uSel,uEst,uEstK,uCuad,uAmb,uCasq,uT;
-float altura(float v){ v*=255.; float a=max(v-128.,0.)/127., b=max(128.-v,0.)/128.; return a*a*8848.-b*b*11000.; }
+uniform vec4 uHoyo; uniform float uAhorro,uCiu,uReflejo,uDet,uSolF,uAireF,uDiaM,uNocM,uRelieve,uMar,uSeco,uNubes,uNubeD,uNubeL,uLuces,uGris,uBrillo,uCorte,uCorteLon,uSel,uEst,uEstK,uCuad,uAmb,uCasq,uT,uFoto,uOlas;
 vec3 lecho(float h){ // color del fondo marino al quedar al descubierto
   vec3 c=mix(vec3(.56,.42,.22),vec3(.40,.27,.14),smoothstep(0.,-250.,h));
   c=mix(c,vec3(.215,.135,.080),smoothstep(-250.,-2600.,h)); c=mix(c,vec3(.115,.070,.050),smoothstep(-2600.,-5000.,h));
@@ -45,15 +52,18 @@ void main(){
     if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.&&uCasq==0.){ m=textureLod(uMasc,q,ml).r; som=max(textureLod(uMasc,q+vec2(-.012,-.012),max(ml,3.5)).r,textureLod(uMasc,q,max(ml,2.)).r); } }
   if(uModo==2&&m<.5) discard;
   vec3 g=uGiro*g0;
-  vec3 c=texture(uDia,vUv*uDiaT.xy+uDiaT.zw).rgb;
-  if(uDiaM<1.) c=mix(texture(uDiaP,vUv*uDiaPT.xy+uDiaPT.zw).rgb,c,uDiaM);
-  if(uDet>0.&&uAhorro<.5){ vec2 q=vUv*uDiaT.xy+uDiaT.zw; vec3 b=textureLod(uDia,q,2.6).rgb; c+=(c-b)*.32*uDet; float n=ruidoG(vM*98304.)*.5+ruidoG(vM*262144.+7.)*.32+ruidoG(vM*40960.+3.)*.35-.585; c*=1.+n*.34*uDet*(1.-smoothstep(.55,.85,c.b)); c=clamp(c,0.,1.); }
+  vec4 c4=texture(uDia,vUv*uDiaT.xy+uDiaT.zw); if(uDiaM<1.) c4=mix(texture(uDiaP,vUv*uDiaPT.xy+uDiaPT.zw),c4,uDiaM); vec3 c=c4.rgb;
+  float det=uDet*(1.-uFoto); // la foto de cerca ya trae su propio detalle y sus sombras
+  if(det>0.&&uAhorro<.5){ vec2 q=vUv*uDiaT.xy+uDiaT.zw; vec3 b=textureLod(uDia,q,2.6).rgb; c+=(c-b)*.32*det; float n=ruidoG(vM*98304.)*.5+ruidoG(vM*262144.+7.)*.32+ruidoG(vM*40960.+3.)*.35-.585; c*=1.+n*.34*det*(1.-smoothstep(.55,.85,c.b)); c=clamp(c,0.,1.); }
   if(uCasq!=0.){ float t=(abs(asin(clamp(g0.y,-1.,1.)))*57.29578-85.0511)/4.9489; c=mix(c,uCasq>0.?vec3(.085,.235,.475):vec3(.945,.955,.965),smoothstep(.0,.30,t)); }
-  vec3 rel=texture(uRel,vUv*uRelT.xy+uRelT.zw).rgb; float h=altura(rel.b); if(uCasq!=0.) h=mix(h,uCasq>0.?-3400.:2700.,smoothstep(0.,.22,(abs(asin(clamp(g0.y,-1.,1.)))*57.29578-85.0511)/4.9489)); vec2 s=(rel.rg*255.-128.)/127.; // pendientes y altura en una sola lectura
+  vec4 rel=texture(uRel,vUv*uRelT.xy+uRelT.zw); float h=altura(rel); if(uCasq!=0.) h=mix(h,uCasq>0.?-3400.:2700.,smoothstep(0.,.22,(abs(asin(clamp(g0.y,-1.,1.)))*57.29578-85.0511)/4.9489)); vec2 s=(rel.rg*255.-128.)/127.; // pendientes y altura en una sola lectura
   float ln=(vM.x-.5)*2.*PI, la=uNubes>0.||uEst>0.||uCuad>0.||uHieloF>0.?asin(clamp(g0.y,-1.,1.)):0.;
   if(uEst>0.){ vec2 eq=vec2(vM.x,.5-la/PI); vec3 e=mix(textureLod(uEstA,eq,0.).rgb,textureLod(uEstB,eq,0.).rgb,uEstK)-textureLod(uEst0,eq,0.).rgb; c=clamp(c+e*uEst,0.,1.); }
-  float mar=smoothstep(3.,-14.,h), prof=uMar-h, agua=mar;
-  c=aLineal(c);
+  float mar=smoothstep(3.,-14.,h), prof=uMar-h, agua=mix(mar,1.-c4.a,uFoto); // las fotos de cerca traen marcada el agua
+  c=aLineal(c); vec3 V=normalize(uCam-vP);
+  vec2 ola=vec2(0.); if(uOlas>0.&&agua>.02){                // de cerca el mar se oscurece y se mueve
+    float px=max(fwidth(vM.x),fwidth(vM.y)), z=.5, k=9e4; c*=mix(vec3(1.),vec3(.42,.52,.64),uOlas*agua*smoothstep(.05,.75,dot(g,V)));
+    if(uAhorro<.5) for(int i=0;i<3;i++){ float v=1.-smoothstep(.20,.62,px*k); if(v>0.){ vec3 q=vec3(vM*k+uT*vec2(.21,-.13)*z*2.,uT*(.16+.1*float(i))); q.xy=mod(q.xy,64.); float a=ruido3(q); ola+=vec2(a-ruido3(q+vec3(.4,0.,0.)),ruido3(q+vec3(0.,.4,0.))-a)*v*z; c*=1.+(a-.5)*.22*v*uOlas*agua; } k*=2.6; z*=.8; } ola*=uOlas*agua; }
   if(uSeco>0.){
     float bajo=smoothstep(-6.,10.,prof); // 1 = sigue cubierto por agua
     float n=ruido3(g0*420.)*.5+ruido3(g0*1300.)*.5;
@@ -72,7 +82,7 @@ void main(){
     if(q.y>0.&&q.y<1.){ vec4 p=mix(textureLod(uCapaA,q,0.),textureLod(uCapaB,q,0.),uCapaK), b=mix(textureLod(uCapaA,q,3.6),textureLod(uCapaB,q,3.6),uCapaK);
       float bo=clamp(distance(p,b)*1.5,0.,1.), a=p.a*min(.97,uCapaF*(.72+.28*bo))*(1.-smoothstep(-8.,-60.,h)), l=dot(c,vec3(.25,.65,.10));
       vec3 t=aLineal(p.rgb/max(p.a,.004)); t=max(mix(vec3(dot(t,vec3(.3,.6,.1))),t,1.4),0.); c=mix(c,t*(.42+.60*sqrt(max(l,0.))),a); agua*=1.-a; } }
-  s*=uRelieve*mix(1.+.75*uSeco,.30,agua)*(1.-.62*hielo); if(uCasq!=0.) s=vec2(0.);
+  s*=uRelieve*mix(1.+.75*uSeco,.30*(1.-uFoto*(1.-uSeco)),agua)*(1.-.62*hielo)*(1.-.45*uFoto); s+=ola*.16; if(uCasq!=0.) s=vec2(0.);
   if(uOlaF>0.&&mar>.01&&uCasq==0.){                       // tsunami: altura del mar calculada en vivo, exagerada para que se vea
     vec2 q=vec2(vM.x,(vM.y-.25)*2.), px=1./vec2(textureSize(uOla,0)); float bd=smoothstep(.002,.03,q.y)*smoothstep(.998,.97,q.y);
     if(bd>0.){ vec2 a=textureLod(uOla,q,0.).rg; float o=(a.r*255.-128.)/127.*bd, dx=textureLod(uOla,q+vec2(px.x,0.),0.).r-textureLod(uOla,q-vec2(px.x,0.),0.).r, dy=textureLod(uOla,q+vec2(0.,px.y),0.).r-textureLod(uOla,q-vec2(0.,px.y),0.).r;
@@ -81,7 +91,6 @@ void main(){
   vec3 E=normalize(vec3(g.z,0.,-g.x)+vec3(1e-6,0.,0.)), No=cross(g,E);
   if(uModo==2){ E=normalize(uGiro*vec3(g0.z,0.,-g0.x)); No=cross(g,E); }
   vec3 N=normalize(E*s.x+No*s.y+g*sqrt(max(1.-dot(s,s),.06)));
-  vec3 V=normalize(uCam-vP);
   float mu=dot(g,uSol), nl=dot(N,uSol), dia=smoothstep(-.035,.14,mu);
   float nub=0.;
   if(uNubes>0.){ vec3 d=(uSol-g*mu)*.0045; vec2 u=vec2(vM.x+uNubeD+dot(d,E)/(2.*PI)/max(sqrt(1.-g0.y*g0.y),.05),.5-(la+dot(d,No))/PI); nub=textureLod(uNube,u,uNubeL+1.).r; nub=nub*nub*uNubes; }
@@ -107,7 +116,7 @@ void main(){
   frag=vec4(aPantalla(revelar(col))+(azar(gl_FragCoord.xy)-.5)/255.,1.);
 }`;
 
-const PASOS = 32, ID3 = new THREE.Matrix3();
+const PASOS = 32, FINOS = 64, LOCAL = 7, ID3 = new THREE.Matrix3(); // desde el nivel LOCAL los mosaicos se calculan alrededor de su centro
 function malla(n, vuelta) {                             // cuadrícula con faldón para tapar uniones; vuelta: caras al revés para el casquete norte
   const p = [], ix = [], w = n + 3;
   for (let j = -1; j <= n + 1; j++) for (let i = -1; i <= n + 1; i++) {
@@ -118,11 +127,17 @@ function malla(n, vuelta) {                             // cuadrícula con fald�
   g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 2); return g;
 }
 
+// Centro de un mosaico y cómo cambia la esfera a su alrededor (desarrollo de segundo orden, en doble precisión)
+function local(L, x, y) {
+  const a = 2 * Math.PI / 2 ** L, lo = (x + .5) * a - Math.PI, m = Math.PI - (y + .5) * a, s = Math.tanh(m), c = 1 / Math.cosh(m), C = Math.cos(lo), S = Math.sin(lo), k = a * a;
+  return { c: [c * C, s, -c * S], u: [-c * S * a, 0, -c * C * a], v: [c * s * C * a, -c * c * a, -c * s * S * a], uu: [-c * C * k, 0, c * S * k], uv: [-c * s * S * k, 0, -c * s * C * k], vv: [c * C * (s * s - c * c) * k, -2 * s * c * c * k, c * S * (c * c - s * s) * k] };
+}
+
 export class Planeta {
   constructor(mosaicos, { movil }) {
     this.m = mosaicos; this.movil = movil; this.grupo = new THREE.Group(); this.pieza = new THREE.Group();
     this.nodos = new Map(); this.bolsa = []; this.usados = []; this.bolsa2 = []; this.usados2 = [];
-    this.geo = malla(PASOS); this.geoN = malla(PASOS, true); this.fr = new THREE.Frustum(); this.mat4 = new THREE.Matrix4(); this.vis = [];
+    this.geo = malla(PASOS); this.geoF = malla(FINOS); this.geoN = malla(PASOS, true); this.ex = 2 / 6371000; this.suelo = null; this.fr = new THREE.Frustum(); this.mat4 = new THREE.Matrix4(); this.vis = [];
     const v = x => ({ value: x }), negro = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); negro.needsUpdate = true;
     const plano = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); plano.needsUpdate = true;
     this.negro = negro; this.base = { d: negro, n: negro, r: plano };
@@ -130,8 +145,9 @@ export class Planeta {
       uCam: v(new THREE.Vector3()), uSol: v(new THREE.Vector3(1, 0, 0)), uExag: v(2), uMar: v(0), uSeco: v(0), uRelieve: v(1),
       uNube: v(negro), uNubes: v(0), uNubeD: v(0), uNubeL: v(0), uLuces: v(1), uGris: v(0), uBrillo: v(1), uAmb: v(0),
       uCorte: v(0), uCorteLon: v(0), uMasc: v(negro), uMascR: v(new THREE.Vector4(0, 0, 1, 1)), uMascT: v(new THREE.Vector2(1, 1)), uSel: v(0),
-      uEstA: v(negro), uEstB: v(negro), uEst0: v(negro), uEst: v(0), uEstK: v(0), uCuad: v(0), uT: v(0), uCiu: v(0), uReflejo: v(1), uDet: v(0), uSolF: v(1.7), uAireF: v(1), uHoyo: v(new THREE.Vector4(0, 0, 0, 2)), uAhorro: v(0), uCapaA: v(negro), uCapaB: v(negro), uCapaY: v(new THREE.Vector2(0, 1)), uCapaK: v(0), uCapaF: v(0), uOla: v(negro), uOlaF: v(0), uOlaM: v(0), uHielos: v(RUIDO.value), uHieloF: v(0), uHieloT: v(0), uEstepa: v(0), uRuido: RUIDO
+      uEstA: v(negro), uEstB: v(negro), uEst0: v(negro), uEst: v(0), uEstK: v(0), uCuad: v(0), uT: v(0), uCiu: v(0), uReflejo: v(1), uDet: v(0), uSolF: v(1.7), uAireF: v(1), uHoyo: v(new THREE.Vector4(0, 0, 0, 2)), uAhorro: v(0), uCapaA: v(negro), uCapaB: v(negro), uCapaY: v(new THREE.Vector2(0, 1)), uCapaK: v(0), uCapaF: v(0), uOla: v(negro), uOlaF: v(0), uOlaM: v(0), uHielos: v(RUIDO.value), uHieloF: v(0), uHieloT: v(0), uEstepa: v(0), uOlas: v(0), uRuido: RUIDO
     };
+    this.uL = { uCen: v(new THREE.Vector4()), uEs: v(new THREE.Vector3()), uNo: v(new THREE.Vector3()), uAr: v(new THREE.Vector3()), uPie: v(new THREE.Vector3()), uCerca: v(0), uPiso: v(0) }; // para las líneas vistas de cerca
     this.uSube = v(0); this.uGiro2 = v(new THREE.Matrix3());
     this.casq = [1, -1].map(s => { const o = this.#nueva(0); if (s > 0) o.geometry = this.geoN; o.material.uniforms.uCasq.value = s; o.material.uniforms.uTes.value.set(0, 0, 1); o.visible = true; o.renderOrder = 1; return o; });
     this.raices = []; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) this.raices.push(this.#nodo(2, x, y));
@@ -146,7 +162,8 @@ export class Planeta {
       glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG,
       uniforms: {
         ...this.u, uTes: v(new THREE.Vector3()), uDia: v(this.base.d), uDiaP: v(this.base.d), uDiaT: v(V4()), uDiaPT: v(V4()), uDiaM: v(1),
-        uNoc: v(this.base.n), uNocP: v(this.base.n), uNocT: v(V4()), uNocPT: v(V4()), uNocM: v(1), uRel: v(this.base.r), uRelT: v(V4()),
+        uNoc: v(this.base.n), uNocP: v(this.base.n), uNocT: v(V4()), uNocPT: v(V4()), uNocM: v(1), uRel: v(this.base.r), uRelT: v(V4()), uAltT: v(new THREE.Vector3()), uRelP: v(this.base.r), uRelPT: v(V4()), uAltPT: v(new THREE.Vector3()), uRelM: v(1), uFoto: v(0),
+        uLoc: v(0), uC: v(new THREE.Vector3()), uO: v(new THREE.Vector3()), uPu: v(new THREE.Vector3()), uPv: v(new THREE.Vector3()), uPuu: v(new THREE.Vector3()), uPuv: v(new THREE.Vector3()), uPvv: v(new THREE.Vector3()),
         uFalda: v(.004), uCasq: v(0), uModo: v(modo), uGiro: modo ? this.uGiro2 : v(ID3), uSube: modo ? this.uSube : v(0)
       }
     });
@@ -161,21 +178,33 @@ export class Planeta {
     const c = new THREE.Vector3(); for (const la of [a, b]) for (const u of [x, x + .5, x + 1]) c.add(dir(la, u)); c.add(dir(m, x + .5)); c.normalize();
     let ang = 0; for (const la of [a, m, b]) for (const u of [x, x + .5, x + 1]) ang = Math.max(ang, c.angleTo(dir(la, u)));
     const ancho = 2 * Math.PI / N * Math.cos(Math.min(Math.abs(a), Math.abs(b), Math.abs(m)));
-    n = { L, x, y, k, c, ang, rad: 2 * Math.sin(ang / 2), ancho, hijos: null, d: null, dp: null, dm: 1, n: null, np: null, nm: 1, v: -1 };
-    this.nodos.set(k, n); return n;
+    n = { L, x, y, k, c, ang, rad: 2 * Math.sin(ang / 2), ancho, hijos: null, d: null, dp: null, dm: 1, n: null, np: null, nm: 1, r: null, rp: null, rm: 1, v: -1 };
+    if (L >= LOCAL) n.loc = local(L, x, y); this.nodos.set(k, n); return n;
   }
   #hijos(n) { return n.hijos ||= [0, 1, 2, 3].map(i => this.#nodo(n.L + 1, n.x * 2 + (i & 1), n.y * 2 + (i >> 1))); }
+  // Altura media y margen de un mosaico, en metros, según el mejor relieve que haya llegado
+  #cota(n) {
+    const e = this.m.finaDe(n);
+    if (n.cota && n.cotaE === e) return n.cota; n.cotaE = e;
+    if (!e) { const c = n.c, h = this.suelo ? Math.max(0, this.suelo(Math.asin(c.y) * 57.29578, Math.atan2(-c.z, c.x) * 57.29578)) : 0; return n.cota = { m: h, r: n.L < 9 ? 2600 : 1500 }; }
+    const d = n.L - e.l, k = 64 >> d, i0 = (n.x - (e.X << d)) * k, j0 = (n.y - (e.Y << d)) * k; let a = 1e9, b = -1e9; for (let j = j0; j <= j0 + k; j++) for (let i = i0; i <= i0 + k; i++) { const h = e.alt[j * 65 + i]; if (h < a) a = h; if (h > b) b = h; }
+    a = Math.max(0, a); b = Math.max(0, b); return n.cota = { m: (a + b) / 2, r: (b - a) / 2 + 30 + (d ? 150 : 0) };
+  }
   elegir(cam, altoPx) {                                  // qué mosaicos se dibujan desde esta posición
-    const p = cam.position, D = p.length(), alt = D - 1, hor = Math.acos(1 / Math.max(D, 1.0001)), px = 2 * Math.tan(cam.fov * Math.PI / 360) / altoPx;
+    const p = cam.position, D = p.length(), alt = D - 1, hor = Math.acos(1 / Math.max(D, 1.0001)), px = 2 * Math.tan(cam.fov * Math.PI / 360) / altoPx, ex = this.ex, hd = CERCA.si;
     this.mat4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); this.fr.setFromProjectionMatrix(this.mat4);
-    const esf = new THREE.Sphere(), dir = p.clone().divideScalar(D), out = this.vis; out.length = 0; const tope = this.movil ? 60 : 110;
+    const esf = this.esf ||= new THREE.Sphere(), dir = p.clone().divideScalar(D), out = this.vis; out.length = 0; const tope = this.movil ? 60 : 110, ultimo = hd ? CERCA.tope : 9, lerdo = this.u.uAhorro.value ? 1.35 : 1;
+    const c = this.m.cuadro; if (c % 240 === 0 && this.nodos.size > 2400) for (const [k, n] of this.nodos) if (n.L > 6 && c - (n.u || 0) > 900) { this.nodos.delete(k); const q = this.nodos.get((n.L - 1) + '_' + (n.x >> 1) + '_' + (n.y >> 1)); if (q) q.hijos = null; } // suelta lo que hace rato no se mira
     const ver = n => {
-      const a = Math.acos(lim(n.c.dot(dir), -1, 1)); if (a > hor + n.ang + .075) return;
-      esf.center.copy(n.c); esf.radius = n.rad + .012; if (!this.fr.intersectsSphere(esf)) return;
-      const dist = Math.max(alt * .9, p.distanceTo(n.c) - n.rad * .92, .004), t = n.ancho / (dist * px); n.t = t;
-      const L = n.L, propia = existe('d', L, n.x, n.y); let corte = 1700;
+      n.u = c; const L = n.L, fino = L >= LOCAL, a = Math.acos(lim(n.c.dot(dir), -1, 1)); if (a > hor + n.ang + (fino ? .055 : .075)) return;
+      let dist;
+      if (fino) { const q = this.#cota(n); esf.center.copy(n.c).multiplyScalar(1 + q.m * ex); esf.radius = n.rad + q.r * ex + 2e-5; if (!this.fr.intersectsSphere(esf)) return; dist = Math.max(p.distanceTo(esf.center) - n.rad * .92, .0004); }
+      else { esf.center.copy(n.c); esf.radius = n.rad + .012; if (!this.fr.intersectsSphere(esf)) return; dist = Math.max(alt * .9, p.distanceTo(n.c) - n.rad * .92, .004); }
+      const t = n.ancho / (dist * px); n.t = t;
+      const propia = existe('d', L, n.x, n.y); let corte = 1700;
       if (L < 6) corte = propia ? 1330 : L === 5 && existe('d', 6, n.x * 2, n.y * 2) ? 860 : 1500;
-      if (t > corte * (this.u.uAhorro.value ? 1.35 : 1) && L < 9 && out.length < tope) { for (const h of this.#hijos(n)) ver(h); return; }
+      else if (hd && L < ultimo) corte = propia || L === 6 ? this.movil ? 1450 : 1330 : 2600;
+      if (t > corte * lerdo && L < ultimo && out.length < tope) { for (const h of this.#hijos(n)) ver(h); return; }
       out.push(n);
     };
     for (const r of this.raices) ver(r);
@@ -183,10 +212,11 @@ export class Planeta {
   }
   #vestir(n, o, dt, tam) {                               // asigna las mejores texturas, con fundido suave
     const u = o.material.uniforms, N = 2 ** n.L, M = this.m;
-    u.uTes.value.set(n.x / N, n.y / N, 1 / N);
+    u.uTes.value.set(n.x / N, n.y / N, 1 / N); const q = n.loc; o.geometry = n.L >= LOCAL && !this.u.uAhorro.value ? this.geoF : this.geo; u.uLoc.value = q ? 1 : 0;
+    if (q) { const c = this.u.uCam.value, k = q.c; u.uC.value.set(...k); u.uO.value.set(k[0] - c.x, k[1] - c.y, k[2] - c.z); u.uPu.value.set(...q.u); u.uPv.value.set(...q.v); u.uPuu.value.set(...q.uu); u.uPuv.value.set(...q.uv); u.uPvv.value.set(...q.vv); }
     const poner = (campo, e, t, T) => { const U = u[t], W = u[T].value; if (e && e.tex) { U.value = e.tex; const s = 2 ** (e.l - n.L); W.set(s, s, n.x * s - e.X, n.y * s - e.Y); e.usa = M.cuadro; } else { U.value = this.base[campo]; const s = 1 / N; W.set(s, s, n.x * s, n.y * s); } };
     const canal = (tipo, a, b, mx, t, T, tp, Tp, um) => {
-      const e = M.mejor(tipo, n.L, n.x, n.y, tam);
+      const e = M.mejor(tipo, n, tam);
       if (e !== n[a]) { const viejo = n[a]; n[b] = viejo && viejo.tex ? viejo : null; n[mx] = n.v === M.cuadro - 1 || n.v < 0 && !e ? 0 : n.v < 0 ? 1 : 0; n[a] = e; }
       n[mx] = Math.min(1, n[mx] + dt / .38);
       poner(tipo, n[a], t, T); if (n[mx] < 1) poner(tipo, n[b], tp, Tp); else { u[tp].value = u[t].value; }
@@ -195,13 +225,25 @@ export class Planeta {
     canal('d', 'd', 'dp', 'dm', 'uDia', 'uDiaT', 'uDiaP', 'uDiaPT', 'uDiaM');
     if (this.u.uLuces.value > .01) canal('n', 'n', 'np', 'nm', 'uNoc', 'uNocT', 'uNocP', 'uNocPT', 'uNocM');
     else { u.uNoc.value = u.uNocP.value = this.base.n; u.uNocM.value = 1; const s = 1 / N; u.uNocT.value.set(s, s, n.x * s, n.y * s); }
-    poner('r', M.mejor('r', n.L, n.x, n.y, tam * .8), 'uRel', 'uRelT');
-    u.uFalda.value = Math.min(.012, .05 / N + .0015);
+    { // relieve: el nuevo entra creciendo desde el anterior
+      const e = M.mejor('r', n, tam * .8); if (e !== n.r) { const viejo = n.r; n.rp = viejo; n.rm = n.v < 0 || n.v < M.cuadro - 1 || viejo && !viejo.tex ? 1 : 0; n.r = e; } n.rm = Math.min(1, n.rm + dt / .5);
+      this.#alto(n, n.r, u.uRel, u.uRelT.value, u.uAltT.value, N); if (n.rm < 1 && (!n.rp || n.rp.tex)) { this.#alto(n, n.rp, u.uRelP, u.uRelPT.value, u.uAltPT.value, N); if (n.rp) n.rp.usa = M.cuadro; u.uRelM.value = n.rm * n.rm * (3 - 2 * n.rm); } else { u.uRelP.value = u.uRel.value; u.uRelM.value = 1; }
+    }
+    { const f = e => e && e.l > 6 ? 1 : 0; u.uFoto.value = f(n.d) * u.uDiaM.value + f(n.dm < 1 ? n.dp : n.d) * (1 - u.uDiaM.value); }
+    u.uFalda.value = n.L >= LOCAL ? .05 / N + .0002 : Math.min(.012, .05 / N + .0015);
+  }
+  #alto(n, e, tex, W, A, N) {
+    if (e && e.tex) { tex.value = e.tex; const s = 2 ** (e.l - n.L); W.set(s, s, n.x * s - e.X, n.y * s - e.Y); e.usa = this.m.cuadro; if (e.alt) { W.multiplyScalar(256 / 257); W.z += .5 / 257; W.w += .5 / 257; A.set(e.mi, e.ran * 65280 / 65535, e.ran * 255 / 65535); } else A.set(0, 0, 0); }
+    else { tex.value = this.base.r; W.set(1 / N, 1 / N, n.x / N, n.y / N); A.set(0, 0, 0); }
+  }
+  mirar(c) {                                             // c: la cámara. Marco local del punto mirado
+    const L = this.uL, a = c.lat * Math.PI / 180, o = c.lon * Math.PI / 180, s = Math.sin(a), k = Math.cos(a), S = Math.sin(o), C = Math.cos(o), p = c.cam.position; L.uCerca.value = c.altura < .12 ? 1 : 0; if (!L.uCerca.value) return;
+    L.uCen.value.set(c.lon, c.lat, s, k); L.uEs.value.set(-S, 0, -C); L.uNo.value.set(-s * C, k, s * S); L.uAr.value.set(k * C, s, -k * S); L.uPie.value.set(k * C - p.x, s - p.y, -k * S - p.z); L.uPiso.value = c.suelo;
   }
   reservar(n) { while (this.usados.length < n) this.usados.push(this.#nueva(0)); while (this.usados2.length < 4) this.usados2.push(this.#nueva(2)); }
   dibujar(cam, altoPx, dt) {
-    const lista = this.elegir(cam, altoPx), M = this.m, us = this.usados; let i = 0;
-    for (const n of lista) { const o = us[i] || (us[i] = this.#nueva(0)); o.visible = true; this.#vestir(n, o, dt, n.t); n.v = M.cuadro; i++; }
+    const lista = this.elegir(cam, altoPx), M = this.m, us = this.usados; let i = 0, hd = false;
+    for (const n of lista) { const o = us[i] || (us[i] = this.#nueva(0)); o.visible = true; this.#vestir(n, o, dt, n.t); n.v = M.cuadro; if (n.d?.l > 6) hd = true; i++; } this.hd = hd;
     for (; i < us.length; i++) us[i].visible = false;
     return lista.length;
   }
@@ -214,7 +256,7 @@ export class Planeta {
       const N = 2 ** L;
       for (let y = Math.max(0, Math.floor(rect.y * N)); y < Math.min(N, (rect.y + rect.w) * N); y++) for (let x = Math.floor(rect.x * N); x < (rect.x + rect.z) * N; x++) {
         const X = ((x % N) + N) % N, n = this.#nodo(L, X, y), o = us[i] || (us[i] = this.#nueva(2)); o.visible = true;
-        const n2 = (n.gemelo ||= { L, x: X, y, d: null, dp: null, dm: 1, n: null, np: null, nm: 1, v: -1 }); this.#vestir(n2, o, dt, 900); n2.v = this.m.cuadro; o.material.uniforms.uFalda.value = 0; i++; if (i > 40) break;
+        const n2 = (n.gemelo ||= { L, x: X, y, d: null, dp: null, dm: 1, n: null, np: null, nm: 1, r: null, rp: null, rm: 1, v: -1 }); this.#vestir(n2, o, dt, 900); n2.v = this.m.cuadro; o.material.uniforms.uFalda.value = 0; i++; if (i > 40) break;
       }
     }
     for (; i < us.length; i++) us[i].visible = false;

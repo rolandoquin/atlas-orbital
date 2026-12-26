@@ -5,6 +5,7 @@ import { coord, gente, num, num1, km, salidaPuesta, antipoda, distKm, lim, nivel
 import { cargar, lideres, secciones, AL } from './datos_pais.js';
 import { VECINOS } from './fronteras.js';
 import { gentes, pestanas, trae } from './gente.js';
+import { clima, cielo, grados } from './vivo.js';
 
 export const marca = (c, icono = 'globo') => c && tieneBandera(c) ? `<span class="bd" style="${estiloBandera(c)}"></span>` : `<span class="bd no">${ico(icono)}</span>`;
 export function zona(lat, lon) { try { return window.tzlookup ? tzlookup(lim(lat, -89.9, 89.9), lon) : null; } catch { return null; } }
@@ -12,6 +13,9 @@ export function horaEn(z, t = Date.now()) { try { return new Intl.DateTimeFormat
 const hora = (z, t) => { try { return new Intl.DateTimeFormat('es-PY', { timeZone: z, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(t); } catch { return ''; } };
 const dato = (k, v, an) => v ? `<div${an ? ' class="an"' : ''}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : '';
 const lista = a => !a || !a.length ? '' : a.length > 4 ? a.slice(0, 4).join(', ') + ` y ${a.length - 4} más` : a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a.at(-1) : a[0];
+
+// Desde qué distancia se ve mejor cada tipo de lugar cuando hay fotos de cerca
+const CERQUITA = { monumento: .0028, 'sitio histórico': .0028, cascada: .0020, represa: .0035, 'cráter': .0022, 'volcán': .008, glaciar: .007, 'cañón': .008, 'parque nacional': .012, monolito: .0035, arrecife: .0022, canal: .007, isla: .006, islas: .006, 'formación geológica': .013, 'ciudad austral': .008 };
 
 export class Ficha {
   constructor(app) { this.a = app; }
@@ -49,6 +53,16 @@ export class Ficha {
     caja.onclick = ver; caja.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.ind) { e.preventDefault(); ver(e); } };
     if (this.pes) { const b = caja.querySelector(`[data-pes="${this.pes}"]`); if (b) elegir(b, true); }
   }
+  // El tiempo que hace ahora, si hay internet
+  async ahora(n, r, lat, lon) {
+    const K = r?.es === 'pais' && r.K; if (!this.a.enlinea() || r?.es === 'pais' && !K) return; let w; try { [w] = await clima([K ? { lat: K[1], lon: K[0] } : { lat, lon }]); } catch { return; } if (!n.isConnected) return;
+    const c = cielo(w); n.querySelector('.cab').after(nodo(`<div class="ahora">${ico(c.i)}<b>${grados(w.t)}</b><span>${K ? `Ahora en ${esc(r.k)}: ${esc(c.t.toLowerCase())}` : 'Ahora: ' + esc(c.t.toLowerCase())}, sensación de ${grados(w.s)}, viento de ${num(w.v)} km/h</span></div>`)); this.a.hoja.encuadrar();
+  }
+  // Vuelta lenta a poca altura, con las montañas en relieve
+  sobrevolar(r, lat, lon) {
+    const A = this.a, C = A.camara, m = r?.alt != null || r?.tipo === 'volcán', ran = m ? .0095 : r?.sitio ? .0030 : r?.es === 'ciudad' ? (r.q > 3e6 ? .0065 : r.q > 3e5 ? .0045 : .0032) : lim(C.ran, .004, .0075); A.hoja.cerrar();
+    C.volar({ lat, lon, ran, inc: m ? 72 : 66, rum: C.rum + 40 }).then(ok => { if (ok) C.orbita = 3; });
+  }
   // En la ficha de una ciudad: quiénes nacieron ahí
   async nacidos(n, r) {
     let J; try { J = await trae('famosos.json'); } catch { return; } if (!n.isConnected) return; const L = J.l.filter(s => Math.abs(s[2] - r.lat) < .12 && distKm(s[2], s[3], r.lat, r.lon) < (r.q > 1e6 ? 12 : 6)).sort((a, b) => b[4].length - a[4].length)[0]; if (!L) return;
@@ -61,17 +75,18 @@ export class Ficha {
     if (texto) n.insertBefore(nodo(`<p style="margin:0 0 12px">${esc(texto)}</p>`), acc);
     const nombre = n.querySelector('h2').textContent;
     if (A.puedePreguntar) { const b = boton('Preguntale a Claude', '', () => this.preguntar(n, b, nombre, r, lat, lon), true); }
+    if (r?.es !== 'pais' && A.hayCerca() && (r?.alt != null || r?.sitio || r?.es === 'ciudad' || A.mundo.paisEn(lat, lon))) boton('Sobrevolar en 3D', 'avion', () => this.sobrevolar(r, lat, lon), !A.puedePreguntar);
     if (r?.es === 'pais') boton('Comparar tamaño', '', () => A.modos.entrar('comparar', { pais: r, pol }));
     boton('Cavar al otro lado', '', () => A.modos.entrar('tunel', { lat, lon }));
     boton('Medir desde acá', '', () => A.modos.entrar('medir', { lat, lon, n: nombre }));
-    const za = lim(Math.round(15.6 - Math.log2(Math.max(.03, c.ran) / .035)), 5, 16); acc.append(nodo(`<a href="https://www.google.com/maps/@${lat.toFixed(5)},${lon.toFixed(5)},${r?.es === 'pais' ? 6 : r?.es === 'ciudad' || r?.sitio ? 14 : za}z/data=!3m1!1e3" target="_blank" rel="noopener">${ico('fuera')}Calles en Google Maps</a>`));
+    const za = lim(Math.round(15.6 - Math.log2(Math.max(.006, c.ran) / .035)), 5, 17); acc.append(nodo(`<a href="https://www.google.com/maps/@${lat.toFixed(5)},${lon.toFixed(5)},${r?.es === 'pais' ? 6 : r?.es === 'ciudad' || r?.sitio ? 14 : za}z/data=!3m1!1e3" target="_blank" rel="noopener">${ico('fuera')}Calles en Google Maps</a>`));
     A.sel = { r, lat, lon };
     if (r?.es === 'pais') A.pieza.levantar(r, pol); else A.pieza.bajar();
     A.hoja.abrir(n, { clave: 'ficha', alCerrar: k => { if (k !== 'ficha') { A.sel = null; A.pieza.bajar(); A.marcar(null); } } });
-    A.marcar(r?.es === 'pais' ? null : { lat, lon }); if (r?.es === 'pais') this.ampliar(n, r); else if (r?.es === 'ciudad') this.nacidos(n, r);
+    A.marcar(r?.es === 'pais' ? null : { lat, lon }); this.ahora(n, r, lat, lon); if (r?.es === 'pais') this.ampliar(n, r); else if (r?.es === 'ciudad') this.nacidos(n, r);
     if (volar) {
       if (r?.es === 'pais') { const R = A.pieza.radio, v = c.cam.fov * Math.PI / 360, m = Math.tan(v) * Math.min(1, c.cam.aspect); c.volar({ lat: A.pieza.c0.lat, lon: A.pieza.c0.lon, ran: lim(R * 1.22 / m, .10, c.entero), inc: R < .5 ? 24 : 0 }); }
-      else { const ran = r?.ran || (r?.es === 'ciudad' ? (r.p > 2e6 ? .13 : .085) : r?.alt != null ? .10 : r ? lim((r.tam || 1) / 57 * 2.6, .08, 1.7) : Math.min(c.ran, .35)); c.volar({ lat, lon, ran, inc: r?.alt != null || r?.tipo === 'volcán' ? 62 : ran < .2 ? 38 : 0, rum: r?.alt != null ? 20 : 0 }).then(ok => { if (ok && ran < .3) c.orbita = 1.6; }); }
+      else { const hd = A.hayCerca(), ran = r?.ran ? hd && r.ran < .105 && CERQUITA[r.tipo] || r.ran : (r?.es === 'ciudad' ? hd ? (r.q > 3e6 ? .022 : .013) : (r.p > 2e6 ? .13 : .085) : r?.alt != null ? hd ? .018 : .10 : r ? lim((r.tam || 1) / 57 * 2.6, .08, 1.7) : Math.min(c.ran, .35)); c.volar({ lat, lon, ran, inc: r?.alt != null || r?.tipo === 'volcán' ? hd ? 68 : 62 : ran < .03 ? 48 : ran < .2 ? 38 : 0, rum: r?.alt != null ? 20 : 0 }).then(ok => { if (ok && ran < .3) c.orbita = 1.6; }); }
     }
   }
   async preguntar(n, b, nombre, r, lat, lon) {
