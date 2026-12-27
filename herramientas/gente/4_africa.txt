@@ -60,7 +60,7 @@ P Fátima al-Fihri;~800;s;Fundó en Fez una de las universidades más antiguas. 
 P Mohamed V;1909;h;Rey de la independencia;Fez
 P Fátima Mernissi;1940;p;Escritora feminista;Fez
 P Tahar Ben Jelloun;~1944;l;Novelista;Fez
-P Nawal El Moutawakel;1962;d;Primera campeona olímpica africana y musulmana;Casablanca
+P Nawal El Moutawakel;1962;d;Primera musulmana campeona olímpica, en 400 metros con vallas;Casablanca
 P Hicham El Guerrouj;1974;d;Récord mundial de 1.500 metros;Berkane
 P Yassine Bounou;1991;d;Arquero de la selección. Nació en Canadá;
 I 859;Universidad de Al Qarawiyyin;Fátima al-Fihri;Fez;Sigue abierta
@@ -202,7 +202,7 @@ E MTN Uganda;Telefonía;Kampala
 E Stanbic Bank;Banco;Kampala
 E Mukwano;Alimentos y jabón;Kampala
 E Nile Breweries;Cerveza;Jinja
-E Umeme;Electricidad;Kampala
+E UEDCL;Electricidad;Kampala
 =RW
 P Kigeli IV;~1840;h;Rey que agrandó el reino;
 P Alexis Kagame;1912;p;Historiador y filósofo;
@@ -351,7 +351,7 @@ P Benjamin Boukpeti;1981;d;Primera medalla olímpica, en canotaje. Nació en Fra
 E Ecobank;Banco en más de 30 países;Lomé
 E ASKY Airlines;Aerolínea;Lomé
 E SNPT;Fosfatos;Lomé
-E Togocom;Telefonía;Lomé
+E Yas Togo;Telefonía;Lomé
 =GH
 P Osei Tutu;~1660;h;Fundador del Imperio ashanti;Kumasi
 P Yaa Asantewaa;~1840;h;Reina que enfrentó a los británicos;Kumasi
@@ -465,7 +465,7 @@ P Baltasar Lopes;1907;l;Novelista de «Chiquinho»;
 P Aristides Pereira;1923;h;Primer presidente;
 P Cesária Évora;1941;m;La diva descalza;Mindelo
 P Ryan Mendes;1990;d;Goleador de la selección;
-P Vozinha;1986;d;Arquero de la selección en el Mundial de 2026;
+P Vozinha;1986;d;Arquero. A los 40 años dejó en cero a España en el Mundial de 2026;
 P David de Pina;;d;Boxeador, primera medalla olímpica del país, en 2024;
 E Electra;Agua y electricidad;Praia
 E CVTelecom;Telefonía;Praia
@@ -541,7 +541,7 @@ P Mia Couto;1955;l;Novelista de «Tierra sonámbula»;Beira
 P Graça Machel;1945;s;Defensora de la infancia;
 P Maria de Lurdes Mutola;1972;d;Oro olímpico en 800 metros;Maputo
 P Eusébio;1942;d;Goleador del Mundial de 1966 con Portugal;Maputo
-E Mozal;Aluminio;Matola
+E CFM;Trenes y puertos;Maputo
 E Cahora Bassa;Energía del agua;Songo@-15.61,32.77
 E Millennium bim;Banco;Maputo
 E EDM;Electricidad;Maputo
@@ -553,7 +553,7 @@ P Ranavalona III;1861;h;Última reina;Antananarivo
 P Jean-Joseph Rabearivelo;~1901;l;Poeta;Antananarivo
 P Rossy;1960;m;Músico;Antananarivo
 P Jaojoby;1955;m;El rey del salegy;
-P Faneva Andriantsima;1984;d;Goleador y capitán de la selección;
+P Faneva Andriatsima;1984;d;Goleador y capitán de la selección;
 I ;Valiha, arpa de bambú;Músicos malgaches;Antananarivo;
 E Jirama;Agua y electricidad;Antananarivo
 E Axian;Telefonía y energía;Antananarivo

@@ -59,7 +59,7 @@ P Yu Gwan-sun;1902;h;Joven mártir de la independencia;
 P Kim Dae-jung;1924;h;Presidente, Nobel de la Paz en 2000;
 P Bong Joon-ho;1969;x;Director de «Parásitos»;Daegu
 P Han Kang;1970;l;Escritora, Nobel de Literatura en 2024;Gwangju
-P Yuna Kim;1990;d;Patinadora con récord mundial;Bucheon
+P Yuna Kim;1990;d;Patinadora, oro olímpico en 2010;Bucheon
 P Son Heung-min;1992;d;Futbolista;Chuncheon
 P Jungkook;1997;m;Cantante de BTS;Busan
 P Pororo;;f;El pingüinito de los dibujos animados;Seongnam
@@ -442,7 +442,7 @@ P Valentina Shevchenko;1988;d;Campeona de artes marciales mixtas;Biskek
 P Aisuluu Tynybekova;1993;d;Luchadora, campeona mundial;
 E Kumtor;Oro;Karakol
 E MBank;Banco;Biskek
-E MegaCom;Telefonía;Biskek
+E Mega;Telefonía;Biskek
 E Kyrgyzaltyn;Oro;Biskek
 =TJ
 P Rudaki;~858;l;Padre de la poesía persa;Panjakent

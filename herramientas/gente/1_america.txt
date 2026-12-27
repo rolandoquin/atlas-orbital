@@ -49,7 +49,7 @@ I 1906;Vuelo del avión 14-bis;Alberto Santos Dumont;París;Primer vuelo de un a
 I 1709;Globo de aire caliente en miniatura;Bartolomeu de Gusmão;Lisboa;Lo mostró ante el rey de Portugal
 I 1900;Transmisión de voz sin cables;Roberto Landell de Moura;São Paulo;Un sacerdote pionero de la radio
 I 1901;Suero contra el veneno de cada serpiente;Vital Brazil;São Paulo;
-I 1996;Urna electrónica en elecciones nacionales;Justicia Electoral;Brasilia;
+I 1996;Urna electrónica;Justicia Electoral;Brasilia;Debutó en elecciones municipales. Desde 2000 se vota así en todo el país
 =CL
 P Pablo Neruda;1904;l;Poeta, Nobel de Literatura en 1971;Parral
 P Gabriela Mistral;1889;l;Poeta, primera latinoamericana con el Nobel de Literatura;Vicuña
@@ -304,7 +304,7 @@ P Claudia Poll;1972;d;Nadadora, primer oro olímpico. Nació en Managua;
 I 1979;Motor de plasma para naves espaciales;Franklin Chang-Díaz;Houston;Se llama VASIMR y sigue en desarrollo
 I ;Carreta pintada;Artesanos de Sarchí;Alajuela;
 E ICE;Electricidad y telefonía;San José
-E FIFCO;Bebidas;Heredia
+E Heineken Costa Rica;Cerveza Imperial y bebidas;Heredia
 E Dos Pinos;Lácteos;Alajuela
 E Banco Nacional;Banco;San José
 E Recope;Combustibles;San José

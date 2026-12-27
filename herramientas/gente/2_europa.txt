@@ -561,7 +561,7 @@ P Baba Yagá;;f;La bruja que vive en una casa con patas de gallina;Yaroslavl
 I 1869;Tabla periódica;Dmitri Mendeléyev;San Petersburgo;
 I 1895;Receptor de ondas de radio;Aleksandr Popov;San Petersburgo;
 I 1957;Sputnik, el primer satélite;Serguéi Koroliov y su equipo;Baikonur@45.92,63.34;
-I 1971;Estación espacial Saliut 1;Agencia espacial soviética;Baikonur@45.92,63.34;
+I 1971;Estación espacial Saliut 1;Programa espacial soviético;Baikonur@45.92,63.34;
 I 1984;Tetris;Alekséi Pázhitnov;Moscú;
 E Rosneft;Petróleo;Moscú
 E Gazprom;Gas;San Petersburgo

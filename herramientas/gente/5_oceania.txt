@@ -106,7 +106,7 @@ E Tonga Power;Electricidad;Nukualofa
 E Tonga Communications;Telefonía;Nukualofa
 E Tonga Development Bank;Banco;Nukualofa
 =KI
-P Ieremia Tabai;1950;h;Primer presidente;
+P Ieremia Tabai;1949;h;Primer presidente;
 P Teresia Teaiwa;1968;l;Poeta e investigadora. Nació en Hawái;
 P Anote Tong;1952;h;Presidente que alertó sobre el mar que sube;
 P David Katoatau;1984;d;El levantador de pesas que baila;
