@@ -1,5 +1,5 @@
 // Datos en vivo: clima, temblores, tormentas, volcanes y la Estación Espacial. Llegan de servicios públicos; sin internet, simplemente no aparecen.
-import { aVec, aLL, gmst, envLon, num } from './geo.js';
+import { aVec, aLL, gmst, sol, envLon, num } from './geo.js';
 
 const guardado = new Map(), espera = ms => new Promise(r => setTimeout(r, ms));
 async function pide(url, minutos) {                       // con memoria corta, para no repetir pedidos
@@ -8,12 +8,30 @@ async function pide(url, minutos) {                       // con memoria corta, 
 }
 export const hace = t => { const m = Math.max(0, Math.round((Date.now() - t) / 6e4)); return m < 1 ? 'recién' : m < 60 ? `hace ${m} min` : m < 2880 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} días`; };
 
-// ---------- clima (Open-Meteo)
-const CIELO = [[[0], 'Despejado', 'despejado'], [[1], 'Casi despejado', 'parcial'], [[2], 'Algo nublado', 'parcial'], [[3], 'Nublado', 'nube'], [[45, 48], 'Niebla', 'niebla'], [[51, 53, 55], 'Llovizna', 'lluvia'], [[56, 57], 'Llovizna helada', 'lluvia'], [[61], 'Lluvia débil', 'lluvia'], [[63], 'Lluvia', 'lluvia'], [[65], 'Lluvia fuerte', 'lluvia'], [[66, 67], 'Lluvia helada', 'lluvia'], [[71], 'Nevada débil', 'nieve'], [[73], 'Nieve', 'nieve'], [[75], 'Nevada fuerte', 'nieve'], [[77], 'Nieve granulada', 'nieve'], [[80], 'Chaparrones débiles', 'lluvia'], [[81], 'Chaparrones', 'lluvia'], [[82], 'Chaparrones fuertes', 'lluvia'], [[85, 86], 'Chaparrones de nieve', 'nieve'], [[95], 'Tormenta eléctrica', 'tormenta'], [[96, 99], 'Tormenta con granizo', 'tormenta']];
+// ---------- clima: Open-Meteo y, si no responde, el Instituto Meteorológico de Noruega
+const CIELO = [[[0], 'Despejado', 'despejado'], [[1], 'Casi despejado', 'parcial'], [[2], 'Algo nublado', 'parcial'], [[3], 'Nublado', 'nube'], [[45, 48], 'Niebla', 'niebla'], [[51, 53, 55], 'Llovizna', 'lluvia'], [[56, 57], 'Llovizna helada', 'lluvia'], [[61], 'Lluvia débil', 'lluvia'], [[63], 'Lluvia', 'lluvia'], [[65], 'Lluvia fuerte', 'lluvia'], [[66, 67], 'Lluvia helada', 'lluvia'], [[68, 69], 'Aguanieve', 'nieve'], [[71], 'Nevada débil', 'nieve'], [[73], 'Nieve', 'nieve'], [[75], 'Nevada fuerte', 'nieve'], [[77], 'Nieve granulada', 'nieve'], [[80], 'Chaparrones débiles', 'lluvia'], [[81], 'Chaparrones', 'lluvia'], [[82], 'Chaparrones fuertes', 'lluvia'], [[85, 86], 'Chaparrones de nieve', 'nieve'], [[95], 'Tormenta eléctrica', 'tormenta'], [[96, 99], 'Tormenta con granizo', 'tormenta']];
 export function cielo({ c, dia }) { const f = CIELO.find(x => x[0].includes(c)) || CIELO[3]; return { t: f[1], i: !dia && f[2] === 'despejado' ? 'luna' : f[2] }; }
-export async function clima(L) {                          // L: lugares con lat y lon; devuelve el tiempo de ahora en cada uno
+let corte = 0;                                            // hasta cuándo no volver a pedirle al primero
+export async function clima(L) {                          // L: lugares con lat y lon; devuelve el tiempo de ahora en cada uno, o null donde no se sepa
+  if (Date.now() > corte) try { return await abierto(L); } catch { corte = Date.now() + 6e5; }
+  return noruego(L);
+}
+async function abierto(L) {
   const q = k => L.map(p => p[k].toFixed(3)).join(','), d = await pide(`https://api.open-meteo.com/v1/forecast?latitude=${q('lat')}&longitude=${q('lon')}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day&timezone=auto`, 12);
   return (Array.isArray(d) ? d : [d]).map(({ current: c }) => ({ t: c.temperature_2m, s: c.apparent_temperature, h: c.relative_humidity_2m, v: c.wind_speed_10m, c: c.weather_code, dia: !!c.is_day, hora: String(c.time).slice(11, 16) }));
+}
+const SIMBOLO = { clearsky: 0, fair: 1, partlycloudy: 2, cloudy: 3, fog: 45 }, codigo = s => { // los símbolos noruegos, con los mismos números que el otro servicio
+  const b = s.replace(/_.*/, ''), n = b.startsWith('light') ? 0 : b.startsWith('heavy') ? 2 : 1; if (b.includes('thunder')) return 95; if (b.includes('sleet')) return n ? 69 : 68; if (b.includes('snowshowers')) return 85;
+  if (b.includes('snow')) return [71, 73, 75][n]; if (b.includes('rainshowers')) return [80, 81, 82][n]; if (b.includes('rain')) return [61, 63, 65][n]; return SIMBOLO[b] ?? 3;
+};
+const horaDe = p => { try { const z = window.tzlookup?.(p.lat, envLon(p.lon)); return z ? new Intl.DateTimeFormat('es-PY', { timeZone: z, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(Date.now()) : ''; } catch { return ''; } };
+async function noruego(L) {                               // este servicio responde de a un lugar: se piden solo los primeros, de a cuatro
+  const o = new Array(L.length).fill(null), n = Math.min(L.length, L.length > 40 ? 32 : 10), t = Date.now(), s = sol(t), S = aVec(s.lat, s.lon); let i = 0, mal = 0;
+  const uno = async p => {
+    const d = await pide(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${p.lat.toFixed(2)}&lon=${envLon(p.lon).toFixed(2)}`, 40), h = d.properties.timeseries.slice(0, 12).reduce((a, b) => Math.abs(Date.parse(b.time) - t) < Math.abs(Date.parse(a.time) - t) ? b : a).data, x = h.instant.details, T = x.air_temperature, v = x.wind_speed, H = x.relative_humidity;
+    return { t: T, s: T + .33 * H / 100 * 6.105 * Math.exp(17.27 * T / (237.7 + T)) - .7 * v - 4, h: H, v: v * 3.6, c: codigo((h.next_1_hours || h.next_6_hours)?.summary?.symbol_code || 'cloudy'), dia: aVec(p.lat, p.lon).dot(S) > -.0145, hora: horaDe(p) }; // sensación térmica: fórmula de Steadman
+  };
+  const va = async () => { while (i < n && mal < 3) { const k = i++; try { o[k] = await uno(L[k]); } catch { mal++; } } }; await Promise.all([va(), va(), va(), va()]); if (!o.some(Boolean)) throw new Error('sin clima'); return o;
 }
 export const grados = v => `${v < -.5 ? '−' : ''}${Math.abs(Math.round(v))}°`;
 export const frase = w => `${cielo(w).t.toLowerCase()}, sensación de ${grados(w.s)}, viento de ${num(w.v)} km/h y humedad del ${num(w.h)} %`;

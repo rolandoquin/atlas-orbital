@@ -44,5 +44,15 @@ export class Trazos {
   ponerListo({ ab, lo, k }) {
     const g = this.geo; g.dispose(); g.setAttribute('ab', new THREE.InstancedBufferAttribute(ab, 4)); g.setAttribute('lon', new THREE.InstancedBufferAttribute(lo, 2)); g.instanceCount = k; this.malla.visible = k > 0; return this;
   }
-  alDia(w, h, px, reloj) { this.u.uPant.value.set(w * px, h * px); this.u.uRel.value = this.p.base.r; this.u.uT.value = reloj; }
+  // Muchas líneas fijas, repartidas en zonas (las arma enZonas, en tareas.js). lejos: versión liviana para el globo entero
+  ponerZonas({ dat, zonas, k }, lejos = null) {
+    const ib = new THREE.InstancedInterleavedBuffer(dat, 6), hija = g => { const m = new THREE.Mesh(g, this.malla.material); m.renderOrder = this.malla.renderOrder; m.visible = false; this.malla.add(m); return m; }, nueva = n => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', this.geo.attributes.position); g.setIndex(this.geo.index); g.instanceCount = n; return g; };
+    this.zonas = zonas.map(z => { const g = nueva(z.n), c = new THREE.Vector3(z.x, z.y, z.z); g.setAttribute('ab', new THREE.InterleavedBufferAttribute(ib, 4, z.i * 6)); g.setAttribute('lon', new THREE.InterleavedBufferAttribute(ib, 2, z.i * 6 + 4)); g.boundingSphere = new THREE.Sphere(c, z.r + .006); return { m: hija(g), c, r: 2 * Math.asin(Math.min(1, z.r / 2)) }; });
+    if (lejos) { const g = nueva(lejos.k); g.setAttribute('ab', new THREE.InstancedBufferAttribute(lejos.ab, 4)); g.setAttribute('lon', new THREE.InstancedBufferAttribute(lejos.lo, 2)); this.lejos = hija(g); this.lejos.frustumCulled = false; }
+    this.hay = k > 0; this.malla.visible = this.hay; return this;
+  }
+  // cam: hace falta solo para las líneas por zonas; decide cuáles pueden verse (lo que cae fuera de la pantalla lo descarta three.js)
+  alDia(w, h, px, reloj, cam) {
+    if (this.zonas && cam && this.malla.visible) { const p = cam.position, D = p.length(), hor = Math.acos(Math.min(1, 1 / D)) + .06, lejos = !!this.lejos && D > 2.35; if (this.lejos) this.lejos.visible = lejos; for (const z of this.zonas) z.m.visible = !lejos && Math.acos(Math.max(-1, Math.min(1, z.c.dot(p) / D))) < hor + z.r; }
+    this.u.uPant.value.set(w * px, h * px); this.u.uRel.value = this.p.base.r; this.u.uT.value = reloj; }
 }

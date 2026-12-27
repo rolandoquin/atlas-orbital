@@ -16,6 +16,26 @@ export function segmentos(tiras, { normal = false, filtro = null } = {}) {
   }
   return { ab: k === n ? ab : ab.slice(0, k * 4), lo: k === n ? lo : lo.slice(0, k * 2), k };
 }
+// Reparte los segmentos por zonas del mapa, para dibujar solo las que están a la vista
+export function enZonas({ ab, lo, k }, tope = 2600) {
+  const dat = new Float32Array(k * 6), zonas = []; let q = 0;
+  const suelta = I => {
+    const i0 = q; let x = 0, y = 0, z = 0, r = 0; const P = []; for (const i of I) { for (let e = 0; e < 4; e += 2) { const a = ab[i * 4 + e + 1] * RAD, l = ab[i * 4 + e] * RAD, c = Math.cos(a), v = [c * Math.cos(l), Math.sin(a), -c * Math.sin(l)]; P.push(v); x += v[0]; y += v[1]; z += v[2]; } dat.set(ab.subarray(i * 4, i * 4 + 4), q * 6); dat[q * 6 + 4] = lo[i * 2]; dat[q * 6 + 5] = lo[i * 2 + 1]; q++; }
+    const m = Math.hypot(x, y, z) || 1; x /= m; y /= m; z /= m; for (const v of P) r = Math.max(r, Math.hypot(v[0] - x, v[1] - y, v[2] - z)); zonas.push({ i: i0, n: I.length, x, y, z, r });
+  };
+  const parte = (I, x0, y0, x1, y1) => {
+    if (!I.length) return; if (I.length <= tope || (x1 - x0 < 1 && y1 - y0 < 1)) return suelta(I);
+    const h = (x1 - x0) * Math.cos((y0 + y1) / 2 * RAD) > y1 - y0, m = h ? (x0 + x1) / 2 : (y0 + y1) / 2, A = [], B = []; for (const i of I) ((ab[i * 4 + (h ? 0 : 1)] + ab[i * 4 + (h ? 2 : 3)]) / 2 < m ? A : B).push(i);
+    h ? (parte(A, x0, y0, m, y1), parte(B, m, y0, x1, y1)) : (parte(A, x0, y0, x1, m), parte(B, x0, m, x1, y1));
+  };
+  parte(Array.from({ length: k }, (_, i) => i), -180, -90, 180, 90); return { dat, zonas, k };
+}
+// La misma línea con menos puntos: la que se dibuja cuando el globo se ve entero, donde el resto no llega a un píxel
+function simplifica(t, tol) {
+  const n = t.length / 2; if (n < 3) return t; const si = new Uint8Array(n); si[0] = si[n - 1] = 1; const P = [[0, n - 1]];
+  while (P.length) { const [a, b] = P.pop(), c = Math.cos(t[a * 2 + 1] * RAD), x0 = t[a * 2] * c, y0 = t[a * 2 + 1], dx = t[b * 2] * c - x0, dy = t[b * 2 + 1] - y0, l = Math.hypot(dx, dy); let m = tol, k = -1; for (let i = a + 1; i < b; i++) { const x = t[i * 2] * c - x0, y = t[i * 2 + 1] - y0, d = l < 1e-6 ? Math.hypot(x, y) : Math.abs(x * dy - y * dx) / l; if (d > m) { m = d; k = i; } } if (k > 0) { si[k] = 1; P.push([a, k], [k, b]); } }
+  const o = []; for (let i = 0; i < n; i++) if (si[i]) o.push(t[i * 2], t[i * 2 + 1]); return new Float32Array(o);
+}
 const vec = (o, lat, lon) => { const a = lat * RAD, l = lon * RAD, c = Math.cos(a); o.vx = c * Math.cos(l); o.vy = Math.sin(a); o.vz = -c * Math.sin(l); return o; };
 const mete = (o, peso) => { o.b = ' ' + nivel(o.n); if (o.al) o.b2 = ' ' + nivel(o.al); o.w = peso; return o; };
 
@@ -36,7 +56,7 @@ export const TAREAS = {
       }
       pol.sort((a, b) => b.area - a.area); delete p.g; p.pol = pol; p.caja = [X0, Y0, X1, Y1]; p.es = 'pais'; p.tam = Math.sqrt(pol[0].area); vec(p, p.l[1], p.l[0]); mete(p, 60 + Math.log10((p.p || 1) + 10) * 4); paises.push(p);
     }
-    return { paises, s: segmentos(j.lineas.s.map(a => descomprime(a, 1000))), d: segmentos(j.lineas.d.map(a => descomprime(a, 1000))) };
+    const T = j.lineas.s.map(a => descomprime(a, 1000)); return { paises, s: enZonas(segmentos(T)), lejos: segmentos(T.map(t => simplifica(t, .05))), d: segmentos(j.lineas.d.map(a => descomprime(a, 1000))) };
   },
   async *lugares() {
     const [l, t] = await Promise.all([json('lugares.json'), fetch(new URL('../data/cities.csv', import.meta.url)).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })]);
@@ -55,7 +75,7 @@ export const TAREAS = {
     }
     if (lote.length) yield lote;
   },
-  async *provincias() { return segmentos((await json('provincias.json')).map(a => descomprime(a, 1000))); },
+  async *provincias() { return enZonas(segmentos((await json('provincias.json')).map(a => descomprime(a, 1000)))); },
   async *estrellas() {
     const j = await json('estrellas.json'), n = j.n, ra = b64(j.ra, Int16Array), de = b64(j.de, Int16Array), mg = b64(j.mag, Uint8Array), bv = b64(j.bv, Uint8Array), extra = 5200, p = new Float32Array((n + extra) * 3), c = new Float32Array((n + extra) * 4);
     for (let i = 0; i < n; i++) {

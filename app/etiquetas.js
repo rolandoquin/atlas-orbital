@@ -69,8 +69,8 @@ export class Etiquetas {
     return false;
   }
   mover(x) { const e = this.mf.get(x.id); if (e) { vec(e, x.lat, x.lon, 1 + (x.sube || 0)); this.sucio = true; } } // corre un nombre fijo sin esperar a la próxima pasada
-  elegir(mueve) {                                         // qué nombres caben, por prioridad
-    const c = this.c, lista = this.cand, q = this.q ||= {}, oc = this.oc ||= [], puestos = this.puestos ||= new Set(), W0 = this.w; this.#candidatas(); for (const e of this.act) e.ok = false; lista.sort((a, b) => b.pri - a.pri); oc.length = 0; puestos.clear();
+  elegir(mueve, listas) {                                 // qué nombres caben, por prioridad
+    const c = this.c, lista = this.cand, q = this.q ||= {}, oc = this.oc ||= [], puestos = this.puestos ||= new Set(), W0 = this.w; if (!listas) this.#candidatas(); for (const e of this.act) e.ok = false; lista.sort((a, b) => b.pri - a.pri); oc.length = 0; puestos.clear();
     let n = 0; const tope = Math.min(this.tope, W0 < 600 ? 46 : 90), lejos = c.altura > .5;
     const bajo = c.altura < .12 && this.alto, tapa = bajo && c.altura < .02 && c.inc > 25; if (!bajo && this.conAlto) { for (const e of this.act) e.R = 0; for (const e of lista) e.R = 0; } this.conAlto = !!bajo;
     for (const e of lista) {
@@ -87,7 +87,9 @@ export class Etiquetas {
   }
   dibujar(dt, mueve) {
     this.t -= dt; if (mueve) this.quieta = 0;
-    if (this.t <= 0 || (!mueve && this.quieta < 2 && this.t < .1)) { this.#vista(); this.elegir(mueve); this.t = mueve ? .16 : ++this.quieta > 2 ? 4 : .3; this.sucio = true; }
+    if (this.listas) { this.listas = false; this.#vista(); this.elegir(mueve, true); this.t = .16; this.sucio = true; }
+    else if (mueve && this.t <= 0) { this.#candidatas(); this.listas = true; } // en movimiento, la elección se reparte en dos cuadros
+    else if (this.t <= 0 || (!mueve && this.quieta < 2 && this.t < .1)) { this.#vista(); this.elegir(mueve); this.t = mueve ? .16 : ++this.quieta > 2 ? 4 : .3; this.sucio = true; }
     let fun = false; for (const e of this.act) if (e.ok ? e.a < 1 || e.nueva : e.a > 0) { fun = true; break; } if (!mueve && !fun && !this.sucio) return; this.sucio = false; this.#vista();
     const x = this.x, p = this.px, q = this.q ||= {}, lejos = this.c.altura > .5; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, this.l.width, this.l.height);
     { let n = mueve ? 1 : 3, m; while (n-- > 0) { m = null; for (const e of this.act) if (e.ok && e.nueva && (!m || e.pri > m.pri)) m = e; if (!m) break; m.nueva = m.gira = false; m.s = this.#estampa(m); } } // dibuja de a uno por cuadro: así no corta el movimiento

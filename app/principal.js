@@ -7,7 +7,7 @@ import { Trazos } from './lineas.js';
 import { Pieza } from './pieza.js';
 import { Ficha } from './ficha.js';
 import { Hoja, $, aviso, lee, guarda, ancha } from './interfaz.js';
-import { paneles } from './paneles.js';
+import { paneles, SIN_TARJETA } from './paneles.js';
 import { Modos, CERCANOS } from './modos.js';
 import { aVec, coord, km, lim, suave, KM, RAD } from './geo.js';
 import { CERCA, marcaTierra } from './mosaicos.js';
@@ -42,26 +42,27 @@ app.altura = (lat, lon) => motor.altura(lat, lon); app.rot.alto = (lat, lon) => 
 app.aplicar = () => { const a = app.ajustes; app.rot.ver = a.nombres && !app.sinNombres; app.rot.t = 0; app.rot.sucio = true; app.cielo.verNubes = a.nubes && !app.sinNubes ? 1 : 0; P.u.uLuces.value = a.luces && !app.sinLuces ? 1 : 0; P.u.uCuad.value = a.cuadricula ? 1 : 0; app.exagO = a.relieve; motor.mover = 1; };
 // ---------- fotos de cerca: necesitan internet y no andan dentro de Claude, que no deja conectarse a otros sitios
 let corte = 0; app.enlinea = () => !window.claude && navigator.onLine !== false; app.hayCerca = () => CERCA.baja;
-app.cercania = () => { const si = app.ajustes.cerca && !window.claude && !!CERCA.tierra; CERCA.si = si; CERCA.v++; CERCA.baja = si && navigator.onLine !== false && performance.now() > corte; const m = app.modos?.activo, baja = CERCA.baja && (!m || CERCANOS.has(m.id)); if (baja || m || C.ran > .04) C.limites(baja); app.rot.t = 0; motor.mover = 1; };
+app.cercania = () => { const si = app.ajustes.cerca && !window.claude && !!CERCA.tierra, red = navigator.connection; app.planeta.ligero = red?.type === 'cellular' || !!red?.saveData; CERCA.si = si; CERCA.v++; CERCA.baja = si && navigator.onLine !== false && performance.now() > corte; const m = app.modos?.activo, baja = CERCA.baja && (!m || CERCANOS.has(m.id)); if (baja || m || C.ran > .04) C.limites(baja); app.rot.t = 0; motor.mover = 1; };
 motor.alRelieve = app.cercania; motor.mosaicos.alFallar = () => { if (!CERCA.baja) return; corte = performance.now() + 45000; app.cercania(); if (C.ran < .1) aviso('No llegan las fotos de cerca. Pruebo de nuevo en un rato.', 4200); setTimeout(app.cercania, 45500); };
+navigator.connection?.addEventListener?.('change', () => app.cercania());
 for (const e of ['online', 'offline']) addEventListener(e, () => { corte = 0; motor.mosaicos.fallosLejos = 0; app.cercania(); });
 motor.exag = app.ajustes.relieve; app.exagO = motor.exag;
 motor.capas.push(dt => { if (Math.abs(app.exagO - motor.exag) > .003) { motor.exag += (app.exagO - motor.exag) * Math.min(1, dt * 5); motor.mover = 1; } });
 
 // ---------- lo que se dibuja encima en cada cuadro
-let ultD = '', ultC = '', ultR = '', tD = 0; const aguja = $('#aguja'), dA = document.createTextNode(''), dC = document.createTextNode(''); $('#datos').replaceChildren(dA, document.createElement('br'), dC);
+let ultD = '', ultC = '', ultR = '', tD = 0, tCar = 0; const aguja = $('#aguja'), dA = document.createTextNode(''), dC = document.createTextNode(''); $('#datos').replaceChildren(dA, document.createElement('br'), dC);
 motor.alMedir = (w, h) => { app.rot.medida(w, h, Math.min(devicePixelRatio || 1, motor.nivel === 'fluido' ? 1.5 : 2)); app.hoja.encuadrar(); }; motor.alMedir(motor.w, motor.h);
 motor.alDibujar = (dt, mv) => {
   const a = C.altura, s = app.ajustes, w = motor.w, h = motor.h, px = motor.pxAct, t = motor.reloj, fr = s.fronteras && !app.sinFronteras ? 1 : 0;
-  for (const l of [app.fronteras, app.disputas, app.prov]) l.alDia(w, h, px, t);
+  for (const l of [app.fronteras, app.disputas, app.prov]) l.alDia(w, h, px, t, C.cam);
   const k = fr * (1 - suave(5.5, 9, a)) * (1 - .52 * suave(.6, 3.2, a)); app.fronteras.malla.visible = app.disputas.malla.visible = k > .01 && !!app.mundo.lineas; app.fronteras.u.uColor.value.w = .80 * k * (app.alfaFr ?? 1); app.disputas.u.uColor.value.w = .74 * k * (app.alfaFr ?? 1); app.fronteras.u.uAncho.value = app.disputas.u.uAncho.value = (1.05 + .75 * (1 - suave(.2, 3, a))) * px; app.disputas.u.uRaya.value = 2 ** Math.round(Math.log2(Math.max(4, a * 150)));
-  const pr = fr * (s.provincias && !app.sinProvincias ? 1 : 0) * (1 - suave(.30, .52, a)); app.prov.malla.visible = pr > .01 && app.prov.geo.instanceCount > 0; app.prov.u.uColor.value.w = .34 * pr; app.prov.u.uAncho.value = 1.15 * px; if (a < .6 && s.provincias && !app.sinProvincias) pedirProvincias();
+  const pr = fr * (s.provincias && !app.sinProvincias ? 1 : 0) * (1 - suave(.30, .52, a)); app.prov.malla.visible = pr > .01 && !!app.prov.hay; app.prov.u.uColor.value.w = .34 * pr; app.prov.u.uAncho.value = 1.15 * px; if (a < .6 && s.provincias && !app.sinProvincias) pedirProvincias();
   app.rot.tope = motor.ahorro ? 26 : 90; app.rot.dibujar(dt, mv); const ru = (-C.rum).toFixed(1); if (ru !== ultR) { ultR = ru; aguja.style.transform = `rotate(${ru}deg)`; } const d3 = C.inc > 12; if (d3 !== app.d3) { app.d3 = d3; $('#b3d').textContent = d3 ? '2D' : '3D'; $('#b3d').setAttribute('aria-label', d3 ? 'Ver desde arriba' : 'Inclinar la vista'); }
-  const hd = P.hd && a < .3; if (hd !== app.hd) { app.hd = hd; document.body.classList.toggle('hd', hd); if (hd && navigator.connection?.type === 'cellular' && !lee('datos.aviso', false)) { guarda('datos.aviso', true); aviso('Estás con datos móviles. Las fotos de cerca gastan bastante: podés apagarlas en Capas.', 7000, { t: 'Apagarlas', f: () => { app.ajustes.cerca = false; guarda('capas', app.ajustes); app.cercania(); } }); } }
-  if (t - tD > .12 || t < tD) { tD = t; const t1 = `Altura ${km(Math.max(0, a - C.bajo) * KM)}`, t2 = coord(C.lat, C.lon); if (t1 !== ultD) dA.data = ultD = t1; if (t2 !== ultC) dC.data = ultC = t2; }
+  const hd = P.hd && a < .3; if (hd !== app.hd) { app.hd = hd; document.body.classList.toggle('hd', hd); if (hd && navigator.connection?.type === 'cellular' && !lee('datos.aviso', false)) { guarda('datos.aviso', true); aviso('Estás con datos móviles: bajo fotos de cerca más livianas. Igual gastan; podés apagarlas en Capas.', 7000, { t: 'Apagarlas', f: () => { app.ajustes.cerca = false; guarda('capas', app.ajustes); app.cercania(); } }); } }
+  if (t - tD > .12 || t < tD) { tD = t; if (!motor.mosaicos.pendientes || a > .5) tCar = t; const car = t - tCar > .8; if (car !== app.bajando) { app.bajando = car; $('#datos').classList.toggle('baja', car); } const t1 = `Altura ${km(Math.max(0, a - C.bajo) * KM)}`, t2 = coord(C.lat, C.lon); if (t1 !== ultD) dA.data = ultD = t1; if (t2 !== ultC) dC.data = ultC = t2; }
 };
 let pidio = false;
-async function pedirProvincias() { if (pidio) return; pidio = true; try { app.prov.ponerListo(await pedir('provincias')); motor.mover = 1; } catch { pidio = false; } }
+async function pedirProvincias() { if (pidio) return; pidio = true; try { app.prov.ponerZonas(await pedir('provincias')); motor.mover = 1; } catch { pidio = false; } }
 
 // ---------- giro suave en reposo
 motor.capas.push(dt => { const quieto = app.ajustes.giro && !motor.quieto && !app.modos?.activo && !app.hoja.abierta && !C.vuelo && !C.P.size && C.ran > 2.2 && performance.now() - C.tocado > 9000; app.vg = (app.vg || 0) + ((quieto ? 1 : 0) - (app.vg || 0)) * Math.min(1, dt * (quieto ? .8 : 6)); C.gira = app.vg > .01 ? 2.4 * app.vg * Math.cos(C.rum * RAD) : 0; });
@@ -91,13 +92,14 @@ const huso = () => { const z = Intl.DateTimeFormat().resolvedOptions().timeZone 
   const casa = huso(), v = antes.vista || lee('vista', null), vuelve = v && Date.now() - v.t < 60000; document.body.classList.add('cine');
   if (vuelve) { Object.assign(C, { lat: v.lat, lon: v.lon, ran: v.ran, ranO: v.ran, rum: v.rum || 0, rumO: v.rum || 0, inc: v.inc || 0, incO: v.inc || 0 }); try { localStorage.removeItem('atlas.vista'); } catch {} } else Object.assign(C, { lat: casa.lat + 16, lon: casa.lon + 95, ran: 13, ranO: 13 });
   app.aplicar(); app.cercania(); motor.arrancar(); $('#carga').classList.add('fuera'); setTimeout(() => $('#carga').hidden = true, 1300); motor.cargarCielo().then(() => { if (app.enlinea()) motor.nubesDeHoy(); });
-  const datos = app.mundo.cargarPaises().then(() => { app.fronteras.ponerListo(app.mundo.lineas.s); app.disputas.ponerListo(app.mundo.lineas.d); app.rot.t = 0; motor.mover = 1; });
+  const datos = app.mundo.cargarPaises().then(() => { app.fronteras.ponerZonas(app.mundo.lineas.s, app.mundo.lineas.lejos); app.disputas.ponerListo(app.mundo.lineas.d); app.rot.t = 0; motor.mover = 1; });
   if (!vuelve) { C.P.size || await C.volar({ lat: casa.lat, lon: casa.lon, ran: C.entero, dur: motor.quieto ? .01 : lee('visto', false) ? 2.6 : 4.4, recto: false, rho: .9 }); }
   try { window.claude?.hot?.snapshot?.(() => ({ vista: { lat: C.lat, lon: C.lon, ran: C.ran, rum: C.rum, inc: C.inc, t: Date.now() } })); } catch {}
   document.body.classList.remove('cine'); C.tocado = performance.now(); app.lista = true; app.hoja.encuadrar();
   try { await datos; } catch { aviso('No pude cargar los países. Volvé a abrir la página para reintentar.'); }
   document.fonts?.load('600 16px Geologica').then(() => Promise.all([document.fonts.load('400 14px Geologica'), document.fonts.load('italic 500 16px Spectral')])).then(() => app.rot.fuentes(), () => {});
   app.mundo.cargarLugares().then(() => { app.rot.t = 0; motor.mover = 1; app.alCompletar && app.alCompletar(); setTimeout(app.precargar, 1200); setTimeout(() => marcaTierra([...app.mundo.ciudades, ...app.mundo.lugares.filter(l => /^isla|volcán|sitio|cabo|montaña/.test(l.tipo) && l.alt !== 0)]), 1900); setTimeout(() => { motor.cargando = false; }, 1600); }, () => aviso('No pude cargar las ciudades. El resto del globo funciona igual.'));
-  if (!lee('visto', false)) { app.pista = true; aviso(motor.movil ? 'Girá el globo con un dedo hacia cualquier lado. Pellizcá para acercarte, inclinalo con dos dedos y tocá un país.' : 'Arrastrá para girar hacia cualquier lado, usá la rueda para acercarte y hacé clic en un país.', 7000); guarda('visto', true); setTimeout(() => { if (motor.luz === 'auto' && C.ran > 1.5 && !app.modos.activo && !app.hoja.abierta && aVec(C.lat, C.lon).dot(motor.solV) < -.05) aviso('Acá ahora es de noche: esas son las luces de las ciudades.', 9000, { t: 'Ver de día', f: () => { motor.luz = 'dia'; app.ajustes.luz = 'dia'; guarda('capas', app.ajustes); motor.mover = 1; } }); }, 7600); }
+  const nueva = !lee('visto', false); if (nueva) { app.pista = true; aviso(motor.tactil ? 'Girá el globo con un dedo hacia cualquier lado. Pellizcá para acercarte, inclinalo con dos dedos y tocá un país.' : 'Arrastrá para girar hacia cualquier lado, usá la rueda para acercarte y hacé clic en un país.', 7000); guarda('visto', true); setTimeout(() => { if (motor.luz === 'auto' && C.ran > 1.5 && !app.modos.activo && !app.hoja.abierta && aVec(C.lat, C.lon).dot(motor.solV) < -.05) aviso('Acá ahora es de noche: esas son las luces de las ciudades.', 9000, { t: 'Ver de día', f: () => { motor.luz = 'dia'; app.ajustes.luz = 'dia'; guarda('capas', app.ajustes); motor.mover = 1; } }); }, 7600); }
+  if (motor.sinTarjeta && Date.now() - lee('aviso.tarjeta', 0) > 6048e5) setTimeout(() => { if (app.modos.activo) return; guarda('aviso.tarjeta', Date.now()); aviso('Este navegador está dibujando sin la tarjeta gráfica: por eso el globo va más lento.', 11000, { t: 'Cómo activarla', f: () => aviso(SIN_TARJETA, 20000) }); }, nueva ? 17500 : 3500);
   try { const c = window.claude; if (c?.use) { c.use('sample').then(s => { app.puedePreguntar = !!s; }, () => {}); c.use('tts').then(s => { app.voz = s; }, () => {}); c.use('downloads').then(s => { app.bajar = s; }, () => {}); } } catch {}
 })();

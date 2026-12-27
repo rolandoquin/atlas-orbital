@@ -2,7 +2,7 @@
 import * as THREE from '../lib/three.module.min.js';
 import { GLSL_BASE } from './luz.js';
 import { Trazos } from './lineas.js';
-import { esc, ico } from './interfaz.js';
+import { esc, ico, lee, guarda } from './interfaz.js';
 import { aVec, lim, num, num1, km, curva, envLon, RAD } from './geo.js';
 import { clima, cielo, frase, grados, temblores, sucesos, estacion, hace } from './vivo.js';
 
@@ -21,7 +21,7 @@ export function vivo(A, G) {
     const r = C.altura, w = aVec(C.lat, C.lon), b = Math.cos(Math.min(.6, r * .8)), g = Math.max(.001, r * .115), min = r > .4 ? 1e5 : r > .15 ? 3e4 : 4e3, K = [], o = [], yo = pase; if (L.length > 420) return;
     for (const k of W.cerca(C.lat, C.lon, Math.min(30, r * 48 + 1))) for (const c of k) if ((c.cap || c.q > min) && c.vx * w.x + c.vy * w.y + c.vz * w.z > b) K.push(c); K.sort((x, y) => y.cap - x.cap || y.q - x.q);
     for (const c of K) { if (o.length >= 28) break; const lejos = x => (x.vx - c.vx) ** 2 + (x.vy - c.vy) ** 2 + (x.vz - c.vz) ** 2 > g * g; if (L.every(lejos) && o.every(lejos)) o.push(c); } if (!o.length) return;
-    const d = await clima(o); if (cual !== 'clima' || yo !== pase || G.activo !== M) return; const N = d.map((x, i) => ({ n: grados(x.t), sub: o[i].n, lat: o[i].lat, lon: o[i].lon, w: x, est: 'clima' + banda(x.t), pri: 1200 - i })); nombra(N); L.push(...N);
+    const d = await clima(o); if (cual !== 'clima' || yo !== pase || G.activo !== M) return; const N = d.flatMap((x, i) => x ? [{ n: grados(x.t), sub: o[i].n, lat: o[i].lat, lon: o[i].lon, w: x, est: 'clima' + banda(x.t), pri: 1200 - i }] : []); nombra(N); L.push(...N);
   };
   const puntos = D => {                                    // D: [lat, lon, tamaño, color, late]
     if (pts) { A.escena.remove(pts); pts.geometry.dispose(); pts.material.dispose(); pts = null; } if (!D.length) return; const p = [], c = [], t = [], a = new THREE.Vector3(); for (const d of D) { aVec(d[0], d[1], 1, a); p.push(a.x, a.y, a.z); c.push(...d[3]); t.push(d[2], d[4]); }
@@ -41,8 +41,9 @@ export function vivo(A, G) {
   };
   const VER = {
     async clima() {
-      const l = VER.l ||= lugares(), d = await clima(l); L = d.map((w, i) => ({ n: grados(w.t), sub: l[i].n, lat: l[i].lat, lon: l[i].lon, w, est: 'clima' + banda(w.t), pri: 1500 - i, ciudad: l[i] })); if (cual !== 'clima') return; nombra(L);
-      const o = [...L].sort((a, b) => b.w.t - a.w.t), c = x => ({ t: `${x.n} ${x.sub}`, i: cielo(x.w).i, f: () => { ir(x, .5); tiempo(x); } }); texto(`<b>Así está el mundo en este momento.</b> El lugar más caluroso de esta lista es ${esc(o[0].sub)}, con ${o[0].n}, y el más frío, ${esc(o.at(-1).sub)}, con ${o.at(-1).n}. Tocá cualquier punto del globo para saber cómo está.`, [...o.slice(0, 4), ...o.slice(-4).reverse()].map(c));
+      const l = VER.l ||= lugares(); let d, viejo = 0; try { d = await clima(l); guarda('clima', { t: Date.now(), n: l.length, d }); } catch (er) { const u = lee('clima', null); if (!u || u.n !== l.length || Date.now() - u.t > 432e5) throw er; d = u.d; viejo = u.t; } // sin servicio: lo último que llegó, si es de hoy
+      if (cual !== 'clima') return; L = d.flatMap((w, i) => w ? [{ n: grados(w.t), sub: l[i].n, lat: l[i].lat, lon: l[i].lon, w: viejo ? { ...w, hora: '' } : w, est: 'clima' + banda(w.t), pri: 1500 - i, ciudad: l[i] }] : []); nombra(L);
+      const o = [...L].sort((a, b) => b.w.t - a.w.t), c = x => ({ t: `${x.n} ${x.sub}`, i: cielo(x.w).i, f: () => { ir(x, .5); tiempo(x); } }); texto(`<b>${viejo ? `Así estaba el mundo ${hace(viejo)}: ahora no hay conexión con el servicio del clima.` : 'Así está el mundo en este momento.'}</b> El lugar más caluroso de esta lista es ${esc(o[0].sub)}, con ${o[0].n}, y el más frío, ${esc(o.at(-1).sub)}, con ${o.at(-1).n}.${viejo ? '' : ' Tocá cualquier punto del globo para saber cómo está.'}`, [...o.slice(0, 4), ...o.slice(-4).reverse()].map(c));
     },
     async temblores() {
       const d = await temblores(semana); if (cual !== 'temblores') return; const T = Date.now(); L = d.map((x, i) => ({ ...x, n: 'M ' + num1(x.m), sub: hace(x.t), est: 'gente', pri: 1000 + x.m * 90 - (i > 14 ? 400 : 0) }));
@@ -60,7 +61,7 @@ export function vivo(A, G) {
       const p = S.en(t); L = [{ n: '\u2003\u2002Estación Espacial', lat: p.lat, lon: p.lon, est: 'gente', pri: 1999 }]; puntos([[0, 0, 11, rgb('#ffdc78'), 1]]); A.rot.encima = nave; u.uSube.value = S.alto / 6371; sigue = true; prox = 0; C.volar({ lat: p.lat, lon: p.lon, ran: lim(C.ran, 1.1, 2.4), inc: 0 });
     }
   };
-  const tiempo = x => { sel = x; A.marcar({ lat: x.lat, lon: x.lon }); q('.txt').innerHTML = `<b>${ico(cielo(x.w).i)} ${esc(x.sub)}: ${x.n}.</b> ${esc(frase(x.w)[0].toUpperCase() + frase(x.w).slice(1))}. Allá son las ${x.w.hora}.`; A.hoja.encuadrar(); };
+  const tiempo = x => { sel = x; A.marcar({ lat: x.lat, lon: x.lon }); q('.txt').innerHTML = `<b>${ico(cielo(x.w).i)} ${esc(x.sub)}: ${x.n}.</b> ${esc(frase(x.w)[0].toUpperCase() + frase(x.w).slice(1))}.${x.w.hora ? ` Allá son las ${x.w.hora}.` : ''}`; A.hoja.encuadrar(); };
   const sismo = x => { const z = cerca(x.lat, x.lon); sel = x; A.marcar({ lat: x.lat, lon: x.lon }); q('.txt').innerHTML = `<b>Temblor de magnitud ${num1(x.m)}</b>, ${z ? esc(z.t) + ', ' : ''}${hace(x.t)}. Fue a ${num(Math.max(0, x.p))} km de profundidad.`; A.hoja.encuadrar(); };
   const suceso = x => { const z = cerca(x.lat, x.lon); sel = x; q('.txt').innerHTML = `<b>${esc(x.n)}</b>${x.dato ? ', ' + x.dato : ''}. ${z ? 'Está ' + esc(z.t) + '. ' : ''}Último dato: ${hace(x.t)}.`; A.hoja.encuadrar(); };
   const abrir = async k => {
@@ -90,7 +91,7 @@ export function vivo(A, G) {
     async tap(l, x, y) {
       const r = A.rot.bajo(x, y); let o = L.includes(r) ? r : null; if (!o && cual !== 'clima' && cual !== 'estacion') { let b = 30; const w = {}; for (const p of L) { C.proyecta(p.lat, p.lon, 1.0012, w); if (!w.ok) continue; const d = Math.hypot(w.x - x, w.y - y); if (d < b) { b = d; o = p; } } }
       if (o) { if (cual === 'clima') tiempo(o); else if (cual === 'temblores') sismo(o); else if (cual === 'alertas') suceso(o); return; } if (!l || cual !== 'clima') return;
-      A.marcar(l); const z = cerca(l.lat, l.lon), yo = pase; try { const [w] = await clima([l]); if (G.activo !== this || yo !== pase) return; tiempo({ lat: l.lat, lon: l.lon, w, n: grados(w.t), sub: z ? z.t[0].toUpperCase() + z.t.slice(1) : 'Acá' }); } catch { }
+      A.marcar(l); const z = cerca(l.lat, l.lon), yo = pase; try { const [w] = await clima([l]); if (!w || G.activo !== this || yo !== pase) return; tiempo({ lat: l.lat, lon: l.lon, w, n: grados(w.t), sub: z ? z.t[0].toUpperCase() + z.t.slice(1) : 'Acá' }); } catch { }
     },
     salir() { pase++; if (pts) { A.escena.remove(pts); pts.geometry.dispose(); pts.material.dispose(); } for (const l of [estela, orbita]) if (l) { A.escena.remove(l.malla); l.geo.dispose(); l.malla.material.dispose(); } A.marcar(null); }
   };

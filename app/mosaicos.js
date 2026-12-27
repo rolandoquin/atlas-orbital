@@ -31,7 +31,7 @@ export class Mosaicos {
   constructor(renderer, { movil, base = '' }) {
     this.r = renderer; this.base = base; this.max = movil ? navigator.deviceMemory <= 3 ? 140 : 190 : 460; this.maxBit = movil ? 12 : 36; this.movil = movil; // max: megas en la tarjeta gráfica
     this.t = new Map(); this.arch = new Map(); this.cola = []; this.enVuelo = 0; this.tope = movil ? 4 : 8;
-    this.cuadro = 0; this.id = 0; this.esperan = new Map(); this.fallos = 0; this.pendientes = 0; this.grandes = []; this.curso = null; this.directo = true; this.finas = new Map(); this.nivel = new Array(14).fill(0); this.lejanas = 0; this.topeLejanas = movil ? 3 : 5; this.fallosLejos = 0;
+    this.cuadro = 0; this.id = 0; this.esperan = new Map(); this.fallos = 0; this.pendientes = 0; this.grandes = []; this.curso = null; this.directo = true; this.finas = new Map(); this.nivel = new Array(14).fill(0); this.lejanas = 0; this.frena = 0; this.topeLejanas = movil ? 3 : 5; this.fallosLejos = 0;
     this.sub = new Subidor(renderer, Math.min(movil ? 3 : 8, renderer.capabilities.getMaxAnisotropy()));
     this.obreros = []; try { for (let i = 0; i < (movil ? 1 : 2); i++) this.obreros.push(this.#obrero()); } catch { this.obreros = []; }
   }
@@ -75,14 +75,14 @@ export class Mosaicos {
     return o;
   }
   #entrada(v) { let e = this.t.get(v.k); if (!e) this.t.set(v.k, e = { k: v.k, tipo: v.tipo, l: v.l, X: v.X, Y: v.Y, tex: null, bit: null, usa: 0, pri: 0, est: 0 }); return e; }
-  // Devuelve la mejor textura ya lista que cubre el mosaico y deja pedida la ideal.
-  mejor(tipo, n, prioridad) {
-    let ideal = null; const V = this.#vias(tipo, n);
+  // Devuelve la mejor textura ya lista que cubre el mosaico y deja pedida la ideal. frena: 1, todo pasa muy rápido y se pide solo una general; 2, hay un vuelo en marcha y se pide solo lo del destino, que viene marcado como seguro
+  mejor(tipo, n, prioridad, seguro) {
+    let ideal = null; const V = this.#vias(tipo, n), fr = seguro ? 0 : this.frena, fino = !fr || !V.length || V[0].l < 7 ? 99 : fr > 1 ? 6 : Math.max(7, V[0].l - 2);
     for (const v of V) {
       const e = this.t.get(v.k);
       if (e?.tex) { e.usa = this.cuadro; if (ideal && ideal.l - v.l > 3 && ideal.l > 8) { const m = V.find(q => q.l === ideal.l - 2); if (m) this.#pide(this.#entrada(m), prioridad * 1.5); } return e; } // si lo que hay es muy borroso, pide también uno intermedio
       if (ideal) { if (e && e.est > 1) e.usa = this.cuadro; continue; }
-      if (v.l > 6 && !CERCA.baja) { if (e) e.usa = this.cuadro; continue; }
+      if (v.l > 6 && !CERCA.baja || v.l > fino && !(e && e.est > 1)) { if (e && e.est !== 1) e.usa = this.cuadro; continue; }
       this.#pide(ideal = e || this.#entrada(v), prioridad);
     }
     return null;

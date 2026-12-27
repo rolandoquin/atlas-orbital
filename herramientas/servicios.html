@@ -21,6 +21,7 @@ const P = {
   'Terremotos del día': () => json('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson', j => `${j.features.length} sismos, ${j.metadata.title}`),
   'Terremotos de la semana': () => json('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson', j => `${j.features.length} sismos`),
   'Clima en Asunción': () => json('https://api.open-meteo.com/v1/forecast?latitude=-25.28&longitude=-57.63&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day&timezone=auto', j => JSON.stringify(j.current)),
+  'Clima de respaldo (MET Norway)': () => json('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=-25.28&lon=-57.63', j => JSON.stringify(j.properties.timeseries[0].data.instant.details)),
   'Clima en 3 lugares': () => json('https://api.open-meteo.com/v1/forecast?latitude=-25.28,40.4,35.7&longitude=-57.63,-3.7,139.7&current=temperature_2m,weather_code&timezone=auto', j => j.map(x => x.current.temperature_2m).join(', ')),
   'Volcanes y tormentas (EONET)': () => json('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=20&limit=300', j => `${j.events.length} eventos: ` + Object.entries(j.events.reduce((a, e) => { const c = e.categories[0]?.title; a[c] = (a[c] || 0) + 1; return a; }, {})).map(x => x.join(' ')).join(', ')),
   'Estación Espacial': () => json('https://api.wheretheiss.at/v1/satellites/25544', j => `lat ${j.latitude.toFixed(1)}, lon ${j.longitude.toFixed(1)}, altura ${j.altitude.toFixed(0)} km`),

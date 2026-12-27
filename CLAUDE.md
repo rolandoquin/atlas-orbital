@@ -17,13 +17,14 @@ La página está lista cuando `window.atlas && atlas.lista && atlas.mundo.comple
 
 - `index.html`: la estructura. `app/estilo.css`: el aspecto, claro y oscuro.
 - `app/principal.js`: arranque. Crea `atlas` con `motor`, `camara`, `planeta`, `cielo`, `mundo`, `rot` (los nombres), `modos`, `hoja` (el panel) y `ajustes`.
-- `app/motor.js`: ciclo de dibujo y calidad automática (`calidad.js`). `motor.solV` es la dirección del Sol; `motor.tiempo`, `real` y `ritmo` son el reloj simulado.
-- `app/planeta.js`: malla por mosaicos y el shader del terreno, con todas las capas especiales. El sombreado de color usa 15 texturas de un máximo de 16: no agregues otra sin sacar una. Desde el nivel 7 los mosaicos se calculan alrededor de su centro (`uLoc`), porque de cerca la precisión de la tarjeta gráfica no alcanza; las líneas hacen lo mismo alrededor del punto mirado.
-- `app/mosaicos.js`, `subidor.js`, `decodificador.js`, `trozos.js`: bajan las imágenes de `t/` y las suben a la tarjeta gráfica de a franjas.
+- `app/motor.js`: ciclo de dibujo y calidad automática. `motor.solV` es la dirección del Sol; `motor.tiempo`, `real` y `ritmo` son el reloj simulado.
+- `app/calidad.js`: elige con cuántos puntos dibujar. Son dos medidas: `px`, con la cámara en movimiento (busca 60 cuadros por segundo), y `fijo`, con la cámara quieta (busca nitidez). `motor.sinTarjeta` avisa que el navegador dibuja sin tarjeta gráfica.
+- `app/planeta.js`: malla por mosaicos y el shader del terreno. Hay dos versiones del sombreado: la liviana, que se usa casi siempre, y la completa (`#ifdef PLENO`), para los modos que cambian el planeta. Lo que agregues para un modo va adentro de `PLENO` y su variable, en la cuenta de `pleno`, en `dibujar`. El sombreado de color usa 15 texturas de un máximo de 16: no agregues otra sin sacar una. Desde el nivel 7 los mosaicos se calculan alrededor de su centro (`uLoc`), porque de cerca la precisión de la tarjeta gráfica no alcanza; las líneas hacen lo mismo alrededor del punto mirado.
+- `app/mosaicos.js`, `subidor.js`, `decodificador.js`, `trozos.js`: bajan las imágenes de `t/` y las suben a la tarjeta gráfica de a franjas. En un vuelo se piden primero las del destino (`planeta.apunta`) y no las que pasan de largo (`mosaicos.frena`).
 - `app/satelite.js`: fotos y relieve de cerca (niveles 7 a 12). Arma cada mosaico con 16 fotos de Sentinel-2, les ajusta el color, marca el agua en la transparencia y saca las pendientes del relieve. Corre en el trabajador. `CERCA`, en `mosaicos.js`, dice si se usan (`si`), si hay conexión (`baja`) y dónde hay tierra (`tierra`).
 - `app/vivo.js`: datos de este momento (clima, temblores, tormentas, Estación Espacial). `motor.nubesDeHoy()` trae las nubes.
 - `app/tareas.js`, `pintor.js`, `olas.js`: trabajo pesado en segundo plano.
-- `app/lineas.js`: `Trazos`, líneas sobre el globo. `app/etiquetas.js`: nombres. `app/geo.js`: matemática y formatos.
+- `app/lineas.js`: `Trazos`, líneas sobre el globo. Las fronteras van por zonas (`ponerZonas`), para dibujar solo las que se ven. `app/etiquetas.js`: nombres. `app/geo.js`: matemática y formatos.
 - `app/reproductor.js`: el panel con barra de tiempo que comparten las simulaciones.
 
 La primera línea de cada archivo dice para qué sirve.
@@ -34,6 +35,7 @@ Cada modo es una función `(atlas, modos) => ({ titulo, entrar(op), paso(dt, t),
 
 | Modo | Archivo |
 | --- | --- |
+| volar (pilotar un avión) | `modo_volar.js`; el modelo del avión, en `avion.js` |
 | vivo (clima, temblores, tormentas y Estación Espacial de ahora) | `modo_vivo.js`, `vivo.js` |
 | viento, vuelos, sismos | `modo_datos.js` |
 | oceano, interior, tunel, estaciones, orbita | `modo_tierra.js` |
@@ -47,7 +49,7 @@ Cada modo es una función `(atlas, modos) => ({ titulo, entrar(op), paso(dt, t),
 | travesia, krakatoa | `modo_travesia.js`, `travesias.js` |
 | conectar, juego | `juego_ruta.js`, `juego.js` |
 
-Para agregar uno: escribí el archivo, sumalo a `HACER`, poné su tarjeta en `app/paneles.js` y su miniatura en `t/minis.webp` (el orden está en `MINIS`, al final de `app/indice.js`; hoy están ocupados los 30 lugares: para sumar otra hay que agrandar la imagen y el cálculo de `mini` en `paneles.js`). Si en ese modo se puede bajar hasta las fotos de cerca, sumalo a `CERCANOS`, en `app/modos.js`.
+Para agregar uno: escribí el archivo, sumalo a `HACER`, poné su tarjeta en `app/paneles.js` y su miniatura en `t/minis.webp` (cinco columnas y siete filas de 400×250; el orden está en `MINIS`, al final de `app/indice.js`; hay 31 lugares ocupados de 35). Si en ese modo se puede bajar hasta las fotos de cerca, sumalo a `CERCANOS`, en `app/modos.js`.
 
 `modos.salir()` restaura el aspecto del planeta, pero cada modo saca lo que agregó: mallas de la escena, oyentes (`camara.quita`) y trabajadores.
 
@@ -68,7 +70,7 @@ El sitio publicado se conecta a estos servicios. Ninguno pide clave. Si alguno f
 | Fotos de cerca | `tiles.maps.eox.at` (Sentinel-2 cloudless 2024) | `satelite.js` |
 | Relieve fino | `s3.amazonaws.com/elevation-tiles-prod` (Terrain Tiles) | `satelite.js` |
 | Nubes de hoy | `clouds.matteason.co.uk` | `motor.js`, `trozos.js` (modo `nubes`) |
-| Clima | `api.open-meteo.com` | `vivo.js`, fichas |
+| Clima | `api.open-meteo.com`; de respaldo, `api.met.no` (un lugar por pedido) | `vivo.js`, fichas |
 | Temblores | `earthquake.usgs.gov` | `vivo.js` |
 | Tormentas, volcanes, témpanos | `eonet.gsfc.nasa.gov` | `vivo.js` |
 | Estación Espacial | `api.wheretheiss.at` | `vivo.js` |

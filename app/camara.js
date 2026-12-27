@@ -150,6 +150,11 @@ export class Camara {
     const d = (dur || lim(S * .95, 1.1, 5.2)) * (this.quieto ? .001 : 1), ini = { lat: this.lat, lon: this.lon, rum: this.rum, inc: this.inc, a: aVec(this.lat, this.lon, 1, V()), b: aVec(lat, lon, 1, V()) };
     return new Promise(ok => { this.vuelo = { t: 0, d, f, ini, a: { lat, lon, ran, rum: giroCorto(this.rum, rum), inc }, ang: u, fin: ok, libre }; });
   }
+  // Pone otra cámara como va a quedar esta al terminar el vuelo: así se piden antes las imágenes del destino
+  llegada(otra, suelo = 0) {
+    const v = this.vuelo, c = this.cam, q = { lat: this.lat, lon: this.lon, ran: this.ran, rum: this.rum, inc: this.inc, desv: this.desv, desvX: this.desvX, suelo: this.suelo, bajo: this.bajo };
+    Object.assign(this, v.a, { desv: this.desvO, desvX: this.desvXO, suelo, bajo: 0 }); otra.fov = c.fov; otra.aspect = c.aspect; this.cam = otra; this.colocar(); this.cam = c; Object.assign(this, q); return otra;
+  }
   #paso(dt) {
     const v = this.vuelo; v.t += dt; const t = lim(v.t / v.d, 0, 1), e = t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2, k = mez(e, facil(t), .35), { u, w } = v.f(k);
     if (v.ang > 1e-5) { const s = Math.sin(v.ang), a = v.ang > 3.1 ? null : v.ini.a.clone().multiplyScalar(Math.sin((1 - u) * v.ang) / s).addScaledVector(v.ini.b, Math.sin(u * v.ang) / s); const l = a ? aLL(a) : { lat: mez(v.ini.lat, v.a.lat, u), lon: v.ini.lon + 180 * u }; this.lat = lim(l.lat, -89, 89); this.lon = l.lon; }
@@ -160,7 +165,7 @@ export class Camara {
     const a = envLon(lon - this.lon), b = lat - this.lat, d = Math.abs(a) + Math.abs(b); if (d < .004) return; this.lon = envLon(this.lon + a * k); this.lat += b * k; this.guiada = d > .05;
   }
   actualizar(dt) {                                        // devuelve true si algo se movió
-    const k = x => 1 - Math.exp(-dt * x); let m = !!this.guiada; this.guiada = false;
+    const k = x => 1 - Math.exp(-dt * x); let m = !!this.guiada; this.guiada = this.paseo = false;
     this.desv += (this.desvO - this.desv) * k(7); if (Math.abs(this.desvO - this.desv) > .4) m = true; else this.desv = this.desvO;
     this.desvX += (this.desvXO - this.desvX) * k(7); if (Math.abs(this.desvXO - this.desvX) > .4) m = true; else this.desvX = this.desvXO;
     { const a = this.sueloO - this.suelo, b = this.bajoO - this.bajo; this.suelo += a * k(this.vuelo ? 4 : 6); this.bajo += b * k(b > 0 ? 12 : 4); if (Math.abs(a) + Math.abs(b) > .0004 * this.ran + 1e-7) m = true; }
@@ -176,7 +181,7 @@ export class Camara {
       const h = ((this.rum % 360) + 540) % 360 - 180, o = Math.abs(h) <= 90 ? 0 : 180 * Math.sign(h); if (Math.abs(o - h) < .15) { this.torcido = false; this.rum = this.rumO = o; } else this.rum = this.rumO = h + (o - h) * k(2.4); m = true;
     }
     if (this.orbita && !this.P.size) { this.rum = this.rumO = this.rum + this.orbita * dt; m = true; }
-    if (this.gira && !this.P.size) { this.lon = envLon(this.lon + this.gira * dt); m = true; }
+    this.paseo = !!this.gira && !this.P.size && !m; if (this.gira && !this.P.size) { this.lon = envLon(this.lon + this.gira * dt); m = true; } // paseo: lo único que se mueve es el giro lento en reposo
     this.colocar(); return m || this.P.size > 0;
   }
 }

@@ -10,7 +10,7 @@ export const tieneBandera = c => bandera[c] !== undefined;
 export class Mundo {
   constructor() { this.paises = []; this.ciudades = []; this.lugares = []; this.regiones = []; this.celdas = new Map(); this.indice = []; }
   async cargarPaises() {
-    const r = await pedir('mundo'); this.paises = r.paises; this.lineas = { s: r.s, d: r.d };
+    const r = await pedir('mundo'); this.paises = r.paises; this.lineas = { s: r.s, lejos: r.lejos, d: r.d };
     this.porId = Object.fromEntries(this.paises.map(p => [p.i, p])); this.porIso = Object.fromEntries(this.paises.filter(p => p.c).map(p => [p.c, p]));
   }
   async cargarLugares() {                                 // llegan por tandas chicas desde el trabajador, una por cuadro

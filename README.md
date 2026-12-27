@@ -1,6 +1,6 @@
 # Atlas orbital
 
-Un globo terráqueo 3D que se gira con el dedo o el mouse: fotos de satélite de cerca, montañas en relieve, datos en vivo, personajes y empresas de cada país, juegos y simulaciones de historia.
+Un globo terráqueo 3D que se gira con el dedo o el mouse: fotos de satélite de cerca, montañas en relieve, un avión para pilotar, datos en vivo, personajes y empresas de cada país, juegos y simulaciones de historia.
 
 Es un sitio estático: no hay que instalar ni compilar nada.
 
@@ -11,7 +11,9 @@ Abrí <https://rolandoquin.github.io/atlas-orbital/> en el celular.
 - **iPhone:** en Safari, tocá Compartir y después **Agregar a inicio**.
 - **Android:** en Chrome, abrí el menú ⋮ y tocá **Instalar app** o **Agregar a pantalla principal**.
 
-Sin internet siguen andando la app y las imágenes generales que ya hayas visto. Las fotos de cerca, las nubes de hoy y los datos en vivo necesitan conexión. Las fotos de cerca gastan bastantes datos: se apagan en **Capas**.
+Sin internet siguen andando la app y las imágenes generales que ya hayas visto. Las fotos de cerca, las nubes de hoy y los datos en vivo necesitan conexión. Las fotos de cerca gastan bastantes datos: se apagan en **Capas**. El modo **Volar** gasta unos 25 MB por minuto con wifi, y la mitad con datos móviles.
+
+Si en la compu va lento, revisá que el navegador use la tarjeta gráfica: en Chrome o Edge, **Configuración → Sistema → Usar aceleración por gráficos cuando esté disponible**.
 
 ## Verlo en tu compu
 
@@ -52,7 +54,7 @@ Conservá los créditos si publicás el sitio. Están completos en el panel **Ca
 | Fotos de cerca | [Sentinel-2 cloudless - https://s2maps.eu](https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024) | CC BY-NC-SA 4.0: solo uso no comercial |
 | Relieve fino | Terrain Tiles, de Mapzen ([fuentes](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)) | Citar las fuentes |
 | Nubes de hoy | EUMETSAT, por [clouds.matteason.co.uk](https://clouds.matteason.co.uk) | CC0, citando a EUMETSAT |
-| Clima | [Open-Meteo](https://open-meteo.com) | CC BY 4.0, uso no comercial |
+| Clima | [Open-Meteo](https://open-meteo.com) y, si no responde, [MET Norway](https://api.met.no) | CC BY 4.0; Open-Meteo, solo para uso no comercial |
 | Tormentas, volcanes y témpanos | NASA EONET | Uso libre, citando a la NASA |
 | Posición de la Estación Espacial | wheretheiss.at | Uso libre |
 | Relieve y fondo del mar | GEBCO | Uso libre, citando la fuente |

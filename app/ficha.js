@@ -55,7 +55,7 @@ export class Ficha {
   }
   // El tiempo que hace ahora, si hay internet
   async ahora(n, r, lat, lon) {
-    const K = r?.es === 'pais' && r.K; if (!this.a.enlinea() || r?.es === 'pais' && !K) return; let w; try { [w] = await clima([K ? { lat: K[1], lon: K[0] } : { lat, lon }]); } catch { return; } if (!n.isConnected) return;
+    const K = r?.es === 'pais' && r.K; if (!this.a.enlinea() || r?.es === 'pais' && !K) return; let w; try { [w] = await clima([K ? { lat: K[1], lon: K[0] } : { lat, lon }]); } catch { return; } if (!w || !n.isConnected) return;
     const c = cielo(w); n.querySelector('.cab').after(nodo(`<div class="ahora">${ico(c.i)}<b>${grados(w.t)}</b><span>${K ? `Ahora en ${esc(r.k)}: ${esc(c.t.toLowerCase())}` : 'Ahora: ' + esc(c.t.toLowerCase())}, sensación de ${grados(w.s)}, viento de ${num(w.v)} km/h</span></div>`)); this.a.hoja.encuadrar();
   }
   // Vuelta lenta a poca altura, con las montañas en relieve
@@ -75,7 +75,7 @@ export class Ficha {
     if (texto) n.insertBefore(nodo(`<p style="margin:0 0 12px">${esc(texto)}</p>`), acc);
     const nombre = n.querySelector('h2').textContent;
     if (A.puedePreguntar) { const b = boton('Preguntale a Claude', '', () => this.preguntar(n, b, nombre, r, lat, lon), true); }
-    if (r?.es !== 'pais' && A.hayCerca() && (r?.alt != null || r?.sitio || r?.es === 'ciudad' || A.mundo.paisEn(lat, lon))) boton('Sobrevolar en 3D', 'avion', () => this.sobrevolar(r, lat, lon), !A.puedePreguntar);
+    if (r?.es !== 'pais' && A.hayCerca() && (r?.alt != null || r?.sitio || r?.es === 'ciudad' || A.mundo.paisEn(lat, lon))) { boton('Sobrevolar en 3D', 'globo', () => this.sobrevolar(r, lat, lon), !A.puedePreguntar); boton('Pilotar un avión acá', 'avion', () => A.modos.entrar('volar', { lat, lon, aca: true })); }
     if (r?.es === 'pais') boton('Comparar tamaño', '', () => A.modos.entrar('comparar', { pais: r, pol }));
     boton('Cavar al otro lado', '', () => A.modos.entrar('tunel', { lat, lon }));
     boton('Medir desde acá', '', () => A.modos.entrar('medir', { lat, lon, n: nombre }));
