@@ -1,5 +1,6 @@
 // Administrador de modos: entra, sale, funde el aspecto del planeta y restaura todo al terminar.
 import { $, aviso, ico, nodo, callar } from './interfaz.js';
+import { cerrarPintor } from './pintor.js';
 import { viento, vuelos, sismos } from './modo_datos.js';
 import { oceano, interior, tunel, estaciones, orbita } from './modo_tierra.js';
 import { comparar, medir } from './modo_medir.js';
@@ -35,7 +36,7 @@ export class Modos {
     if (nueva) { e.classList.add('abajo'); e.getBoundingClientRect(); } e.classList.remove('abajo'); clearTimeout(this.t); this.a.hoja.encuadrar(); return e;
   }
   async entrar(id, op = {}) {
-    if (this.activo) this.salir(true); const A = this.a; A.hoja.cerrar(); callar(); if (id !== 'comparar') A.pieza.bajar(); A.marcar(null);
+    if (this.activo) this.salir(true); clearTimeout(this.tp); const A = this.a; A.hoja.cerrar(); callar(); if (id !== 'comparar') A.pieza.bajar(); A.marcar(null);
     const M = HACER[id](A, this), pase = this.pase = {}; this.activo = M; M.id = id; document.body.classList.add('conModo'); document.body.classList.toggle('sinLado', !!M.sinLado); A.motor.animado = M.animado !== false; A.camara.orbita = 0; A.camara.tocado = performance.now(); this.rapidez = 3.4; A.cercania();
     this.hud(`<h2>${M.titulo || ''}</h2><p>Cargando…</p>`);
     if (A.camara.ran < .3 && !CERCANOS.has(id)) A.camara.volar({ lat: A.camara.lat, lon: A.camara.lon, ran: 1.1, dur: 1.6 }); // desde muy cerca, los demás modos no se entienden: primero se aleja
@@ -45,7 +46,7 @@ export class Modos {
     const M = this.activo; if (!M) return; this.activo = null; this.pase = null; const A = this.a;
     try { M.salir && M.salir(); } catch (e) { console.error(e); }
     this.obj = { ...NORMAL }; this.rapidez = 3.4; A.motor.animado = false; A.motor.forzarDia = null; A.motor.aire = 1; A.motor.forzarNoche = false; A.sinNombres = A.sinNubes = A.sinFronteras = A.sinProvincias = A.sinLuces = false; A.alfaFr = 1; A.rot.filtro = null; A.rot.valor = null; A.rot.propias = null; A.rot.fijas = []; A.rot.encima = null; A.camara.manda = null; A.camara.arrastre = null; A.camara.activo = true; A.aplicar(); A.cercania(); A.motor.mover = 1; A.camara.orbita = 0;
-    if (cambia) return; document.body.classList.remove('conModo', 'sinLado'); this.el.classList.add('abajo'); this.t = setTimeout(() => { this.el.hidden = true; this.el.innerHTML = ''; }, 430); A.hoja.encuadrar(); A.camara.tocado = performance.now();
+    if (cambia) return; clearTimeout(this.tp); this.tp = setTimeout(cerrarPintor, 20000); document.body.classList.remove('conModo', 'sinLado'); this.el.classList.add('abajo'); this.t = setTimeout(() => { this.el.hidden = true; this.el.innerHTML = ''; }, 430); A.hoja.encuadrar(); A.camara.tocado = performance.now();
     if (A.camara.ran > A.camara.maxR * .9) A.camara.ranO = A.camara.entero;
   }
 }

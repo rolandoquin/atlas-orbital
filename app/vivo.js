@@ -13,8 +13,9 @@ const CIELO = [[[0], 'Despejado', 'despejado'], [[1], 'Casi despejado', 'parcial
 export function cielo({ c, dia }) { const f = CIELO.find(x => x[0].includes(c)) || CIELO[3]; return { t: f[1], i: !dia && f[2] === 'despejado' ? 'luna' : f[2] }; }
 let corte = 0;                                            // hasta cuándo no volver a pedirle al primero
 export async function clima(L) {                          // L: lugares con lat y lon; devuelve el tiempo de ahora en cada uno, o null donde no se sepa
-  if (Date.now() > corte) try { return await abierto(L); } catch { corte = Date.now() + 6e5; }
-  return noruego(L);
+  if (Date.now() < corte) return noruego(L);
+  const a = abierto(L).then(d => { corte = 0; return d; }, e => { corte = Date.now() + 6e5; throw e; }), d = await Promise.race([a.catch(() => null), espera(3500)]); if (d) return d;
+  corte = Math.max(corte, Date.now() + 2e4); return Promise.any([a, noruego(L)]); // si falla o se demora, se le pide también al segundo y queda la respuesta que llegue antes
 }
 async function abierto(L) {
   const q = k => L.map(p => p[k].toFixed(3)).join(','), d = await pide(`https://api.open-meteo.com/v1/forecast?latitude=${q('lat')}&longitude=${q('lon')}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day&timezone=auto`, 12);

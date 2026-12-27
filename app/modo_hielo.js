@@ -3,7 +3,7 @@ import * as THREE from '../lib/three.module.min.js';
 import { RUIDO } from './luz.js';
 import { Reproductor } from './reproductor.js';
 import { Trazos } from './lineas.js';
-import { abrir } from './trozos.js';
+import { encargar, cerrarPintor } from './pintor.js';
 import { esc } from './interfaz.js';
 import { lim, num, curva, distKm } from './geo.js';
 
@@ -34,8 +34,7 @@ export function hielo(A, G) {
   const salta = (k, c) => () => { const x0 = R.x, x1 = aX(k); let q = 0; R.pausa(true); sig = dt => { q = Math.min(1, q + dt / 2.2); const s = q * q * (3 - 2 * q); R.ir(x0 + (x1 - x0) * s); if (q >= 1) sig = null; }; if (c) C.volar({ lat: c[0], lon: c[1], ran: Math.min(C.entero, c[2] * (motor.w < 600 ? 1.3 : 1)), dur: 2.2 }); }; let sig = null;
   return {
     titulo: 'La última era de hielo', async entrar() {
-      G.hud('<h2>La última era de hielo</h2><p class="txt">Congelando el planeta…</p>'); const im = await fetch('t/hielo.jpg').then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(abrir), W = 720, H = 240, N = 33, d = new Uint8Array(W * H * N), l = document.createElement('canvas'); l.width = W; l.height = H; const x = l.getContext('2d', { willReadFrequently: true });
-      for (let i = 0; i < N; i++) { x.drawImage(im, i % 4 * W, Math.floor(i / 4) * H, W, H, 0, 0, W, H); const q = x.getImageData(0, 0, W, H).data, o = i * W * H; for (let k = 0; k < W * H; k++) d[o + k] = q[k * 4]; if (i % 8 === 7) await new Promise(r => setTimeout(r)); } im.close?.(); if (G.activo !== this) return;
+      G.hud('<h2>La última era de hielo</h2><p class="txt">Congelando el planeta…</p>'); const W = 720, H = 240, N = 33, { d } = await encargar('hielo', { W, H, N }); cerrarPintor(); if (G.activo !== this) return;
       tex = new THREE.Data3DTexture(d, W, H, N); tex.format = THREE.RedFormat; tex.type = THREE.UnsignedByteType; tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.wrapS = THREE.RepeatWrapping; tex.unpackAlignment = 1; tex.needsUpdate = true; U.uHielos.value = tex; lista = true;
       for (const p of RUTAS) { const { l: o, c } = curva(p); let s = 0, k = 1; const D = [0]; for (let i = 2; i < o.length; i += 2) D.push(s += distKm(o[i - 1], o[i - 2], o[i + 1], o[i])); p.forEach((q, i) => { q[3] = D[c[i]] / s; });
         const z = new Trazos(P, { color: [1, .74, .30, 1], ancho: 6, orden: 12 }); z.u.uFunda.value = 1; z.u.uBrilla.value = .9; z.u.uPulso.value.set(1, 1, .92); z.u.uPaso.value = s / 900; z.u.uCola.value = .5; z.u.uProg.value = 0; z.poner([Float32Array.from(o)], { normal: true }); A.escena.add(z.malla); L.push({ z, p, f: 0, v: 0 }); }

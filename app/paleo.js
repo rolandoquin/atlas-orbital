@@ -2,8 +2,8 @@
 import * as THREE from '../lib/three.module.min.js';
 import { GLSL_BASE, GLSL_AIRE, RUIDO } from './luz.js';
 import { compila } from './cielo.js';
-import { abrir } from './trozos.js';
-import { b64, lim, RAD, DEG, envLon } from './geo.js';
+import { encargar, cerrarPintor } from './pintor.js';
+import { lim, RAD, DEG, envLon } from './geo.js';
 
 const v = x => ({ value: x });
 // Latitud desde la que hay hielo en cada época (91: sin hielo en los polos; 0: el planeta entero congelado)
@@ -33,17 +33,13 @@ vec3 final(vec3 c, vec3 g, vec3 N, float agua, vec3 vLuz, vec3 vPasa){
 export class Paleo {
   constructor(A) { this.A = A; this.t = -1; }
   async cargar() {
-    const [j, im] = await Promise.all([fetch('data/placas.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), fetch('t/placas.webp').then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(abrir)]);
-    const W = this.W = im.width, H = this.H = im.height, l = document.createElement('canvas'); l.width = W; l.height = H; const x = l.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); im.close?.(); const d = x.getImageData(0, 0, W, H).data, P = this.P = new Uint8Array(W * H * 2); for (let i = 0; i < W * H; i++) { P[i * 2] = d[i * 4]; P[i * 2 + 1] = d[i * 4 + 1]; }
-    this.n = j.n; this.pasos = (j.t[1] - j.t[0]) / j.t[2] + 1; this.dt = j.t[2]; const q = b64(j.q, Int16Array); this.Q = new Float32Array(q.length); for (let i = 0; i < q.length; i++) this.Q[i] = q[i] / 32767; this.q = new Float32Array(this.n * 4);
+    const { W, H, n, t, P, Q, pos, ix } = await encargar('placas', {}); cerrarPintor(); this.W = W; this.H = H; this.P = P; this.Q = Q; this.n = n; this.dt = t[2]; this.pasos = (t[1] - t[0]) / t[2] + 1; this.q = new Float32Array(n * 4);
     this.tQ = new THREE.DataTexture(this.q, this.n, 1, THREE.RGBAFormat, THREE.FloatType); this.tQ.minFilter = this.tQ.magFilter = THREE.NearestFilter; this.tP = new THREE.DataTexture(P, W, H, THREE.RGFormat, THREE.UnsignedByteType); this.tP.minFilter = this.tP.magFilter = THREE.NearestFilter; this.tP.unpackAlignment = 1; this.tP.needsUpdate = true;
     const { planeta: PL, escena, motor } = this.A, u = this.u = { uCam: PL.u.uCam, uSol: PL.u.uSol, uSolF: PL.u.uSolF, uAireF: PL.u.uAireF, uRuido: RUIDO, uT: v(0), uEdad: v(0), uHielo: v(91), uImp: v(new THREE.Vector3(1, 0, 0)), uFrente: v(0), uBrasa: v(0), uFuego: v(0), uBola: v(.02), uPolvo: v(0), uManto: v(0), uTono: this.A.cielo.uA.uTono, uDia: v(PL.base.d), uRel: v(PL.base.r), uPl: v(this.tP), uQ: v(this.tQ) };
     const mat = (vertexShader, fragmentShader, op) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, vertexShader: LUZ + VISTA + vertexShader, fragmentShader: LUZ + TINTE + fragmentShader, ...op });
     this.mar = new THREE.Mesh(new THREE.SphereGeometry(.9988, 160, 96), mat(`in vec3 position; out vec3 vG,vLuz,vPasa; void main(){ vG=normalize(position); bruma(vG,vLuz,vPasa); gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`,
       `in vec3 vG,vLuz,vPasa; out vec4 f; void main(){ vec3 g=normalize(vG); float n=fbm3(g*4.), n2=fbm3(g*18.+4.); vec3 c=mix(vec3(.0035,.018,.066),vec3(.006,.034,.098),n)*(.86+.3*n2); float h=helado(g); if(h>0.){ float gr=abs(fbm3(g*26.)*2.-1.)+abs(fbm3(g*9.+3.)*2.-1.); vec3 hi=mix(vec3(.40,.56,.70),vec3(.80,.86,.92),smoothstep(.10,.34,gr)); c=mix(c,hi,h); } f=vec4(final(c,g,g,1.-h,vLuz,vPasa),1.); }`));
-    // malla: un cuadrito por cada placa presente en cada celda de 3 grados
-    const C = 3, nx = 360 / C, ny = 180 / C, px = W / nx, py = H / ny, pos = [], ix = []; for (let j2 = 0; j2 < ny; j2++) for (let i = 0; i < nx; i++) { const S = new Set(); for (let y = Math.max(0, j2 * py - 1 | 0); y < Math.min(H, (j2 + 1) * py + 1); y++) for (let x2 = (i * px | 0) - 1; x2 <= (i + 1) * px; x2++) { const p = P[(y * W + (x2 + W) % W) * 2]; if (p) S.add(p); } for (const p of S) { const a = pos.length / 3, o = i * C - 180, la = 90 - j2 * C; pos.push(o, la, p, o + C, la, p, o, la - C, p, o + C, la - C, p); ix.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(ix); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 2);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 2);
     this.tierra = new THREE.Mesh(g, mat(`in vec3 position; uniform highp sampler2D uQ; out vec3 vG,vLuz,vPasa; flat out vec4 vQ; flat out float vI; vec3 gira(vec4 q,vec3 p){ return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p); }
       void main(){ vec2 r=position.xy*.01745329252; float c=cos(r.y); vG=vec3(c*cos(r.x),sin(r.y),-c*sin(r.x)); vI=position.z; vQ=normalize(texelFetch(uQ,ivec2(int(position.z)-1,0),0)); vec3 g=gira(vQ,vG); bruma(g,vLuz,vPasa); gl_Position=projectionMatrix*viewMatrix*vec4(g*(1.+position.z*.0000035),1.); }`,
       `in vec3 vG,vLuz,vPasa; flat in vec4 vQ; flat in float vI; out vec4 f; uniform highp sampler2D uPl; uniform sampler2D uDia,uRel; vec3 gira(vec4 q,vec3 p){ return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p); }
