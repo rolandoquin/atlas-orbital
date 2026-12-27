@@ -18,13 +18,16 @@ import { inventos } from './modo_inventos.js';
 import { empresas } from './modo_empresas.js';
 import { vivo } from './modo_vivo.js';
 import { volar } from './modo_volar.js';
+import { prueba } from './modo_prueba.js';
 
-const HACER = { viento, vuelos, sismos, oceano, interior, tunel, estaciones, orbita, comparar, medir, viaje, juego, conectar, datos, historia, pangea, asteroide, tsunami, hielo, travesia, krakatoa, famosos, inventos, empresas, vivo, volar };
-export const CERCANOS = new Set(['viaje', 'medir', 'famosos', 'inventos', 'empresas', 'vivo', 'volar']); // modos en los que se puede bajar hasta las fotos de cerca
+const HACER = { viento, vuelos, sismos, oceano, interior, tunel, estaciones, orbita, comparar, medir, viaje, juego, conectar, datos, historia, pangea, asteroide, tsunami, hielo, travesia, krakatoa, famosos, inventos, empresas, vivo, volar, prueba };
+export const CERCANOS = new Set(['viaje', 'medir', 'famosos', 'inventos', 'empresas', 'vivo', 'volar', 'prueba']); // modos en los que se puede bajar hasta las fotos de cerca
 const NORMAL = { uGris: 0, uBrillo: 1, uSeco: 0, uMar: 0, uEst: 0, uAmb: 0 };
 
 export class Modos {
-  constructor(app) { this.a = app; this.activo = null; this.obj = { ...NORMAL }; this.el = $('#modo'); app.motor.capas.push((dt, t) => this.#paso(dt, t)); }
+  constructor(app) { this.a = app; this.activo = null; this.obj = { ...NORMAL }; this.el = $('#modo'); app.motor.capas.push((dt, t) => this.#paso(dt, t));
+    for (const n of ['click', 'input']) this.el.addEventListener(n, e => { if (!this.activo) e.stopPropagation(); }, true); // mientras el panel se va, sus botones ya no hacen nada
+  }
   estilo(o) { Object.assign(this.obj, o); }
   #paso(dt, t) {
     const u = this.a.planeta.u; let m = false;
@@ -32,13 +35,13 @@ export class Modos {
     if (m) this.a.motor.mover = 1; if (this.activo?.paso) this.activo.paso(dt, t);
   }
   hud(html) {                                              // panel inferior del modo
-    const e = this.el; e.innerHTML = `<button class="cerrar" aria-label="Salir">${ico('x')}</button>` + html; e.querySelector('.cerrar').onclick = () => this.salir(); const nueva = e.hidden; e.hidden = false;
+    this.puesto = true; const e = this.el; e.innerHTML = `<button class="cerrar" aria-label="Salir">${ico('x')}</button>` + html; e.querySelector('.cerrar').onclick = () => this.salir(); const nueva = e.hidden; e.hidden = false;
     if (nueva) { e.classList.add('abajo'); e.getBoundingClientRect(); } e.classList.remove('abajo'); clearTimeout(this.t); this.a.hoja.encuadrar(); return e;
   }
   async entrar(id, op = {}) {
     if (this.activo) this.salir(true); clearTimeout(this.tp); const A = this.a; A.hoja.cerrar(); callar(); if (id !== 'comparar') A.pieza.bajar(); A.marcar(null);
     const M = HACER[id](A, this), pase = this.pase = {}; this.activo = M; M.id = id; document.body.classList.add('conModo'); document.body.classList.toggle('sinLado', !!M.sinLado); A.motor.animado = M.animado !== false; A.camara.orbita = 0; A.camara.tocado = performance.now(); this.rapidez = 3.4; A.cercania();
-    this.hud(`<h2>${M.titulo || ''}</h2><p>Cargando…</p>`);
+    this.hud(`<h2>${M.titulo || ''}</h2><p>Cargando…</p>`); this.puesto = false; // los toques en el globo cuentan desde que el modo pone su propio panel
     if (A.camara.ran < .3 && !CERCANOS.has(id)) A.camara.volar({ lat: A.camara.lat, lon: A.camara.lon, ran: 1.1, dur: 1.6 }); // desde muy cerca, los demás modos no se entienden: primero se aleja
     try { await M.entrar(op); if (this.pase !== pase) return; } catch (e) { console.error(e); if (this.pase !== pase) return; aviso('No pude abrir este modo. Revisá tu conexión y probá otra vez.'); this.salir(); }
   }

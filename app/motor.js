@@ -12,15 +12,15 @@ const V3 = () => new THREE.Vector3(), S0 = V3(), D0 = V3(), no = V3(), e = V3(),
 
 // Pide la tarjeta gráfica. Si el navegador dibuja sin ella, con el procesador, el globo anda igual, pero sin suavizar bordes: ahí es lo más caro de todo
 function tarjeta(lienzo) {
-  const o = { alpha: false, stencil: false, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }; let gl = lienzo.getContext('webgl2', o), sin = false;
+  const o = { alpha: false, stencil: false, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }; let gl = lienzo.getContext('webgl2', o), sin = false, placa = '';
   if (!gl) { gl = lienzo.getContext('webgl2', { ...o, antialias: false, failIfMajorPerformanceCaveat: false }); sin = !!gl; }
-  if (gl && !sin) try { const x = gl.getExtension('WEBGL_debug_renderer_info'); sin = /swiftshader|llvmpipe|softpipe|basic render/i.test(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); } catch {}
-  return { gl, sin };
+  if (gl) try { const x = gl.getExtension('WEBGL_debug_renderer_info'); placa = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); sin ||= /swiftshader|llvmpipe|softpipe|basic render/i.test(placa); } catch {}
+  return { gl, sin, placa };
 }
 
 export class Motor {
   constructor(lienzo, { nivel = 'auto', medido = null } = {}) {   // nivel: 'auto' se ajusta solo, 'fluido' prioriza la velocidad, 'nitido' el detalle
-    const { gl, sin } = tarjeta(lienzo); this.sinTarjeta = sin; this.tactil = matchMedia('(pointer:coarse)').matches;
+    const { gl, sin, placa } = tarjeta(lienzo); this.sinTarjeta = sin; this.placa = placa; this.tactil = matchMedia('(pointer:coarse)').matches;
     const chico = this.movil = sin || this.tactil || Math.min(innerWidth, innerHeight) < 480; // equipo con menos memoria y potencia: teléfonos, tabletas y navegadores sin tarjeta gráfica
     this.quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
     this.r = new THREE.WebGLRenderer({ canvas: lienzo, context: gl, stencil: false });

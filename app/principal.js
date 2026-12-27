@@ -69,7 +69,7 @@ motor.capas.push(dt => { const quieto = app.ajustes.giro && !motor.quieto && !ap
 
 // ---------- tocar el globo
 C.al('tap', ({ x, y }) => {
-  const l = C.toca(x, y); if (app.modos.activo?.tap) { app.modos.activo.tap(l, x, y); return; } if (app.modos.activo) return;
+  const l = C.toca(x, y); if (app.modos.activo) { if (app.modos.puesto) app.modos.activo.tap?.(l, x, y); return; }
   if (!l) { app.hoja.cerrar(); return; } if (!app.mundo.paises.length) return;
   const ref = app.rot.bajo(x, y); if (ref) { const p = ref.es === 'pais' ? { lat: ref.l[1], lon: ref.l[0] } : ref; app.ficha.mostrar(ref, p.lat, p.lon, { volar: ref.es === 'pais' && C.ran > 1.6 }); if (ref.es !== 'pais' || C.ran <= 1.6) C.volar({ lat: p.lat, lon: p.lon, ran: C.ran, rum: C.rum, inc: C.inc, dur: .9 }); return; }
   const e = app.mundo.paisEn(l.lat, l.lon, Math.min(1.2, C.ran * .5));

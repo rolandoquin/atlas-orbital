@@ -23,7 +23,7 @@ La página está lista cuando `window.atlas && atlas.lista && atlas.mundo.comple
 - `app/mosaicos.js`, `subidor.js`, `decodificador.js`, `trozos.js`: bajan las imágenes de `t/` y las suben a la tarjeta gráfica de a franjas. En un vuelo se piden primero las del destino (`planeta.apunta`) y no las que pasan de largo (`mosaicos.frena`).
 - `app/satelite.js`: fotos y relieve de cerca (niveles 7 a 12). Arma cada mosaico con 16 fotos de Sentinel-2, les ajusta el color, marca el agua en la transparencia y saca las pendientes del relieve. Corre en el trabajador. `CERCA`, en `mosaicos.js`, dice si se usan (`si`), si hay conexión (`baja`) y dónde hay tierra (`tierra`).
 - `app/vivo.js`: datos de este momento (clima, temblores, tormentas, Estación Espacial). `motor.nubesDeHoy()` trae las nubes.
-- `app/tareas.js`, `pintor.js`, `olas.js`: trabajo pesado en segundo plano.
+- `app/tareas.js`, `pintor.js`, `olas.js`: trabajo pesado en segundo plano. Para sumar uno: una función en `TRABAJO`, en `pintor.js`, y pedirla con `encargar`.
 - `app/lineas.js`: `Trazos`, líneas sobre el globo. Las fronteras van por zonas (`ponerZonas`), para dibujar solo las que se ven. `app/etiquetas.js`: nombres. `app/geo.js`: matemática y formatos.
 - `app/reproductor.js`: el panel con barra de tiempo que comparten las simulaciones.
 
@@ -48,6 +48,7 @@ Cada modo es una función `(atlas, modos) => ({ titulo, entrar(op), paso(dt, t),
 | hielo | `modo_hielo.js` |
 | travesia, krakatoa | `modo_travesia.js`, `travesias.js` |
 | conectar, juego | `juego_ruta.js`, `juego.js` |
+| prueba (Capas, «Probar la fluidez»: cuenta los cuadros por segundo) | `modo_prueba.js` |
 
 Para agregar uno: escribí el archivo, sumalo a `HACER`, poné su tarjeta en `app/paneles.js` y su miniatura en `t/minis.webp` (cinco columnas y siete filas de 400×250; el orden está en `MINIS`, al final de `app/indice.js`; hay 31 lugares ocupados de 35). Si en ese modo se puede bajar hasta las fotos de cerca, sumalo a `CERCANOS`, en `app/modos.js`.
 
@@ -102,7 +103,7 @@ Los líderes se cambian en `herramientas/lideres.txt` y se aplican con `herramie
 
 ## Lo que falta probar o es aproximado
 
-- Se probó en Chrome sin tarjeta gráfica y en el visor de artefactos. Falta medirlo en teléfonos reales, sobre todo las fotos de cerca.
+- Se probó en Chrome sin tarjeta gráfica y en el visor de artefactos. Falta medirlo en teléfonos reales, sobre todo las fotos de cerca: para eso está Capas, «Probar la fluidez», que da un resultado para copiar.
 - Las fotos de cerca son un promedio de 2024, no en vivo. Los colores están ajustados para que combinen con los de la NASA. El agua se detecta por color y altura: en algunas costas puede fallar.
 - Fronteras históricas, rutas de viajes y nivel del mar antiguo son aproximados.
 - El modelo de tsunamis simplifica el terremoto y llega antes de tiempo a las costas cercanas. No sirve para emergencias.
