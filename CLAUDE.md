@@ -91,7 +91,7 @@ Para comprobarlos desde la dirección publicada: `herramientas/servicios.html` (
 | `data/mundo.json`, `provincias.json`, `lugares.json`, `cities.csv` | Mapa de hoy |
 | `t/dN_X_Y.webp` y demás | Mosaicos ya preparados: no hace falta rehacerlos |
 
-Los líderes se cambian en `herramientas/lideres.txt` y se aplican con `herramientas/lideres.py`. Los personajes, inventos y empresas sin cifra se cambian en `herramientas/gente/*.txt` y se aplican con `herramientas/gente.py`. En `herramientas/datos/` están los programas que armaron los datos. Quedan como referencia: usan rutas de la máquina original y archivos fuente que no vienen acá.
+Los líderes se cambian en `herramientas/lideres.txt` y se aplican con `herramientas/lideres.py`. Los personajes, inventos y empresas sin cifra se cambian en `herramientas/gente/*.txt` y se aplican con `herramientas/gente.py`. Para compararlos con Wikipedia y Wikidata, abrí `herramientas/comprobar.html` desde la dirección publicada. En `herramientas/datos/` están los programas que armaron los datos. Quedan como referencia: usan rutas de la máquina original y archivos fuente que no vienen acá.
 
 ## Publicación
 

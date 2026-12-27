@@ -1,0 +1,57 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Atlas orbital: comprobar personajes, inventos y empresas</title>
+<style>body{font:14px/1.45 system-ui;margin:18px;max-width:1100px}p{margin:2px 0}h2{margin:18px 0 6px}</style>
+<h1>Comprobar personajes, inventos y empresas</h1><p>Compara <code>data/gente.json</code> con Wikipedia y Wikidata y muestra solo lo que no coincide. Agregá <code>?que=personas</code>, <code>?que=empresas</code> o <code>?que=inventos</code> para una sola parte.</p><p id="fin">Empezando…</p><div id="l"></div>
+<script type="module">
+// Una diferencia no siempre es un error: la fuente también puede estar mal o hablar de otra cosa. Hay que revisar cada caso.
+const l = document.getElementById('l'), fin = document.getElementById('fin'), espera = ms => new Promise(r => setTimeout(r, ms)), op = new URLSearchParams(location.search), que = op.get('que');
+const pon = (t, h = 'p') => { const e = document.createElement(h); e.textContent = t; l.append(e); };
+const pide = async u => { for (let i = 0; ; i++) { const r = await fetch(u); if (r.ok) return r.json(); if (i > 4 || r.status !== 429 && r.status < 500) throw new Error('HTTP ' + r.status); await espera(2500 * 2 ** i); } };
+const wiki = (id, o) => pide(`https://${id}.wikipedia.org/w/api.php?` + new URLSearchParams({ action: 'query', format: 'json', formatversion: 2, origin: '*', ...o }));
+const sparql = q => pide('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q)).then(j => j.results.bindings);
+const km = (a, b, c, d) => { const p = Math.PI / 180, h = Math.sin((c - a) * p / 2) ** 2 + Math.cos(a * p) * Math.cos(c * p) * Math.sin((d - b) * p / 2) ** 2; return 12742 * Math.asin(Math.min(1, Math.sqrt(h))); };
+const grupos = (L, n) => Array.from({ length: Math.ceil(L.length / n) }, (_, i) => L.slice(i * n, i * n + n)), plano = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const punto = s => { const m = /Point\(([-\d.eE]+) ([-\d.eE]+)\)/.exec(s || ''); return m && [+m[2], +m[1]]; };
+// nombre -> identificador de Wikidata: primero por título exacto en español y en inglés, después con el buscador
+async function ids(X) {
+  for (const id of ['es', 'en']) for (const g of grupos(X.filter(x => !x.q), 50)) {
+    const j = (await wiki(id, { titles: g.map(x => x.t).join('|'), redirects: 1, prop: 'pageprops', ppprop: 'wikibase_item|disambiguation' })).query, m = new Map(); for (const r of [...(j.normalized || []), ...(j.redirects || [])]) m.set(r.from, r.to); const p = new Map((j.pages || []).map(p => [p.title, p]));
+    for (const x of g) { let t = x.t; for (let i = 0; i < 4 && m.has(t); i++) t = m.get(t); const q = p.get(t); if (q && !q.missing && !('disambiguation' in (q.pageprops || {}))) { x.q = q.pageprops?.wikibase_item; x.w = id + ':' + t; } }
+    fin.textContent = `Buscando títulos: faltan ${X.filter(x => !x.q).length}…`; await espera(120);
+  }
+  for (const x of X.filter(x => !x.q)) { try { const p = (await wiki('es', { generator: 'search', gsrsearch: x.t + (x.mas ? ' ' + x.mas : ''), gsrlimit: 1, prop: 'pageprops', ppprop: 'wikibase_item' })).query?.pages?.[0]; if (p) { x.q = p.pageprops?.wikibase_item; x.w = 'es~' + p.title; x.duda = true; } } catch {} await espera(90); }
+}
+const J = (await (await fetch('../data/gente.json')).json()).p, PA = Object.entries(J);
+if (!que || que === 'personas') {
+  const X = PA.flatMap(([p, v]) => (v.g || []).filter(x => x[3] !== 'f').map(x => ({ p, x, t: x[0], mas: '' }))); pon(`Personas: ${X.length}`, 'h2'); await ids(X); const D = new Map();
+  for (const g of grupos([...new Set(X.map(x => x.q).filter(Boolean))], 110)) { for (const b of await sparql(`SELECT ?i (GROUP_CONCAT(DISTINCT ?y;separator="/") AS ?ys) (GROUP_CONCAT(DISTINCT ?n;separator="/") AS ?l) (GROUP_CONCAT(DISTINCT STR(?co);separator="|") AS ?c) (MAX(?h) AS ?hu) WHERE { VALUES ?i { ${g.map(q => 'wd:' + q).join(' ')} } OPTIONAL { ?i wdt:P569 ?b . BIND(YEAR(?b) AS ?y) } OPTIONAL { ?i wdt:P19 ?p . OPTIONAL { ?p wdt:P625 ?co } OPTIONAL { ?p rdfs:label ?n FILTER(LANG(?n)="es") } } BIND(EXISTS { ?i wdt:P31 wd:Q5 } AS ?h) } GROUP BY ?i`)) D.set(b.i.value.split('/').pop(), b); fin.textContent = `Personas leídas: ${D.size}`; await espera(400); }
+  let n = 0; for (const { p, x, q, w, duda } of X) {
+    const b = D.get(q), a = x[1], M = []; if (!q || !b) { pon(`${p} · ${x[0]} · no encontrado`); n++; continue; } if (duda && plano(w.slice(3)) !== plano(x[0])) M.push(`¿es ${w.slice(3)}?`); if (b.hu?.value === 'false') M.push('no es una persona: ' + w);
+    const Y = (b.ys?.value || '').split('/').filter(Boolean).map(Number), tol = x[2] ? 12 : a < 0 ? 1 : 0; if (a !== '' && Y.length && !Y.some(y => Math.abs(y - a) <= tol)) M.push(`nació ${x[2] ? '~' : ''}${a} → ${Y.join('/')}`); if (a !== '' && !Y.length) M.push(`nació ${a} → sin dato`);
+    if (x[5] && b.c?.value) { const d = Math.min(...b.c.value.split('|').map(punto).filter(Boolean).map(c => km(c[0], c[1], x[6], x[7]))); if (d > 45) M.push(`${x[5]} → ${b.l?.value || '?'} (${Math.round(d)} km)`); }
+    if (M.length) { pon(`${p} · ${x[0]} · ${M.join(' · ')}`); n++; }
+  } pon(`Diferencias: ${n}`);
+}
+if (!que || que === 'empresas') {
+  const X = PA.flatMap(([p, v]) => (v.e || []).filter(x => !x[3]).map(x => ({ p, x, t: x[0], mas: x[1] }))); pon(`Empresas sin cifra: ${X.length}`, 'h2'); await ids(X); const D = new Map();
+  for (const g of grupos([...new Set(X.map(x => x.q).filter(Boolean))], 110)) { for (const b of await sparql(`SELECT ?i (SAMPLE(?f) AS ?fi) (GROUP_CONCAT(DISTINCT ?n;separator="/") AS ?l) (GROUP_CONCAT(DISTINCT STR(?co);separator="|") AS ?c) (GROUP_CONCAT(DISTINCT ?tn;separator="/") AS ?ty) (GROUP_CONCAT(DISTINCT ?iso;separator="/") AS ?pa) WHERE { VALUES ?i { ${g.map(q => 'wd:' + q).join(' ')} } OPTIONAL { ?i wdt:P576 ?f } OPTIONAL { ?i wdt:P159 ?p . OPTIONAL { ?p wdt:P625 ?co } OPTIONAL { ?p rdfs:label ?n FILTER(LANG(?n)="es") } } OPTIONAL { ?i wdt:P31 ?t . ?t rdfs:label ?tn FILTER(LANG(?tn)="es") } OPTIONAL { ?i wdt:P17 ?k . ?k wdt:P297 ?iso } } GROUP BY ?i`)) D.set(b.i.value.split('/').pop(), b); fin.textContent = `Empresas leídas: ${D.size}`; await espera(400); }
+  let n = 0; for (const { p, x, q, w, duda } of X) {
+    const b = D.get(q), M = []; if (!q || !b) { pon(`${p} · ${x[0]} (${x[1]}) · no encontrada`); n++; continue; } if (duda && !plano(w).includes(plano(x[0]).split(' ')[0])) M.push(`¿es ${w.slice(3)}?`); if (b.fi) M.push('cerró: ' + b.fi.value.slice(0, 10)); if (b.pa?.value && !b.pa.value.split('/').includes(p)) M.push(`país ${b.pa.value}: ${w}`);
+    if (x[4] && b.c?.value) { const d = Math.min(...b.c.value.split('|').map(punto).filter(Boolean).map(c => km(c[0], c[1], x[5], x[6]))); if (d > 45) M.push(`${x[4]} → ${b.l?.value || '?'} (${Math.round(d)} km)`); }
+    if (M.length) { pon(`${p} · ${x[0]} (${x[1]}) · ${M.join(' · ')}`); n++; }
+  } pon(`Diferencias: ${n}`);
+}
+if (!que || que === 'inventos') {
+  const X = PA.flatMap(([p, v]) => (v.i || []).map(x => ({ p, x }))); pon(`Inventos: ${X.length}`, 'h2'); let n = 0, k = 0; const vacias = new Set('de del la el los las y e en un una para con su sus por al a equipo pueblos sabios'.split(' '));
+  const uno = async ({ p, x }) => {
+    const año = x[1], quien = plano(x[3] || '').split(/[^a-z0-9ñ]+/).filter(w => w.length > 3 && !vacias.has(w)), T = []; let ay = false, aq = !quien.length, pag = [];
+    for (const [id, s] of [['es', `${x[0]} ${x[3]}`], ['es', x[0]], ['es', x[3]], ['en', x[3]]]) {
+      if ((ay || año === '') && aq) break; if (!s.trim()) continue; const r = (await wiki(id, { list: 'search', srsearch: s, srlimit: 2, srprop: '' })).query?.search || [];
+      for (const h of r) { if (T.includes(id + h.title)) continue; T.push(id + h.title); const t = plano((await wiki(id, { titles: h.title, prop: 'extracts', explaintext: 1 })).query?.pages?.[0]?.extract || ''); const a = año !== '' && (año < 0 ? new RegExp(`\\b${-año}\\b`).test(t) : new RegExp(`\\b${año}\\b`).test(t)), b = quien.some(w => t.includes(w)); if (a && b || a && !quien.length) { ay = aq = true; pag = [h.title]; break; } if (b) { aq = true; if (a) ay = true; pag.push(h.title); } }
+    }
+    if (año !== '' && !ay && !x[2] || !aq) { n++; pon(`${p} · ${x[0]} · ${x[2] ? '~' : ''}${año} · ${x[3]} · ${ay || año === '' ? '' : 'año no visto '}${aq ? '' : 'autor no visto '}· miré: ${T.map(t => t.slice(2)).slice(0, 4).join(', ')}`); }
+    fin.textContent = `Inventos mirados: ${++k} de ${X.length}`;
+  };
+  let i = 0; await Promise.all([0, 1, 2].map(async () => { while (i < X.length) { const y = X[i++]; try { await uno(y); } catch (e) { pon(`${y.p} · ${y.x[0]} · ${e.message}`); } await espera(60); } })); pon(`Para revisar: ${n}`);
+}
+fin.textContent = 'Listo.';
+</script></html>
